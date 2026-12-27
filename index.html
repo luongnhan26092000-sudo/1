@@ -419,3 +419,39 @@ rows=load();setUpd();renderRows();render();loadData(false);
 </script>
 </body>
 </html>
+
+/* Mobile date selector: cân đối 2 nút điều hướng và ô ngày */
+@media(max-width:767px){
+  .dn{
+    display:grid !important;
+    grid-template-columns:40px minmax(0,1fr) 40px !important;
+    align-items:center;
+    gap:10px !important;
+    width:100%;
+  }
+  .dn > button:not(#today){
+    width:40px !important;
+    min-width:40px;
+    height:40px !important;
+    min-height:40px !important;
+    padding:0;
+    margin:0;
+    display:grid;
+    place-items:center;
+    box-sizing:border-box;
+    border-radius:50%;
+  }
+  .dn > input#selDate{
+    display:block;
+    width:100% !important;
+    min-width:0 !important;
+    height:44px !important;
+    min-height:44px !important;
+    margin:0;
+    padding:0 10px;
+    box-sizing:border-box;
+    border-radius:999px;
+    text-align:center;
+    justify-self:stretch;
+  }
+}
