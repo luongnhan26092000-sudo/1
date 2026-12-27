@@ -343,6 +343,96 @@ html[data-theme="dark"] #cal .seg button{color:#E8D9CE}
 html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 @media(prefers-reduced-motion:no-preference){body,.side,.card,.set,.sb,.btn,.in{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
 
+
+/* ===== Micro-interactions: phản hồi rõ ràng khi chạm / bấm ===== */
+:root{
+  --tap-ease:cubic-bezier(.2,.8,.2,1);
+  --tap-shadow:0 7px 16px rgba(102,39,19,.14);
+}
+button,a[href],.chip,.dbtn,.dy,.nv{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy,
+.side nav a,.mobile-nav a,.theme-toggle{
+  transition:transform .16s var(--tap-ease),background-color .18s ease,
+    color .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy{
+  transform-origin:center;
+}
+.btn:hover:not(:disabled),.side-toggle:hover,.dn button:hover:not(:disabled),
+.ic:hover,.seg button:hover,.chip:hover,.side nav a:hover,.theme-toggle:hover,
+#cal .nv:hover:not(:disabled),#cal .dy:hover:not(:disabled){
+  transform:translateY(-1px);
+}
+.btn:active:not(:disabled),.side-toggle:active,.dn button:active:not(:disabled),
+.ic:active,.seg button:active,.chip:active,.side nav a:active,
+.mobile-nav a:active,.theme-toggle:active,#cal .nv:active:not(:disabled),
+#cal .dy:active:not(:disabled){
+  transform:translateY(1px) scale(.955);
+  filter:brightness(.97);
+  box-shadow:inset 0 2px 5px rgba(43,30,23,.12);
+}
+.btn{box-shadow:0 1px 2px rgba(43,30,23,.04)}
+.btn:hover:not(:disabled){box-shadow:0 4px 10px rgba(102,39,19,.10)}
+.btn.main{box-shadow:0 5px 0 #D8890C,0 8px 16px rgba(102,39,19,.14)}
+.btn.main:hover:not(:disabled){box-shadow:0 6px 0 #D8890C,0 10px 20px rgba(102,39,19,.18);transform:translateY(-2px)}
+.btn.main:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 2px 0 #D8890C,inset 0 2px 5px rgba(102,39,19,.12)}
+.seg button.on{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .16s var(--tap-ease)}
+.side nav a.on{transition:background-color .2s ease,color .2s ease,transform .16s var(--tap-ease)}
+.mobile-nav a{transition:background-color .22s ease,color .22s ease,transform .16s var(--tap-ease)}
+.in,select.in{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.in:focus,select.in:focus{border-color:var(--e5);box-shadow:0 0 0 3px rgba(242,101,41,.16);outline:0}
+.card{transition:box-shadow .22s ease,border-color .22s ease,transform .22s var(--tap-ease)}
+.card:hover{box-shadow:0 5px 18px rgba(102,39,19,.09)}
+.board{transition:box-shadow .22s ease,filter .22s ease}
+.board:hover{box-shadow:0 8px 24px rgba(102,39,19,.16)}
+.side-toggle:active svg{transform:scale(.88)}
+.mobile-nav a.on{box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.mobile-nav a.on:active{transform:scale(.94)}
+
+/* Gợn sóng lan ra từ đúng vị trí con trỏ */
+.has-ripple{position:relative;isolation:isolate;overflow:hidden}
+.has-ripple>*{position:relative;z-index:1}
+.tap-ripple{
+  position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+  width:18px;height:18px;left:var(--ripple-x);top:var(--ripple-y);
+  background:currentColor;opacity:.18;transform:translate(-50%,-50%) scale(0);
+  animation:tapRipple .58s ease-out forwards;
+}
+@keyframes tapRipple{
+  0%{opacity:.2;transform:translate(-50%,-50%) scale(0)}
+  65%{opacity:.12}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(13)}
+}
+
+/* Các thành phần xuất hiện mềm khi nội dung thay đổi */
+#prows .prow{animation:priceRowIn .38s var(--tap-ease) both}
+#prows .prow:nth-child(2){animation-delay:.07s}
+@keyframes priceRowIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.calc tbody tr{animation:calcRowIn .32s var(--tap-ease) both}
+@keyframes calcRowIn{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.calc tbody tr.row-leave{animation:calcRowOut .2s ease forwards;pointer-events:none}
+@keyframes calcRowOut{to{opacity:0;transform:translateX(14px) scale(.98)}}
+#chart svg{transform-origin:top center;animation:chartIn .42s var(--tap-ease) both}
+@keyframes chartIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#cal:not([hidden]){transform-origin:top left;animation:calendarIn .2s var(--tap-ease) both}
+@keyframes calendarIn{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#tA.count-pop{animation:totalPop .34s var(--tap-ease)}
+@keyframes totalPop{0%{transform:scale(1)}45%{transform:scale(1.07);color:var(--e7)}100%{transform:scale(1)}}
+
+@media(max-width:767px){
+  .btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy,
+  .side nav a,.mobile-nav a,.theme-toggle{transition-duration:.13s}
+  .card:active{transform:scale(.997)}
+  .mobile-nav a{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .tap-ripple{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -457,7 +547,7 @@ function calcRow(tr,setP){const r=rows[+tr.dataset.i],q=quote(r),pin=tr.querySel
   tr._lit=lit;tr._price=price;tr._amt=(lit!=null&&price!=null)?Math.round(lit*price):null;tr.querySelector('.amt').textContent=vn(tr._amt);}
 function totals(){let A=0,L=0,n=0;const by={do:[0,0],do001:[0,0]};
   $('rows').querySelectorAll('tr').forEach(tr=>{if(tr._amt!=null){A+=tr._amt;L+=tr._lit;n++;const k=rows[+tr.dataset.i].key;by[k][0]+=tr._lit;by[k][1]+=tr._amt;}});
-  $('tA').textContent=vn(A);$('tN').textContent=L.toLocaleString('vi-VN')+' lít trên '+n+' phiếu';
+  const totalText=vn(A),totalEl=$('tA');if(totalEl.textContent!==totalText){totalEl.textContent=totalText;totalEl.classList.remove('count-pop');void totalEl.offsetWidth;totalEl.classList.add('count-pop');} $('tN').textContent=L.toLocaleString('vi-VN')+' lít trên '+n+' phiếu';
   $('split').innerHTML=KEYS.filter(k=>by[k][0]).map(k=>'<div><div><span>'+LABEL[k]+'</span><span>'+vn(by[k][1])+' đ</span></div><small>'+by[k][0].toLocaleString('vi-VN')+' lít</small></div>').join('');
   $('copy').disabled=!n;$('csv').disabled=!n;$('clr').disabled=!rows.length;$('empty').hidden=rows.length>0;}
 function renderRows(){$('rows').innerHTML=rows.map(rowHTML).join('');$('rows').querySelectorAll('tr').forEach(tr=>calcRow(tr,true));totals();}
@@ -470,7 +560,7 @@ $('rows').addEventListener('change',e=>{const tr=rowOf(e);if(!tr)return;const r=
   else if(c.contains('c-price')){calcRow(tr,true);}else return;save();});
 $('rows').addEventListener('click',e=>{const tr=rowOf(e);if(!tr)return;const r=rows[+tr.dataset.i];
   if(e.target.closest('.dbtn')){openCal(tr);return;}
-  if(e.target.closest('.del')){rows.splice(+tr.dataset.i,1);renderRows();save();}});
+  if(e.target.closest('.del')){if(tr.classList.contains('row-leave'))return;const rowToRemove=rows[+tr.dataset.i];tr.classList.add('row-leave');setTimeout(()=>{const currentIndex=rows.indexOf(rowToRemove);if(currentIndex>=0)rows.splice(currentIndex,1);renderRows();save();},190);}});
 const addRow=()=>{rows.push({date:sel,key:'do',slot:'after',liters:'',price:null});renderRows();save();const l=$('rows').querySelectorAll('.c-lit');if(l.length)l[l.length-1].focus();};
 $('add').onclick=addRow;$('add2').onclick=addRow;
 $('clr').onclick=()=>{if(rows.length&&confirm('Xóa tất cả các dòng?')){rows=[];renderRows();save();}};
@@ -574,6 +664,35 @@ function loadData(manual){return fetch('data.json?t='+Date.now(),{cache:'no-stor
   .catch(()=>{if(manual)$('msg').textContent='Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.';});}
 $('reload').onclick=()=>{$('msg').textContent='Đang tải…';loadData(true);};
 rows=load();setUpd();renderRows();render();loadData(false);
+
+/* Phản hồi bấm dùng chung: nhấn, nhả và ripple theo vị trí chạm */
+(function addTapFeedback(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const selector='button:not(:disabled),a[href],.chip,.dy:not(:disabled),.nv:not(:disabled)';
+  let pressed=null,releaseTimer=null;
+  document.addEventListener('pointerdown',e=>{
+    const target=e.target.closest(selector);if(!target)return;
+    if(target.matches('input,select,textarea'))return;
+    pressed=target;target.classList.add('tap-pressed','has-ripple');
+    const box=target.getBoundingClientRect();
+    target.style.setProperty('--ripple-x',(e.clientX-box.left)+'px');
+    target.style.setProperty('--ripple-y',(e.clientY-box.top)+'px');
+    const ripple=document.createElement('span');ripple.className='tap-ripple';
+    target.appendChild(ripple);
+    ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+    clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>target.classList.remove('tap-pressed'),220);
+  },{passive:true});
+  const release=()=>{if(pressed){pressed.classList.remove('tap-pressed');pressed=null;}clearTimeout(releaseTimer);};
+  document.addEventListener('pointerup',release,{passive:true});
+  document.addEventListener('pointercancel',release,{passive:true});
+  document.addEventListener('pointerleave',release,{passive:true});
+  document.addEventListener('click',e=>{
+    const target=e.target.closest(selector);if(!target)return;
+    target.classList.add('tap-clicked');
+    setTimeout(()=>target.classList.remove('tap-clicked'),180);
+  });
+})();
+
 </script>
 </body>
 </html>
