@@ -312,6 +312,35 @@ html[data-theme="dark"] .empty{color:var(--ink2)}
 html[data-theme="dark"] .side nav hr{border-color:var(--line)}
 html[data-theme="dark"] .theme-toggle .theme-sun{display:none}
 html[data-theme="dark"] .theme-toggle:before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:currentColor;box-shadow:5px -3px 0 0 #211C18 inset}
+/* Lich chon ngay: dam bao tuong phan ro rang trong che do toi */
+html[data-theme="dark"] #cal{
+ background:#211C18;
+ color:#F4EDE7;
+ border-color:#514238;
+ box-shadow:0 12px 32px rgba(0,0,0,.48);
+}
+html[data-theme="dark"] #cal .ch2 b{color:#F4EDE7}
+html[data-theme="dark"] #cal .nv{
+ background:#2B241F;
+ color:#E8D9CE;
+ border-color:#5B493D;
+}
+html[data-theme="dark"] #cal .nv:hover:not(:disabled){background:#3B3028}
+html[data-theme="dark"] #cal .gd .wd{color:#C9B7AA}
+html[data-theme="dark"] #cal .dy{color:#E8DCD3}
+html[data-theme="dark"] #cal .dy:disabled{color:#75685F;opacity:1}
+html[data-theme="dark"] #cal .dy:hover:not(:disabled){background:#3B3028}
+html[data-theme="dark"] #cal .dy.sel,
+html[data-theme="dark"] #cal .dy.sel:hover:not(:disabled){background:#FBC46E;color:#402013}
+html[data-theme="dark"] #cal .dy.td{box-shadow:inset 0 0 0 1px #F26529}
+html[data-theme="dark"] #cal .dy.ad::after{background:#FF9A62}
+html[data-theme="dark"] #cal .dy.sel.ad::after{background:#662713}
+html[data-theme="dark"] #cal .ft{color:#C9B7AA;border-color:#514238}
+html[data-theme="dark"] #cal .ft b{color:#F4EDE7}
+html[data-theme="dark"] #cal .lg i{background:#FF9A62}
+html[data-theme="dark"] #cal .seg{background:#342A23}
+html[data-theme="dark"] #cal .seg button{color:#E8D9CE}
+html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 @media(prefers-reduced-motion:no-preference){body,.side,.card,.set,.sb,.btn,.in{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
 
 </style>
