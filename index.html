@@ -56,24 +56,6 @@ body.sidebar-collapsed main{width:calc(100% - 64px)}
 .side nav a.on{background:var(--e50);color:var(--e7)}.side nav hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
 .set{margin-top:auto;background:var(--sub);border:1px solid var(--line);border-radius:12px;padding:12px}.set b{display:block;margin-bottom:8px}
 .set p{margin:8px 0;font-size:12px;line-height:16px;color:var(--ink3)}
-.side-settings{margin-top:0;background:var(--sub);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:10px}
-.settings-title{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:800}
-.settings-title b{margin:0}
-.setting-row{display:flex;flex-direction:column;gap:6px;color:var(--ink2);font-size:12px;font-weight:700}
-.side-settings .theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;padding:7px 8px;border:1px solid var(--bi);border-radius:8px;background:var(--page);color:var(--ink2);font-size:12px;font-weight:700}
-.side-settings .theme-toggle:hover{background:var(--e50);color:var(--cocoa)}
-.side-settings .seg{width:100%}
-.side-settings .seg button{font-size:12px}
-html[data-theme="dark"] .side-settings{background:#2B211B;border-color:var(--line)}
-html[data-theme="dark"] .side-settings .theme-toggle{background:#342A23;border-color:var(--line);color:var(--ink2)}
-html[data-theme="dark"] .side-settings .theme-toggle:hover{background:#49352A;color:#FFE2C5}
-.side.collapsed .side-settings{padding:7px;align-items:center}
-.side.collapsed .settings-title b,.side.collapsed .setting-row>span,.side.collapsed .setting-row .seg,.side.collapsed .side-settings .theme-toggle span{display:none}
-.side.collapsed .settings-title{justify-content:center}
-.side.collapsed .setting-row{align-items:center}
-.side.collapsed .side-settings .theme-toggle{justify-content:center;padding:8px 0;font-size:0}
-.side.collapsed .side-settings .theme-toggle svg{display:block}
-.side.collapsed .side-settings .region-setting{display:none}
 .seg{display:flex;background:var(--track);padding:3px;border-radius:10px;gap:2px}
 .seg button{flex:1;height:30px;border:0;border-radius:8px;background:transparent;font-weight:600;color:var(--ink2);padding:0 10px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--cocoa);box-shadow:0 1px 2px rgba(102,39,19,.15)}
@@ -87,19 +69,6 @@ section{scroll-margin-top:16px}
 .btn.sm{height:30px;padding:0 10px}
 .in{height:36px;border:1px solid var(--bi);border-radius:8px;padding:0 10px;background:#fff;width:100%;min-width:0}
 .in.r{text-align:right}.in.est{color:var(--wn);background:var(--wnbg)}.in.diff{border-color:var(--wn);background:var(--wnbg)}
-/* Bo tri chon vung gia ngay trong bang gia theo ngay */
-.board .board-set{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.07)}
-.board .board-set-info{min-width:0}
-.board .board-set b{display:block;margin:0 0 2px;color:#fff;font-size:13px}
-.board .board-set p{margin:0;color:#E2C3B0;font-size:11px;line-height:16px}
-.board .board-set-actions{display:flex;align-items:center;gap:8px;flex:none}
-.board .board-set .seg{background:rgba(0,0,0,.18);padding:3px;border-radius:9px}
-.board .board-set .seg button{height:30px;color:#F4DFD1;padding:0 12px}
-.board .board-set .seg button.on{background:#FBC46E;color:#512313;box-shadow:none}
-.board .board-set #reload{height:32px;white-space:nowrap;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
-.board .board-set #reload:hover{background:rgba(255,255,255,.12)}
-.board .board-set #msg{flex-basis:100%;color:#FFD2B8}
-
 /* bảng giá */
 .board{background:var(--cocoa);color:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 3px rgba(102,39,19,.08)}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -184,14 +153,6 @@ td.amt{font-weight:800;padding-top:16px}.wn{font-size:11px;line-height:14px;colo
   main{padding:4px 16px 18px;margin:0;width:100%;flex:1 1 100%;gap:16px;max-width:none}
   section{scroll-margin-top:8px}
   .board{padding:18px 18px 16px;border-radius:28px}
-  .board .board-set{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0 0 14px;padding:10px 11px}
-  .board .board-set-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .board .board-set b{font-size:12px}
-  .board .board-set p{font-size:10px;line-height:14px}
-  .board .board-set-actions{width:100%;display:flex;gap:8px}
-  .board .board-set .seg{flex:1;min-width:0}
-  .board .board-set .seg button{height:34px;font-size:12px}
-  .board .board-set #reload{height:34px;min-height:34px;padding:0 9px;font-size:11px}
   .bh{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .board h1{font-size:19px;line-height:26px;text-align:center}
   .board .sub{text-align:center;font-size:13px}
@@ -337,7 +298,6 @@ html[data-theme="dark"] .seg{background:#342A23}
 html[data-theme="dark"] .seg button.on{background:#514238;color:#FFE2C5}
 html[data-theme="dark"] .set,html[data-theme="dark"] .sb,html[data-theme="dark"] .tt{background:#2B211B;border-color:var(--line)}
 html[data-theme="dark"] .board{background:#512313}
-html[data-theme="dark"] .board .board-set{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.14)}
 /* Tang do tuong phan cho cac so tien va trang thai trong nen toi */
 html[data-theme="dark"] .big{color:#FFC36B}
 html[data-theme="dark"] .big i{color:#E8C7A8}
@@ -391,9 +351,10 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
   <div class="logo"><span><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span><b>Bảng giá dầu</b></div>
   <button type="button" class="side-toggle" id="sideToggle" aria-label="Thu gọn thanh bên" aria-expanded="true" title="Thu gọn/mở rộng thanh bên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l3 3-3 3"/></svg></button>
  </div>
- <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg>Giá theo ngày</a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Tính tiền dầu</a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Lịch sử giá</a><hr><a href="https://www.petrolimex.com.vn/" target="_blank" rel="noopener">Bảng giá Petrolimex ↗</a></nav>
+ <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg>Giá theo ngày</a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Tính tiền dầu</a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Lịch sử giá</a><hr><button type="button" class="theme-toggle" id="themeToggle" data-tooltip="Chuyển nền sáng/tối" title="Chuyển nền sáng/tối" aria-label="Chuyển nền sáng/tối"><svg class="i theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Giao diện tối</span></button><a href="https://www.petrolimex.com.vn/" target="_blank" rel="noopener">Bảng giá Petrolimex ↗</a></nav>
  <div class="sb" id="sbPer"><small>Kỳ điều chỉnh gần nhất</small><b id="sbL"></b><div id="sbC"></div><small id="sbNx"></small></div>
- <section class="side-settings" aria-label="Cài đặt" title="Cài đặt"><div class="settings-title"><svg class="i" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg><b>Cài đặt</b></div><div class="setting-row"><span>Giao diện</span><button type="button" class="theme-toggle" id="themeToggle" data-tooltip="Chuyển nền sáng/tối" title="Chuyển nền sáng/tối" aria-label="Chuyển nền sáng/tối"><svg class="i theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Giao diện tối</span></button></div><div class="setting-row region-setting"><span>Vùng mặc định</span><div class="seg" id="settingsRegion"><button type="button" data-r="v1">Vùng 1</button><button type="button" data-r="v2">Vùng 2</button></div></div></section>
+ <div class="set"><b>Vùng giá của bạn</b><div class="seg" id="rgSeg"><button data-r="v1">Vùng 1</button><button data-r="v2">Vùng 2</button></div>
+  <p>Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương. <span id="upd"></span></p><button class="btn sm" id="reload">Tải lại dữ liệu</button><p id="msg" role="status"></p></div>
 </aside>
 <nav class="mobile-nav" aria-label="Điều hướng điện thoại">
 <a href="#gia" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span>Giá</span></a>
@@ -404,7 +365,6 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 
 <main>
  <section id="gia" class="board" aria-live="polite">
-  <div class="set board-set"><div class="board-set-info"><b>Vùng giá của bạn</b><p>Giá bán lẻ Petrolimex · <span id="upd"></span></p></div><div class="board-set-actions"><div class="seg" id="rgSeg"><button data-r="v1">Vùng 1</button><button data-r="v2">Vùng 2</button></div><button class="btn sm" id="reload">Tải lại dữ liệu</button></div><p id="msg" role="status"></p></div>
   <div class="bh"><div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
    <div class="dn"><button id="prev" aria-label="Ngày trước"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><input type="date" id="selDate" aria-label="Chọn ngày xem giá"><button id="next" aria-label="Ngày sau"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="btn" id="today" style="width:auto">Về hôm nay</button></div></div>
   <div id="prows"></div><div class="cap" id="cap"></div>
@@ -449,7 +409,7 @@ const fmtVN=s=>{const a=s.split('-');return a[2]+'/'+a[1]+'/'+a[0];},dm=s=>fmtVN
 const vn=n=>(n==null||!isFinite(n)||Math.round(n)===0)?'–':Math.round(n).toLocaleString('vi-VN');
 const $=id=>document.getElementById(id),today=fmtISO(new Date());
 const minD=(()=>{const d=parse(today);d.setDate(1);d.setMonth(d.getMonth()-1);return fmtISO(d);})();
-let lastData=today<DATA_THROUGH?today:DATA_THROUGH,sel=lastData,touched=false,region=(localStorage.getItem('oilRegion')==='v2'?'v2':'v1'),rows=[],show={do:true,do001:true};
+let lastData=today<DATA_THROUGH?today:DATA_THROUGH,sel=lastData,touched=false,region='v1',rows=[],show={do:true,do001:true};
 const nr=()=>region.slice(1);
 function pv(p,k){const x=p['v'+nr()][k];if(x!=null)return{v:x,est:false};const e=(p['e'+nr()]||{})[k];return e!=null?{v:e,est:true}:{v:null,est:false};}
 function periodAt(d,t){const s=d+'T'+(t||'23:59');let f=null;for(const p of PERIODS){if(p.from<=s)f=p;else break;}return f;}
@@ -589,7 +549,7 @@ function setTheme(theme){
   const dark=theme==='dark';
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
   if(themeToggle){
-    if(themeToggle.querySelector('span'))themeToggle.querySelector('span').textContent=dark?'Giao diện sáng':'Giao diện tối';
+    themeToggle.querySelector('span').textContent=dark?'Giao diện sáng':'Giao diện tối';
     themeToggle.dataset.tooltip=dark?'Chuyển sang nền sáng':'Chuyển sang nền tối';
     themeToggle.title=themeToggle.dataset.tooltip;
     themeToggle.setAttribute('aria-label',themeToggle.dataset.tooltip);
@@ -601,11 +561,11 @@ let savedTheme='light';try{savedTheme=localStorage.getItem('oilTheme')||'light'}
 setTheme(savedTheme);
 themeToggle?.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 /* ---- điều khiển chung ---- */
-function render(){document.querySelectorAll('#rgSeg button,#settingsRegion button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
+function render(){document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
 const go=d=>{if(d<minD||d>lastData)return;sel=d;touched=true;render();};
 $('prev').onclick=()=>go(addDays(sel,-1));$('next').onclick=()=>go(addDays(sel,1));$('today').onclick=()=>go(lastData);
 $('selDate').onchange=e=>e.target.value&&go(e.target.value);
-document.querySelectorAll('#rgSeg button,#settingsRegion button').forEach(b=>b.onclick=()=>{region=b.dataset.r;try{localStorage.setItem('oilRegion',region)}catch(e){}renderRows();render();});
+document.querySelectorAll('#rgSeg button').forEach(b=>b.onclick=()=>{region=b.dataset.r;renderRows();render();});
 document.querySelectorAll('.side nav a[href^="#"]').forEach(a=>a.onclick=()=>{document.querySelectorAll('.side nav a').forEach(x=>x.classList.toggle('on',x===a));});
 document.querySelectorAll('.mobile-nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.toggle('on',x===a));}));
 function setUpd(){$('upd').textContent='Dữ liệu đến '+fmtVN(DATA_THROUGH)+'.';}
