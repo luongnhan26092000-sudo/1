@@ -272,6 +272,42 @@ td.amt{font-weight:800;padding-top:16px}.wn{font-size:11px;line-height:14px;colo
   }
 }
 
+
+/* Chuyen doi giao dien sang/toi */
+.theme-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink2);font-weight:600;text-align:left}
+.theme-toggle:hover{background:var(--sub);color:var(--ink)}
+.theme-toggle .i{width:18px;height:18px}
+.side.collapsed nav .theme-toggle{justify-content:center;padding:9px 0;font-size:0;line-height:0}
+.side.collapsed nav .theme-toggle span{display:none}
+.side.collapsed nav .theme-toggle[data-tooltip]::after{content:attr(data-tooltip);position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);padding:7px 11px;border-radius:8px;background:#2B1E17;color:#fff;font-size:12px;line-height:18px;font-weight:700;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:1000;transition:opacity .14s ease,transform .14s ease,visibility .14s}
+.side.collapsed nav .theme-toggle:hover::after,.side.collapsed nav .theme-toggle:focus-visible::after{opacity:1;visibility:visible;transform:translate(0,-50%)}
+html[data-theme="dark"]{
+ --page:#171411;--sub:#211c18;--line:#3B3029;--bi:#514238;--bc:#5B493D;--track:#342A23;
+ --ink:#F4EDE7;--ink2:#D0BFB2;--ink3:#AD998B;--e50:#3B251C;--ps:#2B211B;--peach:#553526;
+ --odm:#D0A98F;--cin:#8B5138;--tealbg:#183C3D;--teal:#8DD4D3;--dgbg:#492632;--dg:#FFB1C5;--wnbg:#453819;--wn:#F3D47B;
+ color-scheme:dark;
+}
+html[data-theme="dark"] body{background:var(--page);color:var(--ink)}
+html[data-theme="dark"] .side,html[data-theme="dark"] .card,html[data-theme="dark"] .mobile-nav{background:#211C18;border-color:var(--line)}
+html[data-theme="dark"] .side-toggle,html[data-theme="dark"] .btn,html[data-theme="dark"] .in,html[data-theme="dark"] select,html[data-theme="dark"] input:not([type="date"]){background:#2B241F;color:var(--ink);border-color:var(--bi)}
+html[data-theme="dark"] .side nav a{color:var(--ink2)}
+html[data-theme="dark"] .side nav a.on{background:#3B251C;color:#F4A477}
+html[data-theme="dark"] .theme-toggle{color:var(--ink2)}
+html[data-theme="dark"] .theme-toggle:hover,html[data-theme="dark"] .side-toggle:hover{background:#342A23}
+html[data-theme="dark"] .seg{background:#342A23}
+html[data-theme="dark"] .seg button.on{background:#514238;color:#FFE2C5}
+html[data-theme="dark"] .set,html[data-theme="dark"] .sb,html[data-theme="dark"] .tt{background:#2B211B;border-color:var(--line)}
+html[data-theme="dark"] .board{background:#512313}
+html[data-theme="dark"] .dn input{background:#71351F;color:#fff;border-color:#8B5138;color-scheme:dark}
+html[data-theme="dark"] .dg b{background:#71351F}
+html[data-theme="dark"] table th{background:#302720;color:var(--ink2)}
+html[data-theme="dark"] table td{border-color:var(--line)}
+html[data-theme="dark"] .empty{color:var(--ink2)}
+html[data-theme="dark"] .side nav hr{border-color:var(--line)}
+html[data-theme="dark"] .theme-toggle .theme-sun{display:none}
+html[data-theme="dark"] .theme-toggle:before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:currentColor;box-shadow:5px -3px 0 0 #211C18 inset}
+@media(prefers-reduced-motion:no-preference){body,.side,.card,.set,.sb,.btn,.in{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
+
 </style>
 </head>
 <body>
@@ -280,7 +316,7 @@ td.amt{font-weight:800;padding-top:16px}.wn{font-size:11px;line-height:14px;colo
   <div class="logo"><span><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span><b>Bảng giá dầu</b></div>
   <button type="button" class="side-toggle" id="sideToggle" aria-label="Thu gọn thanh bên" aria-expanded="true" title="Thu gọn/mở rộng thanh bên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l3 3-3 3"/></svg></button>
  </div>
- <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg>Giá theo ngày</a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Tính tiền dầu</a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Lịch sử giá</a><hr><a href="https://www.petrolimex.com.vn/" target="_blank" rel="noopener">Bảng giá Petrolimex ↗</a></nav>
+ <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg>Giá theo ngày</a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Tính tiền dầu</a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Lịch sử giá</a><hr><button type="button" class="theme-toggle" id="themeToggle" data-tooltip="Chuyển nền sáng/tối" title="Chuyển nền sáng/tối" aria-label="Chuyển nền sáng/tối"><svg class="i theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Giao diện tối</span></button><a href="https://www.petrolimex.com.vn/" target="_blank" rel="noopener">Bảng giá Petrolimex ↗</a></nav>
  <div class="sb" id="sbPer"><small>Kỳ điều chỉnh gần nhất</small><b id="sbL"></b><div id="sbC"></div><small id="sbNx"></small></div>
  <div class="set"><b>Vùng giá của bạn</b><div class="seg" id="rgSeg"><button data-r="v1">Vùng 1</button><button data-r="v2">Vùng 2</button></div>
   <p>Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương. <span id="upd"></span></p><button class="btn sm" id="reload">Tải lại dữ liệu</button><p id="msg" role="status"></p></div>
@@ -472,6 +508,23 @@ function setSidebarCollapsed(collapsed){
 }
 try{setSidebarCollapsed(localStorage.getItem('oilSidebarCollapsed')==='1')}catch(e){setSidebarCollapsed(false)}
 sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList.contains('collapsed')));
+/* ---- chuyen doi giao dien sang/toi ---- */
+const themeToggle=$('themeToggle');
+function setTheme(theme){
+  const dark=theme==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  if(themeToggle){
+    themeToggle.querySelector('span').textContent=dark?'Giao diện sáng':'Giao diện tối';
+    themeToggle.dataset.tooltip=dark?'Chuyển sang nền sáng':'Chuyển sang nền tối';
+    themeToggle.title=themeToggle.dataset.tooltip;
+    themeToggle.setAttribute('aria-label',themeToggle.dataset.tooltip);
+  }
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#171411':'#662713';
+  try{localStorage.setItem('oilTheme',dark?'dark':'light')}catch(e){}
+}
+let savedTheme='light';try{savedTheme=localStorage.getItem('oilTheme')||'light'}catch(e){}
+setTheme(savedTheme);
+themeToggle?.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 /* ---- điều khiển chung ---- */
 function render(){document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
 const go=d=>{if(d<minD||d>lastData)return;sel=d;touched=true;render();};
