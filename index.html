@@ -100,6 +100,123 @@ td.amt{font-weight:800;padding-top:16px}.wn{font-size:11px;line-height:14px;colo
 .sbv{font-size:22px;line-height:30px;font-weight:800;color:var(--cocoa)}.sbv i{font-size:12px;font-style:normal;margin-left:3px}.sb .two{gap:6px}.sb .two .btn{padding:0 4px;font-size:12px;white-space:nowrap}
 #sbC div{display:flex;justify-content:space-between;font-size:12px}#sbC .dn_t{color:var(--teal);font-weight:700}#sbC .up_{color:var(--dg);font-weight:700}
 @media(max-width:767px){.sb{display:none}}
+
+/* ===== Mobile redesign: layout theo PDF Giá dầu vận chuyển ===== */
+.mobile-nav{display:none}
+@media(max-width:767px){
+  body{display:block;padding-bottom:92px;background:var(--page)}
+  .side{
+    width:100%;height:auto;position:relative;top:auto;z-index:5;
+    flex-direction:row;align-items:center;justify-content:space-between;
+    padding:12px 16px;background:var(--page);border:0;gap:10px
+  }
+  .logo{padding:0;font-size:16px;gap:9px}
+  .logo span{width:40px;height:40px;border-radius:13px}
+  .side nav,.side .sb{display:none}
+  .set{margin:0;padding:0;background:transparent;border:0;border-radius:0}
+  .set b,.set p,#reload,#msg{display:none!important}
+  .set .seg{background:#EFE9E4;padding:3px;border-radius:999px}
+  .set .seg button{height:34px;padding:0 13px;border-radius:999px;font-size:12px}
+  .set .seg button.on{background:var(--cocoa);color:#fff;box-shadow:none}
+  main{padding:4px 16px 18px;margin:0;width:100%;gap:16px;max-width:none}
+  section{scroll-margin-top:8px}
+  .board{padding:18px 18px 16px;border-radius:28px}
+  .bh{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .board h1{font-size:19px;line-height:26px;text-align:center}
+  .board .sub{text-align:center;font-size:13px}
+  .dn{display:grid;grid-template-columns:44px 1fr 44px;gap:8px}
+  .dn button{width:44px;height:44px;border-radius:50%;border:1px solid #8A5039}
+  .dn input{height:44px;width:100%;text-align:center;border-radius:999px}
+  #today{display:none!important}
+  .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 6px;padding:16px 0;margin-top:14px}
+  .pn{grid-column:1/-1;width:100%;gap:9px}
+  .pn b{font-size:15px}
+  .pn small{font-size:12px}
+  .pv{grid-column:1;grid-row:2;min-width:0;gap:6px;align-items:center}
+  .dg{gap:3px}
+  .dg b,.dg i,.na{font-size:clamp(23px,7vw,34px);line-height:1.25}
+  .dg b{width:clamp(25px,7.3vw,36px);height:clamp(34px,10vw,46px);border-radius:6px}
+  .dg i{width:7px}
+  .pv em{font-size:12px;padding:0;white-space:nowrap}
+  .pc{grid-column:2;grid-row:2;margin:0;align-items:flex-end;text-align:right;justify-content:center;max-width:48%}
+  .pc small{font-size:10px;line-height:14px}
+  .pl{font-size:11px;padding:4px 8px;white-space:nowrap}
+  .cap{font-size:12px;line-height:17px;padding-top:12px}
+  .card{border-radius:24px;padding:16px}
+  /* Tính tiền: chuyển từng phiếu thành thẻ dọc, không cuộn bảng ngang */
+  .calc{display:flex;flex-direction:column;gap:0;overflow:visible}
+  .tl{padding:0;flex:none}
+  .ch{align-items:center;margin-bottom:14px}
+  .ch h2{font-size:17px;line-height:23px}
+  .ch p{font-size:11px;line-height:16px;margin-top:3px}
+  #add{height:38px;white-space:nowrap;padding:0 10px}
+  .tw{overflow:visible}
+  .calc table,.calc table thead,.calc table tbody,.calc table tr,.calc table td{display:block;width:100%;min-width:0}
+  .calc table{table-layout:auto}
+  .calc thead{display:none}
+  .calc tbody{display:flex;flex-direction:column;gap:10px}
+  .calc tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .calc tbody td{border:0;padding:0;text-align:left!important;min-width:0}
+  .calc tbody td:nth-child(1){grid-column:1}
+  .calc tbody td:nth-child(2){grid-column:2}
+  .calc tbody td:nth-child(3){grid-column:1}
+  .calc tbody td:nth-child(4){grid-column:2}
+  .calc tbody td:nth-child(5){grid-column:1;font-weight:800;padding-top:2px}
+  .calc tbody td:nth-child(6){position:absolute;right:22px;margin-top:0;width:32px}
+  .calc tbody td:nth-child(1)::before{content:"NGÀY ĐỔ"}
+  .calc tbody td:nth-child(2)::before{content:"LOẠI DẦU"}
+  .calc tbody td:nth-child(3)::before{content:"SỐ LÍT"}
+  .calc tbody td:nth-child(4)::before{content:"ĐƠN GIÁ"}
+  .calc tbody td:nth-child(5)::before{content:"THÀNH TIỀN"}
+  .calc tbody td::before{display:block;margin:0 0 5px;color:var(--ink3);font-size:10px;line-height:14px;font-weight:800;letter-spacing:.35px}
+  .calc tbody .in{height:42px;min-height:42px;font-size:13px;padding:0 8px}
+  .calc tbody .dbtn{width:100%}
+  .calc tbody .amt{font-size:16px}
+  .calc tbody .ic{width:32px;height:32px;min-height:32px}
+  .empty{padding:24px 8px}
+  .tt{order:-1;margin:0 -16px 16px;padding:16px;background:var(--ps);border:1px solid var(--peach);border-radius:18px;gap:9px}
+  .big{font-size:30px;line-height:36px}
+  .split{gap:7px}
+  .tt .two .btn{min-height:42px}
+  .tt .btn.main{height:48px}
+  /* Lịch sử: biểu đồ và các mốc giá dạng thẻ */
+  #su{padding:16px}
+  .hh{display:flex;flex-direction:column;gap:12px}
+  .hh h2{font-size:18px;line-height:25px}
+  .chips{display:flex;flex-wrap:wrap}
+  .chip{height:34px;font-size:11px;padding:0 10px}
+  #chart{overflow:hidden;width:100%;padding:8px 0}
+  #chart svg{width:100%;height:auto}
+  #su .tw{overflow:visible}
+  #su table,#su table tbody,#su table tr,#su table td{display:block;width:100%;min-width:0}
+  #su table{min-width:0}
+  #su thead{display:none}
+  #su tbody{display:flex;flex-direction:column}
+  #su tbody tr{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:14px 0;border-top:1px solid var(--line)}
+  #su tbody td{border:0;padding:0;text-align:left!important}
+  #su tbody td:first-child{grid-column:1/-1;font-weight:800;color:var(--cocoa);margin-bottom:5px}
+  #su tbody td:first-child button{text-decoration:none;font-size:14px}
+  #su tbody td:nth-child(2)::before{content:"0,05S-II · "}
+  #su tbody td:nth-child(3)::before{content:"Thay đổi "}
+  #su tbody td:nth-child(4)::before{content:"0,001S-V · "}
+  #su tbody td:nth-child(5)::before{content:"Thay đổi "}
+  #su tbody td:nth-child(2),#su tbody td:nth-child(4){font-weight:700}
+  #su tbody td::before{font-size:10px;color:var(--ink3);font-weight:600}
+  #su tbody td:nth-child(3),#su tbody td:nth-child(5){display:none}
+  .nt{font-size:11px;line-height:16px}
+  .mobile-nav{
+    display:flex;position:fixed;z-index:30;left:16px;right:16px;bottom:14px;
+    height:66px;padding:5px;background:var(--cocoa);border-radius:999px;
+    box-shadow:0 8px 26px rgba(102,39,19,.24);justify-content:space-around;align-items:center
+  }
+  .mobile-nav a{
+    flex:1;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1px;border-radius:999px;color:#E9C3AC;text-decoration:none;font-size:11px;font-weight:700
+  }
+  .mobile-nav a .i{width:21px;height:21px}
+  .mobile-nav a.on{background:var(--mg);color:var(--cocoa)}
+}
+
 </style>
 </head>
 <body>
@@ -110,6 +227,13 @@ td.amt{font-weight:800;padding-top:16px}.wn{font-size:11px;line-height:14px;colo
  <div class="set"><b>Vùng giá của bạn</b><div class="seg" id="rgSeg"><button data-r="v1">Vùng 1</button><button data-r="v2">Vùng 2</button></div>
   <p>Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương. <span id="upd"></span></p><button class="btn sm" id="reload">Tải lại dữ liệu</button><p id="msg" role="status"></p></div>
 </aside>
+<nav class="mobile-nav" aria-label="Điều hướng điện thoại">
+<a href="#gia" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span>Giá</span></a>
+<a href="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>Tính tiền</span></a>
+<a href="#su"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Lịch sử</span></a>
+<a href="#gia" onclick="document.querySelector('.set').scrollIntoView({behavior:'smooth'})"><svg class="i" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Cài đặt</span></a>
+</nav>
+
 <main>
  <section id="gia" class="board" aria-live="polite">
   <div class="bh"><div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
@@ -285,6 +409,7 @@ $('prev').onclick=()=>go(addDays(sel,-1));$('next').onclick=()=>go(addDays(sel,1
 $('selDate').onchange=e=>e.target.value&&go(e.target.value);
 document.querySelectorAll('#rgSeg button').forEach(b=>b.onclick=()=>{region=b.dataset.r;renderRows();render();});
 document.querySelectorAll('.side nav a[href^="#"]').forEach(a=>a.onclick=()=>{document.querySelectorAll('.side nav a').forEach(x=>x.classList.toggle('on',x===a));});
+document.querySelectorAll('.mobile-nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.mobile-nav a').forEach(x=>x.classList.toggle('on',x===a));}));
 function setUpd(){$('upd').textContent='Dữ liệu đến '+fmtVN(DATA_THROUGH)+'.';}
 function applyData(d){if(!d||!Array.isArray(d.periods)||!d.periods.length||!d.dataThrough)throw new Error('data.json không hợp lệ');PERIODS=d.periods;DATA_THROUGH=d.dataThrough;lastData=today<DATA_THROUGH?today:DATA_THROUGH;if(!touched||sel>lastData)sel=lastData;setUpd();}
 function loadData(manual){return fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{applyData(d);renderRows();render();if(manual)$('msg').textContent='Đã tải lại dữ liệu mới nhất.';})
