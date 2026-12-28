@@ -344,98 +344,142 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 @media(prefers-reduced-motion:no-preference){body,.side,.card,.set,.sb,.btn,.in{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
 
 
-/* ===== Micro-interactions: phản hồi rõ ràng khi chạm / bấm ===== */
-:root{
-  --tap-ease:cubic-bezier(.2,.8,.2,1);
-  --tap-shadow:0 7px 16px rgba(102,39,19,.14);
-}
-button,a[href],.chip,.dbtn,.dy,.nv{
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-}
-.btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy,
-.side nav a,.mobile-nav a,.theme-toggle{
-  transition:transform .16s var(--tap-ease),background-color .18s ease,
-    color .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease;
-}
-.btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy{
-  transform-origin:center;
-}
-.btn:hover:not(:disabled),.side-toggle:hover,.dn button:hover:not(:disabled),
-.ic:hover,.seg button:hover,.chip:hover,.side nav a:hover,.theme-toggle:hover,
-#cal .nv:hover:not(:disabled),#cal .dy:hover:not(:disabled){
-  transform:translateY(-1px);
-}
-.btn:active:not(:disabled),.side-toggle:active,.dn button:active:not(:disabled),
-.ic:active,.seg button:active,.chip:active,.side nav a:active,
-.mobile-nav a:active,.theme-toggle:active,#cal .nv:active:not(:disabled),
-#cal .dy:active:not(:disabled){
-  transform:translateY(1px) scale(.955);
-  filter:brightness(.97);
-  box-shadow:inset 0 2px 5px rgba(43,30,23,.12);
-}
-.btn{box-shadow:0 1px 2px rgba(43,30,23,.04)}
-.btn:hover:not(:disabled){box-shadow:0 4px 10px rgba(102,39,19,.10)}
-.btn.main{box-shadow:0 5px 0 #D8890C,0 8px 16px rgba(102,39,19,.14)}
-.btn.main:hover:not(:disabled){box-shadow:0 6px 0 #D8890C,0 10px 20px rgba(102,39,19,.18);transform:translateY(-2px)}
-.btn.main:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 2px 0 #D8890C,inset 0 2px 5px rgba(102,39,19,.12)}
-.seg button.on{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .16s var(--tap-ease)}
-.side nav a.on{transition:background-color .2s ease,color .2s ease,transform .16s var(--tap-ease)}
-.mobile-nav a{transition:background-color .22s ease,color .22s ease,transform .16s var(--tap-ease)}
-.in,select.in{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
-.in:focus,select.in:focus{border-color:var(--e5);box-shadow:0 0 0 3px rgba(242,101,41,.16);outline:0}
-.card{transition:box-shadow .22s ease,border-color .22s ease,transform .22s var(--tap-ease)}
-.card:hover{box-shadow:0 5px 18px rgba(102,39,19,.09)}
-.board{transition:box-shadow .22s ease,filter .22s ease}
-.board:hover{box-shadow:0 8px 24px rgba(102,39,19,.16)}
-.side-toggle:active svg{transform:scale(.88)}
-.mobile-nav a.on{box-shadow:0 3px 10px rgba(0,0,0,.14)}
-.mobile-nav a.on:active{transform:scale(.94)}
-
-/* Gợn sóng lan ra từ đúng vị trí con trỏ */
-.has-ripple{position:relative;isolation:isolate;overflow:hidden}
-.has-ripple>*{position:relative;z-index:1}
-.tap-ripple{
-  position:absolute;z-index:0;pointer-events:none;border-radius:50%;
-  width:18px;height:18px;left:var(--ripple-x);top:var(--ripple-y);
-  background:currentColor;opacity:.18;transform:translate(-50%,-50%) scale(0);
-  animation:tapRipple .58s ease-out forwards;
-}
-@keyframes tapRipple{
-  0%{opacity:.2;transform:translate(-50%,-50%) scale(0)}
-  65%{opacity:.12}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(13)}
-}
-
-/* Các thành phần xuất hiện mềm khi nội dung thay đổi */
-#prows .prow{animation:priceRowIn .38s var(--tap-ease) both}
-#prows .prow:nth-child(2){animation-delay:.07s}
-@keyframes priceRowIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.calc tbody tr{animation:calcRowIn .32s var(--tap-ease) both}
-@keyframes calcRowIn{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-.calc tbody tr.row-leave{animation:calcRowOut .2s ease forwards;pointer-events:none}
-@keyframes calcRowOut{to{opacity:0;transform:translateX(14px) scale(.98)}}
-#chart svg{transform-origin:top center;animation:chartIn .42s var(--tap-ease) both}
-@keyframes chartIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-#cal:not([hidden]){transform-origin:top left;animation:calendarIn .2s var(--tap-ease) both}
-@keyframes calendarIn{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-#tA.count-pop{animation:totalPop .34s var(--tap-ease)}
-@keyframes totalPop{0%{transform:scale(1)}45%{transform:scale(1.07);color:var(--e7)}100%{transform:scale(1)}}
-
+/* ===== Splash mo dau: xe bon chay qua man hinh ===== */
+.launch-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(18px,4vw,42px);background:radial-gradient(ellipse at 78% 44%,#fff7e9 0,#fff1dc 42%,#f9e4cc 100%);color:#662713;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.launch-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:18px;text-align:left}
+.splash-mark{width:clamp(58px,8vw,82px);height:clamp(58px,8vw,82px);flex:none;display:grid;place-items:center;border-radius:22px;background:#662713;box-shadow:0 10px 22px rgba(102,39,19,.18)}
+.splash-mark svg{width:65%;height:65%}
+.splash-title{margin:0;font-size:clamp(25px,4.6vw,48px);line-height:1.06;font-weight:900;letter-spacing:.025em;color:#662713}
+.splash-subtitle{margin:8px 0 0;font-size:clamp(12px,1.7vw,18px);font-weight:700;color:#8a4a2b;letter-spacing:.02em}
+.splash-skip{position:absolute;right:0;top:0;border:1px solid rgba(102,39,19,.18);border-radius:999px;background:rgba(255,255,255,.58);padding:9px 14px;color:#784029;font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .18s,transform .18s}
+.splash-skip:hover{background:#fff;transform:translateY(-2px)}
+.drive-scene{position:relative;flex:1;min-height:220px;max-height:430px;margin:16px calc(clamp(18px,4vw,42px)*-1) 0;overflow:hidden;isolation:isolate}
+.scene-sun{position:absolute;width:clamp(150px,24vw,270px);height:clamp(150px,24vw,270px);right:9%;top:2%;border-radius:50%;background:linear-gradient(145deg,#ffe8bb,#ffd18a);opacity:.8}
+.scene-tanks{position:absolute;inset:auto 0 18% 0;height:55%;opacity:.45}
+.scene-tanks:before,.scene-tanks:after{content:"";position:absolute;bottom:0;width:18%;height:78%;border:2px solid #d4a77a;border-bottom:0;border-radius:48% 48% 0 0;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(224,174,122,.25),rgba(255,255,255,.55));box-shadow:inset 0 8px 0 rgba(255,255,255,.35)}
+.scene-tanks:before{left:5%}.scene-tanks:after{left:25%;height:58%;width:13%}
+.scene-horizon{position:absolute;left:0;right:0;bottom:16%;height:28%;background:linear-gradient(180deg,transparent,rgba(218,169,119,.17));clip-path:polygon(0 65%,8% 53%,15% 70%,24% 48%,33% 66%,43% 40%,52% 64%,64% 42%,74% 68%,84% 46%,100% 62%,100% 100%,0 100%)}
+.road{position:absolute;left:0;right:0;bottom:8%;height:15%;min-height:34px;background:linear-gradient(180deg,#8b624c 0,#4e372f 17%,#382a25 74%,#6a4938 100%);box-shadow:0 -5px 0 rgba(255,255,255,.22),0 8px 18px rgba(97,53,29,.12)}
+.road:before{content:"";position:absolute;left:0;right:0;top:46%;height:4px;background:repeating-linear-gradient(90deg,rgba(255,231,190,.95) 0 58px,transparent 58px 116px);animation:roadDash .22s linear infinite}
+.road:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,245,224,.72)}
+@keyframes roadDash{to{background-position:-116px 0}}
+.motion-streaks{position:absolute;inset:28% 0 20%;pointer-events:none;opacity:0;animation:streakFade 3.7s ease-out both}
+.motion-streaks i{position:absolute;right:-30%;height:2px;width:25%;background:linear-gradient(90deg,transparent,rgba(255,171,74,.68),transparent);animation:streakPass .8s linear infinite}
+.motion-streaks i:nth-child(1){top:20%;width:23%;animation-delay:.05s}.motion-streaks i:nth-child(2){top:43%;width:17%;animation-delay:.2s}.motion-streaks i:nth-child(3){top:68%;width:30%;animation-delay:.34s}
+@keyframes streakPass{from{transform:translateX(0)}to{transform:translateX(-170vw)}}
+@keyframes streakFade{0%,15%{opacity:0}28%,78%{opacity:.9}100%{opacity:0}}
+.truck-runner{position:absolute;z-index:3;left:0;bottom:-4%;width:min(82vw,900px);min-width:550px;transform:translateX(-115%);animation:truckCross 3.75s cubic-bezier(.35,.02,.55,.98) .12s both}
+.truck-art{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 15px 9px rgba(61,38,27,.2));animation:truckBounce .32s ease-in-out infinite alternate}
+.wheel-spin{transform-box:fill-box;transform-origin:center;animation:wheelSpin .28s linear infinite}
+.wheel-spoke{stroke:#d7d1c9;stroke-width:3;stroke-linecap:round}
+.truck-dust{transform-box:fill-box;transform-origin:center;animation:dustPuff .7s ease-out infinite}
+.truck-dust:nth-of-type(2){animation-delay:.22s}.truck-dust:nth-of-type(3){animation-delay:.42s}
+@keyframes truckCross{0%{transform:translateX(-118%)}100%{transform:translateX(calc(100vw + 118%))}}
+@keyframes truckBounce{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-2px) rotate(-.12deg)}}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+@keyframes dustPuff{0%{transform:scale(.55) translateX(0);opacity:.48}100%{transform:scale(1.45) translateX(-28px);opacity:0}}
+.splash-foot{position:relative;z-index:4;width:min(520px,88%);margin:0 auto 1.2vh;text-align:center}
+.splash-progress{height:9px;padding:2px;border-radius:999px;background:rgba(171,112,71,.2);overflow:hidden}
+.splash-progress span{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#f9a313,#ed6a20);animation:loadProgress 3.65s ease-out .1s both}
+.splash-status{margin:10px 0 0;color:#783b20;font-size:clamp(12px,1.5vw,15px);font-weight:800;letter-spacing:.01em}
+@keyframes loadProgress{0%{width:0}25%{width:28%}62%{width:67%}100%{width:100%}}
 @media(max-width:767px){
-  .btn,.side-toggle,.dn button,.ic,.seg button,.chip,#cal .nv,#cal .dy,
-  .side nav a,.mobile-nav a,.theme-toggle{transition-duration:.13s}
-  .card:active{transform:scale(.997)}
-  .mobile-nav a{min-width:0}
+ .launch-splash{padding:24px 16px 18px}
+ .splash-head{justify-content:flex-start;padding-right:86px;gap:11px}
+ .splash-mark{border-radius:17px}
+ .splash-title{font-size:clamp(21px,7vw,30px)}
+ .splash-subtitle{font-size:11px;margin-top:5px}
+ .splash-skip{right:0;top:4px;padding:8px 10px;font-size:11px}
+ .drive-scene{min-height:190px;max-height:300px;margin:10px -16px 0}
+ .truck-runner{width:100vw;min-width:450px;bottom:0}
+ .road{bottom:9%;height:14%}
+ .splash-foot{width:86%;margin-bottom:2vh}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .tap-ripple{display:none!important}
+ .road:before,.motion-streaks,.truck-art,.wheel-spin,.truck-dust{animation:none!important}
+ .truck-runner{left:50%;transform:translateX(-50%);animation:none!important;width:min(94vw,700px);min-width:0}
+ .splash-progress span{animation:none!important;width:100%}
 }
 
 </style>
 </head>
 <body>
+
+<div class="launch-splash" id="launchSplash" role="status" aria-label="Đang khởi động ứng dụng Bảng giá dầu">
+ <div class="splash-head">
+  <div class="splash-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 52h36M18 27h22M22 52V13a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v39" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M40 20h5a4 4 0 0 1 4 4v16a5 5 0 0 0 10 0V28l-6-7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M29 20c-4 7-8 12-8 18a9 9 0 0 0 18 0c0-6-5-13-10-18Z" fill="#F9A313" stroke="#FFC85E" stroke-width="2"/></svg></div>
+  <div><h1 class="splash-title">BẢNG GIÁ DẦU</h1><p class="splash-subtitle">Tra cứu giá · Tính chi phí · Lịch sử</p></div>
+  <button type="button" class="splash-skip" id="skipSplash">Bỏ qua ✕</button>
+ </div>
+ <div class="drive-scene" aria-hidden="true">
+  <div class="scene-sun"></div><div class="scene-tanks"></div><div class="scene-horizon"></div>
+  <div class="motion-streaks"><i></i><i></i><i></i></div>
+  <div class="truck-runner">
+   <svg class="truck-art" viewBox="0 0 900 300" role="img" aria-label="Xe bồn chở dầu màu cam đang chạy">
+    <defs>
+     <linearGradient id="tankBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".5" stop-color="#f4e9da"/><stop offset="1" stop-color="#d9c4ad"/></linearGradient>
+     <linearGradient id="tankShade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3b99d"/><stop offset=".18" stop-color="#fffaf1"/><stop offset=".72" stop-color="#f2e3d0"/><stop offset="1" stop-color="#c7ad91"/></linearGradient>
+     <linearGradient id="cabOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb22e"/><stop offset=".55" stop-color="#f58213"/><stop offset="1" stop-color="#ce510b"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66727b"/><stop offset="1" stop-color="#1f2c34"/></linearGradient>
+     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9d5ce"/><stop offset="1" stop-color="#66615c"/></linearGradient>
+    </defs>
+    <!-- bụi phía sau xe -->
+    <g opacity=".42" fill="#d9a77b"><circle class="truck-dust" cx="105" cy="224" r="15"/><circle class="truck-dust" cx="145" cy="230" r="10"/><circle class="truck-dust" cx="185" cy="226" r="13"/></g>
+    <!-- khung gầm và bồn -->
+    <g>
+     <path d="M52 175Q52 93 105 78L430 78Q490 80 507 131L510 205H53Z" fill="url(#tankShade)" stroke="#c8ad91" stroke-width="4"/>
+     <ellipse cx="104" cy="142" rx="24" ry="64" fill="#d9c4aa" opacity=".85"/>
+     <path d="M67 140Q83 83 136 82H429Q472 85 493 126L493 156Q346 178 201 164Q112 157 67 173Z" fill="url(#tankBody)" opacity=".95"/>
+     <path d="M64 169Q174 188 298 175Q420 161 498 145L500 182Q376 220 238 209Q128 202 57 190Z" fill="#f28a18"/>
+     <path d="M66 190Q206 218 345 197Q431 185 500 165L500 181Q384 226 240 216Q120 208 62 198Z" fill="#a94b17" opacity=".8"/>
+     <path d="M104 76H433Q470 78 490 113" fill="none" stroke="#8d8174" stroke-width="5" stroke-linecap="round"/>
+     <path d="M126 72h296M148 65h270" stroke="#706c65" stroke-width="4" stroke-linecap="round"/>
+     <path d="M127 64v15m28-18v18m28-18v18m28-18v18m28-18v18m28-18v18m28-18v18m28-18v18m28-18v18m28-18v18" stroke="#82776b" stroke-width="2"/>
+     <path d="M229 130c-9 13-14 21-14 29a20 20 0 0 0 40 0c0-9-11-22-26-29Z" fill="#f6a21a" stroke="#fff0d7" stroke-width="3"/>
+     <path d="M72 141h13m-13 9h13" stroke="#fff" stroke-width="3" opacity=".7"/>
+     <path d="M484 109q15 15 17 37v50" fill="none" stroke="#8c7a68" stroke-width="5"/>
+    </g>
+    <!-- chassis -->
+    <path d="M40 204H640l39 15H54Z" fill="#343638"/>
+    <path d="M56 213H648v10H56Z" fill="#77716a"/>
+    <path d="M75 200h470v8H75Z" fill="#e8ded1"/>
+    <path d="M90 208h28v8H90m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28m32-8h28v8h-28" fill="#b4aaa0"/>
+    <!-- cabina -->
+    <path d="M523 207V125Q526 91 559 83L679 82Q724 82 746 120L790 177V211H523Z" fill="url(#cabOrange)" stroke="#bd4c0c" stroke-width="4"/>
+    <path d="M548 111Q554 93 578 92H632V158H542Z" fill="url(#glass)" stroke="#9f4c16" stroke-width="5"/>
+    <path d="M642 92h34q35 2 50 35l21 31H642Z" fill="url(#glass)" stroke="#a64b11" stroke-width="5"/>
+    <path d="M646 99v54m-90-52 20-2" stroke="#d9e2e4" stroke-width="3" opacity=".35"/>
+    <path d="M684 94q23 7 37 34l13 20h-50Z" fill="#a9b3b8" opacity=".18"/>
+    <path d="M534 164h205l35 43H526Z" fill="#e87510" opacity=".8"/>
+    <path d="M763 170l30 9v26h-39Z" fill="#eb650e"/>
+    <path d="M788 178l16 4v21h-17Z" fill="#eee6d9" stroke="#9b4b1b" stroke-width="3"/>
+    <rect x="779" y="190" width="24" height="10" rx="3" fill="#fff8d7"/>
+    <path d="M530 201h255v14H530Z" fill="#33383b"/>
+    <path d="M554 211h50v7h-50m70-7h30v7h-30" fill="#b7b6b1"/>
+    <!-- gương và đèn -->
+    <path d="M743 112h25l15 20h-23Z" fill="#e7e5df" stroke="#7f4b2c" stroke-width="3"/>
+    <path d="M772 132h9v24" fill="none" stroke="#4b3b31" stroke-width="4"/>
+    <path d="M535 177h-16v16h18" fill="#f8a322" stroke="#98400e" stroke-width="3"/>
+    <path d="M759 205h44" stroke="#fbe6b9" stroke-width="3"/>
+    <!-- bánh xe: mooc -->
+    <g transform="translate(168 225)"><g class="wheel-spin"><circle r="34" fill="#222426"/><circle r="26" fill="#55585a"/><circle r="20" fill="#aeb0ae"/><circle r="9" fill="#44484a"/><path class="wheel-spoke" d="M0-17V-8M17 0H8M0 17V8M-17 0h9M-12-12l7 7m17 17-7-7m7-17-7 7m-17 17 7-7"/></g></g>
+    <g transform="translate(302 225)"><g class="wheel-spin"><circle r="34" fill="#222426"/><circle r="26" fill="#55585a"/><circle r="20" fill="#aeb0ae"/><circle r="9" fill="#44484a"/><path class="wheel-spoke" d="M0-17V-8M17 0H8M0 17V8M-17 0h9M-12-12l7 7m17 17-7-7m7-17-7 7m-17 17 7-7"/></g></g>
+    <g transform="translate(420 225)"><g class="wheel-spin"><circle r="34" fill="#222426"/><circle r="26" fill="#55585a"/><circle r="20" fill="#aeb0ae"/><circle r="9" fill="#44484a"/><path class="wheel-spoke" d="M0-17V-8M17 0H8M0 17V8M-17 0h9M-12-12l7 7m17 17-7-7m7-17-7 7m-17 17 7-7"/></g></g>
+    <!-- bánh xe đầu kéo -->
+    <g transform="translate(594 225)"><g class="wheel-spin"><circle r="38" fill="#222426"/><circle r="29" fill="#55585a"/><circle r="22" fill="#c1c2bf"/><circle r="10" fill="#44484a"/><path class="wheel-spoke" d="M0-19V-9M19 0H9M0 19V9M-19 0h10M-13-13l8 8m18 18-8-8m8-18-8 8m-18 18 8-8"/></g></g>
+    <g transform="translate(744 225)"><g class="wheel-spin"><circle r="38" fill="#222426"/><circle r="29" fill="#55585a"/><circle r="22" fill="#c1c2bf"/><circle r="10" fill="#44484a"/><path class="wheel-spoke" d="M0-19V-9M19 0H9M0 19V9M-19 0h10M-13-13l8 8m18 18-8-8m8-18-8 8m-18 18 8-8"/></g></g>
+    <!-- dè chắn bùn và chi tiết phản quang -->
+    <path d="M128 226q0-42 40-42t40 42m54 0q0-42 40-42t40 42m-137-2h10m112 0h10" fill="none" stroke="#b8b1a8" stroke-width="5"/>
+    <path d="M554 226q0-46 40-46t40 46m70 0q0-46 40-46t40 46" fill="none" stroke="#a8a29a" stroke-width="5"/>
+    <path d="M72 202h400" stroke="#fff0bd" stroke-width="3" stroke-dasharray="16 9" opacity=".9"/>
+   </svg>
+  </div>
+  <div class="road"></div>
+ </div>
+ <div class="splash-foot"><div class="splash-progress"><span></span></div><p class="splash-status">Đang khởi động bảng giá dầu...</p></div>
+</div>
+
 <aside class="side">
  <div class="side-head">
   <div class="logo"><span><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span><b>Bảng giá dầu</b></div>
@@ -547,7 +591,7 @@ function calcRow(tr,setP){const r=rows[+tr.dataset.i],q=quote(r),pin=tr.querySel
   tr._lit=lit;tr._price=price;tr._amt=(lit!=null&&price!=null)?Math.round(lit*price):null;tr.querySelector('.amt').textContent=vn(tr._amt);}
 function totals(){let A=0,L=0,n=0;const by={do:[0,0],do001:[0,0]};
   $('rows').querySelectorAll('tr').forEach(tr=>{if(tr._amt!=null){A+=tr._amt;L+=tr._lit;n++;const k=rows[+tr.dataset.i].key;by[k][0]+=tr._lit;by[k][1]+=tr._amt;}});
-  const totalText=vn(A),totalEl=$('tA');if(totalEl.textContent!==totalText){totalEl.textContent=totalText;totalEl.classList.remove('count-pop');void totalEl.offsetWidth;totalEl.classList.add('count-pop');} $('tN').textContent=L.toLocaleString('vi-VN')+' lít trên '+n+' phiếu';
+  $('tA').textContent=vn(A);$('tN').textContent=L.toLocaleString('vi-VN')+' lít trên '+n+' phiếu';
   $('split').innerHTML=KEYS.filter(k=>by[k][0]).map(k=>'<div><div><span>'+LABEL[k]+'</span><span>'+vn(by[k][1])+' đ</span></div><small>'+by[k][0].toLocaleString('vi-VN')+' lít</small></div>').join('');
   $('copy').disabled=!n;$('csv').disabled=!n;$('clr').disabled=!rows.length;$('empty').hidden=rows.length>0;}
 function renderRows(){$('rows').innerHTML=rows.map(rowHTML).join('');$('rows').querySelectorAll('tr').forEach(tr=>calcRow(tr,true));totals();}
@@ -560,7 +604,7 @@ $('rows').addEventListener('change',e=>{const tr=rowOf(e);if(!tr)return;const r=
   else if(c.contains('c-price')){calcRow(tr,true);}else return;save();});
 $('rows').addEventListener('click',e=>{const tr=rowOf(e);if(!tr)return;const r=rows[+tr.dataset.i];
   if(e.target.closest('.dbtn')){openCal(tr);return;}
-  if(e.target.closest('.del')){if(tr.classList.contains('row-leave'))return;const rowToRemove=rows[+tr.dataset.i];tr.classList.add('row-leave');setTimeout(()=>{const currentIndex=rows.indexOf(rowToRemove);if(currentIndex>=0)rows.splice(currentIndex,1);renderRows();save();},190);}});
+  if(e.target.closest('.del')){rows.splice(+tr.dataset.i,1);renderRows();save();}});
 const addRow=()=>{rows.push({date:sel,key:'do',slot:'after',liters:'',price:null});renderRows();save();const l=$('rows').querySelectorAll('.c-lit');if(l.length)l[l.length-1].focus();};
 $('add').onclick=addRow;$('add2').onclick=addRow;
 $('clr').onclick=()=>{if(rows.length&&confirm('Xóa tất cả các dòng?')){rows=[];renderRows();save();}};
@@ -664,35 +708,26 @@ function loadData(manual){return fetch('data.json?t='+Date.now(),{cache:'no-stor
   .catch(()=>{if(manual)$('msg').textContent='Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.';});}
 $('reload').onclick=()=>{$('msg').textContent='Đang tải…';loadData(true);};
 rows=load();setUpd();renderRows();render();loadData(false);
-
-/* Phản hồi bấm dùng chung: nhấn, nhả và ripple theo vị trí chạm */
-(function addTapFeedback(){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const selector='button:not(:disabled),a[href],.chip,.dy:not(:disabled),.nv:not(:disabled)';
-  let pressed=null,releaseTimer=null;
-  document.addEventListener('pointerdown',e=>{
-    const target=e.target.closest(selector);if(!target)return;
-    if(target.matches('input,select,textarea'))return;
-    pressed=target;target.classList.add('tap-pressed','has-ripple');
-    const box=target.getBoundingClientRect();
-    target.style.setProperty('--ripple-x',(e.clientX-box.left)+'px');
-    target.style.setProperty('--ripple-y',(e.clientY-box.top)+'px');
-    const ripple=document.createElement('span');ripple.className='tap-ripple';
-    target.appendChild(ripple);
-    ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
-    clearTimeout(releaseTimer);releaseTimer=setTimeout(()=>target.classList.remove('tap-pressed'),220);
-  },{passive:true});
-  const release=()=>{if(pressed){pressed.classList.remove('tap-pressed');pressed=null;}clearTimeout(releaseTimer);};
-  document.addEventListener('pointerup',release,{passive:true});
-  document.addEventListener('pointercancel',release,{passive:true});
-  document.addEventListener('pointerleave',release,{passive:true});
-  document.addEventListener('click',e=>{
-    const target=e.target.closest(selector);if(!target)return;
-    target.classList.add('tap-clicked');
-    setTimeout(()=>target.classList.remove('tap-clicked'),180);
-  });
-})();
-
 </script>
+
+<script>
+(()=>{
+ const splash=document.getElementById('launchSplash');
+ const skip=document.getElementById('skipSplash');
+ if(!splash)return;
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=reduce?900:4100;
+ let timer;
+ const close=()=>{
+   if(splash.classList.contains('is-hidden'))return;
+   splash.classList.add('is-hidden');
+   clearTimeout(timer);
+   setTimeout(()=>splash.remove(),650);
+ };
+ skip?.addEventListener('click',close);
+ timer=setTimeout(close,duration);
+})();
+</script>
+
 </body>
 </html>
