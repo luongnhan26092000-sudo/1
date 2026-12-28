@@ -465,12 +465,12 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
  .splash-title{font-size:clamp(20px,6.6vw,29px)}
  .splash-subtitle{font-size:10px;margin-top:5px}
  .scene-sun{right:-4%;top:25%;width:150px;height:150px}
- /* Raise the whole road plane with the tanker, so the wheels stay grounded. */
- .scene-tanks{left:-5%;bottom:25%;width:45%;height:27%}
- .scene-station{right:-8%;bottom:25%;width:44%;height:18%}
- .scene-horizon{bottom:25%}
- .road{height:25%;min-height:130px}
- .truck-runner{left:50%;width:min(124.3vw,847px);bottom:calc(25% - 5px)}
+ /* Raise the complete road plane on phones; scenery and tanker move together. */
+ .scene-tanks{left:-5%;bottom:35%;width:45%;height:27%}
+ .scene-station{right:-8%;bottom:35%;width:44%;height:18%}
+ .scene-horizon{bottom:35%}
+ .road{height:35%;min-height:170px}
+ .truck-runner{left:50%;width:min(124.3vw,847px);bottom:calc(35% - 5px)}
  .splash-foot{bottom:18px;width:75%}
 }
 @media(prefers-reduced-motion:reduce){
