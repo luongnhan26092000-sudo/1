@@ -351,7 +351,7 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
   radial-gradient(ellipse at 76% 30%,rgba(255,255,255,.9),transparent 34%),
   linear-gradient(180deg,#fff6e9 0%,#f7e4cd 57%,#e8c7a7 100%);
  clip-path:inset(0);opacity:1;visibility:visible;
- transition:clip-path .68s cubic-bezier(.7,0,.2,1),opacity .2s ease;
+ transition:clip-path .82s cubic-bezier(.76,0,.24,1),opacity .82s ease;
 }
 .launch-splash.is-revealing{clip-path:inset(0 0 0 100%);opacity:1;pointer-events:none}
 .splash-head{position:absolute;z-index:5;top:clamp(22px,5vh,54px);left:50%;transform:translateX(-50%);width:min(92%,850px);display:flex;align-items:center;justify-content:center;gap:17px;text-align:left;animation:brandArrival .75s ease-out both}
@@ -380,21 +380,19 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 .motion-streaks i:nth-child(1){top:24%;width:23%;animation-delay:.05s}.motion-streaks i:nth-child(2){top:48%;width:17%;animation-delay:.2s}.motion-streaks i:nth-child(3){top:70%;width:30%;animation-delay:.34s}
 @keyframes streakPass{from{transform:translateX(0)}to{transform:translateX(-170vw)}}
 @keyframes streakFade{0%,12%{opacity:0}25%,78%{opacity:.95}100%{opacity:0}}
-.truck-runner{position:absolute;z-index:4;left:0;bottom:9%;width:clamp(680px,104vw,1580px);transform:translate3d(-122%,0,0) scale(.88);transform-origin:center bottom;animation:realTruckPass 3.35s cubic-bezier(.25,.08,.35,1) .12s both;will-change:transform;filter:drop-shadow(0 22px 18px rgba(39,26,20,.22))}
-.truck-art{display:block;width:100%;height:auto;animation:truckSuspension .24s ease-in-out infinite alternate;transform-origin:60% 88%;}
+.truck-runner{position:absolute;z-index:4;left:50%;bottom:9%;width:min(92vw,1680px);transform:translate3d(-155%,0,0) scale(.94);transform-origin:center bottom;animation:realTruckPass 4.25s cubic-bezier(.45,.02,.24,1) .12s both;will-change:transform;filter:drop-shadow(0 22px 18px rgba(39,26,20,.22))}
+.truck-art{display:block;width:100%;height:auto;animation:truckSuspension .32s ease-in-out infinite alternate;transform-origin:60% 88%;}
 .truck-runner:before{content:"";position:absolute;z-index:-1;left:5%;right:2%;bottom:1%;height:12%;background:linear-gradient(90deg,transparent,rgba(24,21,19,.22),transparent);filter:blur(14px);border-radius:50%}
 @keyframes realTruckPass{
- 0%{transform:translate3d(-122%,0,0) scale(.86)}
- 12%{transform:translate3d(-72%,0,0) scale(.94)}
- 35%{transform:translate3d(-22%,0,0) scale(1)}
- 66%{transform:translate3d(37%,0,0) scale(1.06)}
- 84%{transform:translate3d(78%,0,0) scale(1.1)}
- 100%{transform:translate3d(calc(100vw + 122%),0,0) scale(1.14)}
+ 0%{transform:translate3d(-155%,0,0) scale(.94)}
+ 30%{transform:translate3d(-50%,0,0) scale(1)}
+ 38%{transform:translate3d(-50%,0,0) scale(1)}
+ 100%{transform:translate3d(150%,0,0) scale(1.06)}
 }
-@keyframes truckSuspension{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-2px) rotate(-.08deg)}}
+@keyframes truckSuspension{0%{transform:translateY(0)}100%{transform:translateY(-1.5px)}}
 .splash-foot{position:absolute;z-index:6;left:50%;bottom:clamp(18px,4vh,38px);transform:translateX(-50%);width:min(440px,82%);text-align:center;pointer-events:none}
 .splash-progress{height:7px;padding:1px;border-radius:999px;background:rgba(127,78,47,.2);overflow:hidden}
-.splash-progress span{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#f9a313,#ed6a20);animation:loadProgress 3.15s ease-out .1s both}
+.splash-progress span{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#f9a313,#ed6a20);animation:loadProgress 4.0s ease-out .1s both}
 .splash-status{margin:9px 0 0;color:#783b20;font-size:clamp(11px,1.25vw,14px);font-weight:800;letter-spacing:.02em}
 @keyframes loadProgress{0%{width:0}32%{width:30%}72%{width:74%}100%{width:100%}}
 @keyframes brandArrival{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -408,7 +406,7 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
  .scene-tanks{left:-5%;bottom:19%;width:45%;height:27%}
  .scene-station{right:-8%;bottom:20%;width:44%;height:18%}
  .road{height:18%;min-height:94px}
- .truck-runner{width:clamp(720px,180vw,1050px);bottom:9%}
+ .truck-runner{left:50%;width:min(126vw,850px);bottom:11%}
  .splash-foot{bottom:18px;width:75%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -677,23 +675,30 @@ rows=load();setUpd();renderRows();render();loadData(false);
  const skip=document.getElementById('skipSplash');
  if(!splash||!truck)return;
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let closed=false, removalTimer;
+ let closed=false, removalTimer, revealTimer;
  const close=()=>{
    if(closed)return;
    closed=true;
    splash.classList.add('is-revealing');
    document.body.classList.add('app-ready');
    clearTimeout(removalTimer);
-   removalTimer=setTimeout(()=>splash.remove(),760);
+   clearTimeout(revealTimer);
+   removalTimer=setTimeout(()=>splash.remove(),900);
  };
  skip?.addEventListener('click',close);
  if(reduce){setTimeout(close,1000);}
  else{
+   truck.addEventListener('animationstart',e=>{
+     if(e.animationName==='realTruckPass'){
+       // Begin the report reveal while the truck's rear is just leaving the screen.
+       revealTimer=setTimeout(close,2850);
+     }
+   },{once:true});
    truck.addEventListener('animationend',e=>{
      if(e.animationName==='realTruckPass')close();
    },{once:true});
-   // Fallback in case a browser does not dispatch animationend.
-   setTimeout(close,4300);
+   // Fallback for browsers that do not dispatch CSS animation events.
+   setTimeout(close,5200);
  }
 })();
 </script>
