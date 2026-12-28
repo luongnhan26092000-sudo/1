@@ -141,19 +141,26 @@ section{scroll-margin-top:16px}
 .dg{display:flex;gap:6px;align-items:flex-end}.dg b,.dg i{font-size:44px;line-height:60px;font-weight:800;color:var(--amber);font-style:normal}
 .dg b{width:44px;height:60px;background:var(--cin);border-radius:6px;text-align:center}.dg i{width:12px;text-align:center}
 .dg.est b,.dg.est i{color:var(--peach)}.na{font-size:44px;font-weight:800;color:var(--odm)}
-/* Hiệu ứng đổi vùng: giá lật số theo từng nhịp, hàng giá trượt vào và ánh sáng quét qua. */
-.prow.region-row-arrive{animation:regionRowArrive .62s cubic-bezier(.2,.82,.22,1) both}
+/* Hiệu ứng đổi vùng và đổi ngày: giá lật số, hàng giá trượt vào và ánh sáng quét qua. */
+.prow.region-row-arrive,.prow.date-row-arrive{animation:regionRowArrive .62s cubic-bezier(.2,.82,.22,1) both}
 .pv.region-revalue{position:relative;isolation:isolate;animation:regionPricePulse .92s cubic-bezier(.18,.8,.25,1) both}
-.dg.region-roll{position:relative;isolation:isolate}
-.dg.region-roll::after{content:"";position:absolute;z-index:2;top:-4px;bottom:-4px;left:-28%;width:26%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.08) 22%,rgba(255,224,166,.72) 50%,rgba(255,255,255,.12) 76%,transparent);filter:blur(1px);transform:translateX(-160%) skewX(-16deg);animation:regionDigitSheen .9s .08s ease-out both}
-.dg.region-roll b{backface-visibility:hidden;transform-origin:50% 68%;animation:regionDigitFlip .72s cubic-bezier(.18,.82,.22,1) both;animation-delay:var(--digit-delay,0ms);box-shadow:0 0 0 1px rgba(255,207,133,.12),0 7px 18px rgba(255,157,57,.16)}
+.pv.date-revalue{position:relative;isolation:isolate;animation:datePriceRefresh .98s cubic-bezier(.18,.82,.22,1) both}
+.dg.region-roll,.dg.date-roll{position:relative;isolation:isolate}
+.dg.region-roll::after,.dg.date-roll::after{content:"";position:absolute;z-index:2;top:-4px;bottom:-4px;left:-28%;width:26%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.08) 22%,rgba(255,224,166,.72) 50%,rgba(255,255,255,.12) 76%,transparent);filter:blur(1px);transform:translateX(-160%) skewX(-16deg);animation:regionDigitSheen .9s .08s ease-out both}
+.dg.region-roll b,.dg.date-roll b{backface-visibility:hidden;transform-origin:50% 68%;animation:regionDigitFlip .72s cubic-bezier(.18,.82,.22,1) both;animation-delay:var(--digit-delay,0ms);box-shadow:0 0 0 1px rgba(255,207,133,.12),0 7px 18px rgba(255,157,57,.16)}
+.prow.date-row-arrive{animation-name:dateRowRefresh;animation-duration:.72s}
+.dg.date-roll::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.08) 18%,rgba(255,195,112,.9) 48%,rgba(255,255,255,.16) 78%,transparent);animation-duration:1.05s}
+.dg.date-roll b{animation-name:dateDigitRefresh;animation-duration:.82s}
 @keyframes regionRowArrive{0%{opacity:.15;transform:translateY(18px) scale(.985);filter:blur(3px)}58%{opacity:1;transform:translateY(-3px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes dateRowRefresh{0%{opacity:.2;transform:translateY(15px) scale(.985);filter:blur(3px)}52%{opacity:1;transform:translateY(-4px) scale(1.018);filter:blur(0)}78%{transform:translateY(1px) scale(.997)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes regionPricePulse{0%{filter:brightness(.82);transform:scale(.94)}42%{filter:brightness(1.32);transform:scale(1.055)}72%{filter:brightness(1.08);transform:scale(.99)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes datePriceRefresh{0%{filter:brightness(.72);transform:perspective(700px) rotateX(16deg) scale(.88) translateY(8px)}38%{filter:brightness(1.42);transform:perspective(700px) rotateX(-7deg) scale(1.075) translateY(-3px)}68%{filter:brightness(1.12);transform:perspective(700px) rotateX(3deg) scale(.99)}100%{filter:brightness(1);transform:perspective(700px) rotateX(0) scale(1) translateY(0)}}
+@keyframes dateDigitRefresh{0%{opacity:0;transform:perspective(560px) rotateX(92deg) translateY(17px) scale(.72);filter:brightness(2)}46%{opacity:1;transform:perspective(560px) rotateX(-17deg) translateY(-3px) scale(1.14);filter:brightness(1.55)}74%{transform:perspective(560px) rotateX(7deg) translateY(1px) scale(.98);filter:brightness(1.12)}100%{opacity:1;transform:perspective(560px) rotateX(0) translateY(0) scale(1);filter:brightness(1)}}
 @keyframes regionDigitFlip{0%{opacity:0;transform:perspective(520px) rotateX(-88deg) translateY(-16px) scale(.76);filter:brightness(1.8)}48%{opacity:1;transform:perspective(520px) rotateX(14deg) translateY(3px) scale(1.12);filter:brightness(1.35)}74%{transform:perspective(520px) rotateX(-5deg) translateY(-1px) scale(.985);filter:brightness(1.08)}100%{opacity:1;transform:perspective(520px) rotateX(0) translateY(0) scale(1);filter:brightness(1)}}
 @keyframes regionDigitSheen{0%{transform:translateX(-160%) skewX(-16deg);opacity:0}18%{opacity:1}100%{transform:translateX(650%) skewX(-16deg);opacity:0}}
 .seg button.region-pulse{animation:regionChoicePulse .62s cubic-bezier(.2,.8,.2,1)}
 @keyframes regionChoicePulse{0%{transform:scale(1)}35%{transform:scale(1.075);box-shadow:0 0 0 5px rgba(242,101,41,.18)}100%{transform:scale(1);box-shadow:0 1px 2px rgba(102,39,19,.15)}}
-@media(prefers-reduced-motion:reduce){.prow.region-row-arrive,.pv.region-revalue,.dg.region-roll::after,.dg.region-roll b,.seg button.region-pulse{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.prow.region-row-arrive,.prow.date-row-arrive,.pv.region-revalue,.pv.date-revalue,.dg.region-roll::after,.dg.region-roll b,.dg.date-roll::after,.dg.date-roll b,.seg button.region-pulse{animation:none!important}}
 
 .pc{text-align:right;margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}.pc small{color:var(--odm)}
 .pl{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;margin-left:6px}
@@ -707,7 +714,7 @@ const vn=n=>(n==null||!isFinite(n)||Math.round(n)===0)?'–':Math.round(n).toLoc
 const $=id=>document.getElementById(id),today=fmtISO(new Date());
 const minD=(()=>{const d=parse(today);d.setDate(1);d.setMonth(d.getMonth()-1);return fmtISO(d);})();
 let lastData=today<DATA_THROUGH?today:DATA_THROUGH,sel=lastData,touched=false,region='v1',rows=[],show={do:true,do001:true};
-let regionChangeAnimation=false;
+let regionChangeAnimation=false,dateChangeAnimation=false;
 const nr=()=>region.slice(1);
 function pv(p,k){const x=p['v'+nr()][k];if(x!=null)return{v:x,est:false};const e=(p['e'+nr()]||{})[k];return e!=null?{v:e,est:true}:{v:null,est:false};}
 function periodAt(d,t){const s=d+'T'+(t||'23:59');let f=null;for(const p of PERIODS){if(p.from<=s)f=p;else break;}return f;}
@@ -729,7 +736,8 @@ function renderBoard(){
       pill=d<0?'<span class="pl dn_">'+(e?'≈ ':'')+t('decrease')+' '+vn(-d)+' '+t('currencyShort')+' ('+pc+'%)</span>':d>0?'<span class="pl up">'+(e?'≈ ':'')+t('increase')+' '+vn(d)+' '+t('currencyShort')+' ('+pc+'%)</span>':'<span class="pl eq">'+t('unchanged')+'</span>';
       cmp=t('comparedTo',{date:dm(prev.from.slice(0,10)),price:b.v.toLocaleString(numberLocale())});}
     if(c.est)pill+='<span class="pl es">'+t('estimated')+'</span>';
-    out+='<div class="prow'+(regionChangeAnimation?' region-row-arrive':'')+'"'+(regionChangeAnimation?' style="animation-delay:'+(n*125)+'ms"':'')+'><div class="pn"><span class="rd'+(n?' o':'')+'"></span><div><b>'+LABEL[k]+'</b><small>'+fuelFull(k)+'</small></div></div><div class="pv'+(regionChangeAnimation?' region-revalue':'')+'">'+(c.v==null?'<span class="na">—</span>':digits(c.v,c.est,regionChangeAnimation))+'<em>'+t('perLiter')+'</em></div><div class="pc"><div>'+pill+'</div><small>'+cmp+'</small></div></div>';
+    const animatePrice=regionChangeAnimation||dateChangeAnimation;
+    out+='<div class="prow'+(regionChangeAnimation?' region-row-arrive':'')+(dateChangeAnimation?' date-row-arrive':'')+'"'+(animatePrice?' style="animation-delay:'+(n*125)+'ms"':'')+'><div class="pn"><span class="rd'+(n?' o':'')+'"></span><div><b>'+LABEL[k]+'</b><small>'+fuelFull(k)+'</small></div></div><div class="pv'+(regionChangeAnimation?' region-revalue':'')+(dateChangeAnimation?' date-revalue':'')+'">'+(c.v==null?'<span class="na">—</span>':digits(c.v,c.est,animatePrice).replace('region-roll',dateChangeAnimation?'date-roll':'region-roll'))+'<em>'+t('perLiter')+'</em></div><div class="pc"><div>'+pill+'</div><small>'+cmp+'</small></div></div>';
   });
   $('prows').innerHTML=out;
   let cap=p?t('capFrom',{time:p.from.slice(11),date:fmtVN(p.from.slice(0,10))}):t('noPriceData');
@@ -737,6 +745,7 @@ function renderBoard(){
   if(cur[0]!=null&&cur[1]!=null)cap+=t('twoGradesDiff',{amount:(cur[1]-cur[0]).toLocaleString(numberLocale())});
   $('cap').textContent=cap;
   regionChangeAnimation=false;
+  dateChangeAnimation=false;
 }
 /* ---- tính tiền ---- */
 const parseL=s=>{s=String(s).trim().replace(/\./g,'').replace(',','.');if(!s)return null;const n=parseFloat(s);return isNaN(n)?null:n;};
@@ -822,7 +831,7 @@ function renderHist(){
       return '<td class="r">'+(c.v==null?'–':(c.est?'≈ ':'')+c.v.toLocaleString(numberLocale()))+'</td><td class="r '+cl+'">'+ch+'</td>';}).join('');
     return '<tr class="'+(e.p===cur?'hl':'')+'"><td class="d"><button data-d="'+e.d+'">'+fmtVN(e.d)+'</button></td>'+cells+'</tr>';}).join('');
 }
-$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;sel=b.dataset.d;touched=true;render();$('gia').scrollIntoView({behavior:'smooth'});});
+$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const nextDate=b.dataset.d;if(nextDate===sel)return;dateChangeAnimation=boardValuesAt(nextDate).some((v,i)=>v!==boardValuesAt(sel)[i]);sel=nextDate;touched=true;render();$('gia').scrollIntoView({behavior:'smooth'});});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{show[c.dataset.k]=!show[c.dataset.k];c.classList.toggle('on',show[c.dataset.k]);c.setAttribute('aria-pressed',show[c.dataset.k]);renderHist();}));
 
 function renderSide(){const n=PERIODS.length,p=PERIODS[n-1],pr=PERIODS[n-2];if(!p)return;
@@ -915,7 +924,8 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
  document.querySelectorAll('#languageChoices [data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 /* ---- điều khiển chung ---- */
 function render(){document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
-const go=d=>{if(d<minD||d>lastData)return;sel=d;touched=true;render();};
+const boardValuesAt=d=>{const p=periodAt(d);return KEYS.map(k=>p?pv(p,k).v:null);};
+const go=d=>{if(d<minD||d>lastData||d===sel)return;dateChangeAnimation=boardValuesAt(d).some((v,i)=>v!==boardValuesAt(sel)[i]);sel=d;touched=true;render();};
 $('prev').onclick=()=>go(addDays(sel,-1));$('next').onclick=()=>go(addDays(sel,1));$('today').onclick=()=>go(lastData);
 $('selDate').onchange=e=>e.target.value&&go(e.target.value);
 document.querySelectorAll('#rgSeg button').forEach(b=>b.onclick=()=>{if(b.dataset.r===region)return;region=b.dataset.r;regionChangeAnimation=true;renderRows();render();b.classList.remove('region-pulse');void b.offsetWidth;b.classList.add('region-pulse');setTimeout(()=>b.classList.remove('region-pulse'),750);});
