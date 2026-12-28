@@ -17,7 +17,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:13px/20px "Nunito San
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--e5);outline-offset:1px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.side{width:232px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px 8px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.side{width:232px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px 2px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
 
 /* Sidebar: header va nut thu gon cung mot hang, theo kieu ChatGPT */
 .side{transition:width .22s ease,padding .22s ease;position:sticky;top:0;height:100vh;align-self:flex-start;z-index:30;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain}
@@ -27,7 +27,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .side-toggle{position:static;z-index:20;width:34px;height:34px;flex:none;margin:0;border:1px solid var(--bi);border-radius:9px;background:#fff;color:var(--ink2);display:grid;place-items:center;box-shadow:0 2px 7px rgba(43,30,23,.10)}
 .side-toggle:hover{background:var(--sub)}
 .side-toggle svg{width:17px;height:17px;transition:transform .22s ease}
-.side.collapsed{width:64px;padding:20px 8px 8px;align-items:stretch;gap:18px}
+.side.collapsed{width:64px;padding:20px 8px 2px;align-items:stretch;gap:18px}
 .side.collapsed .side-head{flex-direction:column;gap:10px}
 .side.collapsed .side-head .logo{padding:0;justify-content:center;flex:none}
 .side.collapsed .side-head .logo b,.side.collapsed .sb,.side.collapsed .set{display:none!important}
@@ -62,7 +62,8 @@ body.sidebar-collapsed main{width:calc(100% - 64px)}
 .data-status .data-date{width:100%;margin:0;text-align:center;font-weight:700;color:var(--ink2)}
 .data-status #reload{align-self:center}
 .data-status #msg{width:100%;text-align:center;margin:0;min-height:0}
- .settings-launcher{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center}
+ /* Vùng giá dùng phần khoảng trống tự động; nút cài đặt nằm sát bên dưới. */
+ .settings-launcher{margin-top:0;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center}
 .settings-gear{width:100%;min-height:42px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:var(--ink2);font-weight:600;text-align:left;transition:background .18s ease,color .18s ease,transform .18s ease}
 .settings-gear svg{width:21px;height:21px;flex:none;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .settings-gear span{font-size:14px;line-height:20px;white-space:nowrap}
