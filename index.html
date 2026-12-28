@@ -465,12 +465,12 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
  .splash-title{font-size:clamp(20px,6.6vw,29px)}
  .splash-subtitle{font-size:10px;margin-top:5px}
  .scene-sun{right:-4%;top:25%;width:150px;height:150px}
- /* Mobile framing: road plane at 45%; tanker scaled down by 8%, keeping its lower position. */
- .scene-tanks{left:-5%;bottom:45%;width:45%;height:27%}
- .scene-station{right:-8%;bottom:45%;width:44%;height:18%}
- .scene-horizon{bottom:45%}
- .road{height:45%;min-height:170px}
- .truck-runner{left:50%;width:min(114.36vw,779px);bottom:calc(35% - 5px)}
+ /* Mobile framing: road plane at 40%; tanker is 3% smaller than the previous mobile version. */
+ .scene-tanks{left:-5%;bottom:40%;width:45%;height:27%}
+ .scene-station{right:-8%;bottom:40%;width:44%;height:18%}
+ .scene-horizon{bottom:40%}
+ .road{height:40%;min-height:170px}
+ .truck-runner{left:50%;width:min(110.93vw,756px);bottom:calc(35% - 5px)}
  .splash-foot{bottom:18px;width:75%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -478,7 +478,7 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
  .truck-runner{left:50%;width:min(105.48vw,1442.9px);min-width:0;transform:translateX(-50%);animation:none!important}
  .splash-progress span{animation:none!important;width:100%}
 }
-@media(max-width:767px) and (prefers-reduced-motion:reduce){.truck-runner{width:min(107.27vw,1467px)}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.truck-runner{width:min(104.05vw,1423px)}}
 @keyframes appArrival{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 body.app-ready .side,body.app-ready main{animation:appArrival .48s ease-out both}
 @media(prefers-reduced-motion:reduce){body.app-ready .side,body.app-ready main{animation:none}}
