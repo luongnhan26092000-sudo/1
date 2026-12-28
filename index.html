@@ -584,6 +584,26 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
   }
 }
 
+
+/* Mobile calculator: make each receipt card follow dark mode instead of staying white. */
+@media (max-width:767px){
+  html[data-theme="dark"] .calc tbody tr{
+    background:#2B211B !important;
+    border-color:var(--line) !important;
+    color:var(--ink);
+  }
+  html[data-theme="dark"] .calc tbody td{
+    background:transparent;
+    color:var(--ink);
+  }
+  html[data-theme="dark"] .calc tbody td::before{
+    color:var(--ink3);
+  }
+  html[data-theme="dark"] .calc .empty{
+    background:transparent;
+    color:var(--ink2);
+  }
+}
 </style>
 </head>
 <body>
