@@ -741,7 +741,7 @@ function periodAt(d,t){const s=d+'T'+(t||'23:59');let f=null;for(const p of PERI
 function adjOf(d){const p=periodAt(d),i=PERIODS.indexOf(p);return p&&i>0&&p.from.slice(0,10)===d&&p.from.slice(11)!=='00:00'?p.from.slice(11):null;}
 const sgn=(d,e)=>(e?'≈ ':'')+(d>0?'+':d<0?'−':'')+vn(Math.abs(d));
 /* ---- bảng giá ---- */
-function digits(v,est,animate=false){const s=v.toLocaleString(numberLocale());let n=0;const cells=[...s].map(c=>c==='.'?'<i>.</i>':'<b'+(animate?' style="--digit-delay:'+((n++)*34)+'ms"':'')+'>'+c+'</b>').join('');return '<span class="dg'+(est?' est':'')+(animate?' region-roll':'')+'" role="img" aria-label="'+t('priceAria',{price:s})+'">'+cells+'</span>'; }
+function digits(v,est,animate=false){const s=v.toLocaleString(numberLocale());let n=0;const cells=[...s].map(c=>(c==='.'||c===',')?'<i>'+c+'</i>':'<b'+(animate?' style="--digit-delay:'+((n++)*34)+'ms"':'')+'>'+c+'</b>').join('');return '<span class="dg'+(est?' est':'')+(animate?' region-roll':'')+'" role="img" aria-label="'+t('priceAria',{price:s})+'">'+cells+'</span>'; }
 function renderBoard(){
   const p=periodAt(sel),i=PERIODS.indexOf(p),prev=i>0?PERIODS[i-1]:null,adj=adjOf(sel);
   $('h1').textContent=t('oilPriceDate',{date:fmtVN(sel)});
