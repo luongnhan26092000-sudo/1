@@ -961,19 +961,33 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 
 
 <style id="hide-redundant-location-fields">
-/* After a commune/ward is selected, its province is already known.
-   Keep the underlying select in the DOM for the existing pricing logic,
-   but remove the duplicate manual address/province controls from view. */
+/* Once a province is chosen from the map or list, the map is the active
+   province selector. Hide duplicate address/province controls but keep the
+   underlying select in the DOM for existing pricing and Apply logic. */
+.location-overlay.has-selected-province #provinceNameIndex,
+.location-overlay.has-selected-province .location-label[for="provinceSelect"],
+.location-overlay.has-selected-province #provinceSelect,
 .location-overlay.has-selected-ward #provinceNameIndex,
 .location-overlay.has-selected-ward .location-label[for="provinceSelect"],
 .location-overlay.has-selected-ward #provinceSelect {
   display: none !important;
 }
+.location-overlay.has-selected-province #wardExplorer,
 .location-overlay.has-selected-ward #wardExplorer {
   margin-top: 8px;
 }
 </style>
 
+
+<style id="simplified-province-picker-ui">
+/* Keep one simple workflow: choose province on the map, then choose commune/ward.
+   Retain the hidden select as the JS state source for pricing and Apply logic. */
+#provinceNameIndex,
+.location-label[for="provinceSelect"],
+#provinceSelect {
+  display: none !important;
+}
+</style>
 </head>
 <body>
 
@@ -1785,7 +1799,9 @@ function loadProvinceMap(){
      else{badge.textContent='?';copy.textContent=mapTileName(val)+' · '+t('chooseMixedArea');}
    }
    const wardSummary=activeWardDraft();
-   locationOverlay.classList.toggle('has-selected-ward',!!(val&&val!=='manual'&&wardSummary));
+   const hasProvince=!!(val&&val!=='manual'&&rule);
+   locationOverlay.classList.toggle('has-selected-province',hasProvince);
+   locationOverlay.classList.toggle('has-selected-ward',!!(hasProvince&&wardSummary));
    if(val&&val!=='manual'&&wardSummary){
      const wardLabel=lang==='en'?'Commune/ward: ':'Xã/phường: ';
      copy.textContent+=' · '+wardLabel+wardDisplayName(wardSummary);
