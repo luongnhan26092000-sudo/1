@@ -708,10 +708,12 @@ html[data-theme="dark"] .location-close:hover{background:#342A23}
 @media(prefers-reduced-motion:reduce){.location-dialog{animation:none!important}.location-trigger{transition:none!important}}
 
 
-/* User reference map: locally embedded raster map with interactive province hit areas */
-.province-map-stage{background:#fff!important;border:1px solid rgba(80,65,50,.13)}
-.province-map-svg{width:100%;height:100%;max-width:100%;display:block}
-.province-map-image{pointer-events:none;user-select:none}
+/* User reference map: local raster background with a lightweight SVG interaction layer */
+.province-map-stage{position:relative;background:#fff!important;border:1px solid rgba(80,65,50,.13);isolation:isolate}
+.province-map-raster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:0;pointer-events:none;user-select:none}
+.province-map-svg{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block;z-index:1;background:transparent}
+.province-map-loading,.province-map-error{position:absolute;inset:0;margin:auto;z-index:3;background:rgba(255,255,255,.92);border-radius:12px}
+.province-map-loading[hidden],.province-map-error[hidden]{display:none!important}
 .province-shape{fill-opacity:.10;stroke:transparent;stroke-width:1.1;transition:fill-opacity .18s ease,stroke .18s ease,filter .18s ease;cursor:pointer}
 .province-shape[data-zone="v1"]{fill:var(--map-v1);fill-opacity:.10}
 .province-shape[data-zone="v2"]{fill:var(--map-v2);fill-opacity:.10}
@@ -1151,16 +1153,19 @@ function renderProvinceMap(){
    provinceMapSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
    provinceMapSvg.setAttribute('aria-label',lang==='en'?'Interactive map of Vietnam’s 34 provinces and cities':'Bản đồ tham chiếu 34 tỉnh/thành Việt Nam, có thể chạm để chọn');
 
-   // Use the exact reference map supplied by the user as a local embedded image.
-   const bg=document.createElementNS(NS,'image');
-   bg.setAttribute('class','province-map-image');
-   bg.setAttribute('x','0');bg.setAttribute('y','0');
-   bg.setAttribute('width','380');bg.setAttribute('height','760');
-   bg.setAttribute('preserveAspectRatio','none');
-   bg.setAttribute('href',provinceMapImage);
-   bg.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',provinceMapImage);
-   bg.setAttribute('pointer-events','none');
-   provinceMapSvg.appendChild(bg);
+   // Use a normal HTML image for the reference map. Raster images inside SVG can
+   // fail to paint in some mobile browsers even though the SVG interaction layer works.
+   const stage=$('provinceMapStage');
+   let raster=stage.querySelector('.province-map-raster');
+   if(!raster){
+     raster=document.createElement('img');
+     raster.className='province-map-raster';
+     raster.alt='';
+     raster.setAttribute('aria-hidden','true');
+     raster.decoding='async';
+     stage.insertBefore(raster,provinceMapSvg);
+   }
+   if(raster.src!==provinceMapImage)raster.src=provinceMapImage;
 
    provinceMapKeyToFeature.clear();
    provinceSMapData.forEach(item=>{
@@ -1220,8 +1225,17 @@ function renderProvinceMap(){
    syncProvinceMapSelection();
 }
 function loadProvinceMap(){
-   if(provinceMapPromise){if(provinceMapSvg.hidden)renderProvinceMap();return Promise.resolve(true);}
-   renderProvinceMap();return Promise.resolve(true);
+   try{
+     if(provinceMapPromise){if(provinceMapSvg.hidden)renderProvinceMap();return Promise.resolve(true);}
+     renderProvinceMap();
+     return Promise.resolve(true);
+   }catch(err){
+     console.error('Province map render failed:',err);
+     provinceMapSvg.hidden=true;
+     provinceMapLoading.hidden=true;
+     provinceMapError.hidden=false;
+     return Promise.resolve(false);
+   }
  }
  function syncProvinceMapSelection(){
    if(!provinceMapSvg)return;const selected=provinceSelect.value;
