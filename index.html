@@ -1259,6 +1259,33 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 }
 </style>
 
+
+<style id="remove-selection-column-scrollbar">
+/* Desktop: let the selection column grow naturally with its content.
+   The dialog itself remains the only page-level scroll container when needed. */
+@media (min-width: 768px) {
+  .location-side-panel {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    position: static !important;
+    align-self: stretch !important;
+    padding-right: 0 !important;
+    overscroll-behavior: auto !important;
+  }
+  .location-side-panel .location-dialog-actions {
+    position: static !important;
+    margin-top: 8px !important;
+    background: transparent !important;
+  }
+  html[data-theme="light"] .location-side-panel .location-dialog-actions {
+    background: transparent !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
