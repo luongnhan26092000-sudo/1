@@ -3,49 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khôi phục bảng giá dầu</title>
+<title>Khôi phục index.html bản 8h31</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#30231d;background:#f7f4f1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}
-main{width:min(720px,100%);background:#fff;border:1px solid #ece4de;border-radius:18px;padding:26px;box-shadow:0 10px 32px #66271312}
-h1{margin:0 0 8px;color:#662713;font-size:24px}p{line-height:1.6;color:#5c4a40}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-button,.link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:0;border-radius:10px;background:#faa61a;color:#662713;font-weight:800;text-decoration:none;cursor:pointer}
-.link{background:#fff4ec;border:1px solid #f2dfcf;color:#8b421d}
-button:disabled{opacity:.55;cursor:wait}.status{white-space:pre-wrap;line-height:1.55;padding:13px 14px;background:#faf8f6;border-radius:10px;min-height:48px;color:#5c4a40}
-.ok{background:#e8f5ef;color:#185b3b}.err{background:#fff0ed;color:#9c321e}.note{font-size:13px;color:#7a675c}
-code{background:#fff4ec;padding:2px 5px;border-radius:5px}
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b1e17;background:#f7f4f1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(620px,100%);background:#fff;border:1px solid #ece4de;border-radius:18px;padding:28px;box-shadow:0 8px 32px #66271312}
+h1{font-size:22px;margin:0 0 10px}p{line-height:1.6;color:#5c4a40}
+button,.link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;padding:0 18px;font-weight:700;text-decoration:none;cursor:pointer}
+button{border:0;background:#faa61a;color:#662713}button:disabled{opacity:.55;cursor:wait}
+.link{border:1px solid #d8cbc1;color:#b2461a;margin-left:8px}
+#status{margin-top:16px;padding:12px;border-radius:10px;background:#faf8f6;white-space:pre-wrap;font-size:14px}
+small{display:block;margin-top:18px;color:#7a675c;line-height:1.5}
+@media(max-width:520px){.link{margin:10px 0 0;width:100%}button{width:100%}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Khôi phục ứng dụng bảng giá dầu</h1>
-  <p>Mình đã kiểm tra repository GitHub. File <b>index.html</b> trên nhánh <b>main</b> hiện vẫn là ứng dụng bảng giá dầu đầy đủ (không phải file công cụ phân vùng). File <b>data.json</b> cũng còn dữ liệu giá đến ngày <b>29/12/2026</b>.</p>
-  <div class="actions">
-    <button id="restore">Tải lại index.html gốc</button>
-    <a class="link" href="https://raw.githubusercontent.com/luongnhan26092000-sudo/1/main/index.html" target="_blank" rel="noopener">Mở mã nguồn gốc</a>
-  </div>
-  <div id="status" class="status">Nhấn “Tải lại index.html gốc”. File sẽ được tải về để thay cho index.html đang lỗi trong repository.</div>
-  <p class="note">Không thay hoặc xóa <code>data.json</code> lúc này. Dữ liệu trên GitHub vẫn tồn tại. Sau khi tải file, vào repository <code>luongnhan26092000-sudo/1</code>, thay đúng file <code>index.html</code> ở thư mục gốc rồi Commit changes.</p>
+  <h1>Khôi phục index.html bản trước 8h31</h1>
+  <p>Trang này tải nguyên mã nguồn <b>index.html</b> từ commit bạn đã gửi: <code>a8c8c623a70a735f3493163ad54467ed6c15511c</code>. Đây là trang trung gian để tải đúng file, không phải website cần đưa lên GitHub.</p>
+  <button id="download">Tải index.html bản 8h31</button>
+  <a class="link" id="direct" href="https://raw.githubusercontent.com/luongnhan26092000-sudo/1/a8c8c623a70a735f3493163ad54467ed6c15511c/index.html" target="_blank" rel="noopener">Mở mã nguồn gốc</a>
+  <div id="status" role="status">Sẵn sàng tải. Bấm nút màu vàng.</div>
+  <small>Sau khi tải xong, mở GitHub repository của bạn, thay file <code>index.html</code> bằng file vừa tải rồi Commit changes. Không thay hoặc xóa <code>data.json</code> và các file khác.</small>
 </main>
 <script>
-const SOURCE='https://raw.githubusercontent.com/luongnhan26092000-sudo/1/main/index.html';
-const btn=document.getElementById('restore');
-const box=document.getElementById('status');
+const url='https://raw.githubusercontent.com/luongnhan26092000-sudo/1/a8c8c623a70a735f3493163ad54467ed6c15511c/index.html';
+const btn=document.getElementById('download'), status=document.getElementById('status');
 btn.addEventListener('click',async()=>{
-  btn.disabled=true;box.className='status';box.textContent='Đang tải bản index.html gốc từ GitHub…';
+  btn.disabled=true; status.textContent='Đang tải mã nguồn gốc từ GitHub…';
   try{
-    const res=await fetch(SOURCE+'?restore='+Date.now(),{cache:'no-store'});
-    if(!res.ok)throw new Error('GitHub trả về HTTP '+res.status);
-    const html=await res.text();
-    if(!html.includes('<title data-i18n="appName">Bảng giá dầu</title>')||!html.includes('provinceMapSvg')||!html.includes('data.json')){
-      throw new Error('Nội dung tải về không khớp ứng dụng bảng giá dầu; mình đã dừng, không xuất file.');
-    }
-    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
-    box.className='status ok';box.textContent='Đã tải bản index.html gốc ('+html.length.toLocaleString('vi-VN')+' ký tự).\n\nThay file index.html trong repository bằng file vừa tải và Commit changes. Không cần thay data.json.';
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok) throw new Error('GitHub trả về HTTP '+res.status);
+    const text=await res.text();
+    if(!/^\s*<!doctype html/i.test(text)||!text.includes('<html')) throw new Error('Nội dung nhận được không phải HTML hợp lệ.');
+    const blob=new Blob([text],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='index.html';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    status.textContent='Đã tải index.html từ commit bạn cung cấp. Dùng file vừa tải để thay index.html trong GitHub.';
   }catch(e){
-    box.className='status err';box.textContent='Không tải tự động được: '+(e.message||e)+'\n\nDùng nút “Mở mã nguồn gốc” để mở file trên GitHub, sau đó chọn Download raw hoặc lưu nội dung thành index.html.';
+    status.textContent='Không tải tự động được: '+e.message+'\nBấm “Mở mã nguồn gốc”, sau đó nhấn Ctrl+S và lưu tên index.html.';
   }finally{btn.disabled=false;}
 });
 </script>
