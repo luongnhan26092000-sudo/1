@@ -1122,6 +1122,37 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 }
 </style>
 
+<style id="map-opposite-side-actions">
+/* Keep Cancel / Apply with the right-hand controls, opposite the map column. */
+@media (min-width: 768px) {
+  .location-side-panel .location-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    width: 100%;
+    margin-top: 4px;
+    padding: 12px 0 5px;
+    background: linear-gradient(to bottom, rgba(33,28,24,0), #211C18 22%);
+    border-top: 1px solid var(--line);
+    justify-content: flex-end;
+  }
+  html[data-theme="light"] .location-side-panel .location-dialog-actions {
+    background: linear-gradient(to bottom, rgba(250,248,246,0), var(--sub) 22%);
+  }
+}
+@media (max-width: 767px) {
+  .location-side-panel .location-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    margin-top: 8px;
+    padding: 12px 0 max(5px, env(safe-area-inset-bottom));
+    background: var(--sub);
+    justify-content: flex-end;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -1315,9 +1346,9 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
     </div>
     <p class="location-island-note" data-i18n="islandNote">Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.</p>
     <p class="location-source" data-i18n="locationSource">Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.</p>
+    <div class="location-dialog-actions"><button type="button" class="btn" id="locationCancel" data-i18n="cancel">Hủy</button><button type="button" class="btn main" id="locationApply" data-i18n="applyLocation" disabled>Áp dụng</button></div>
     </div><!-- /.location-side-panel -->
    </div>
-   <div class="location-dialog-actions"><button type="button" class="btn" id="locationCancel" data-i18n="cancel">Hủy</button><button type="button" class="btn main" id="locationApply" data-i18n="applyLocation" disabled>Áp dụng</button></div>
   </section>
  </div>
  <div class="settings-scrim" id="settingsScrim" hidden></div>
