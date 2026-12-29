@@ -725,6 +725,55 @@ html[data-theme="dark"] .location-close:hover{background:#342A23}
 .province-hit-point:hover,.province-hit-point:focus-visible{fill:rgba(255,166,50,.25)!important;stroke:var(--e7)!important;stroke-width:2.2!important}
 .province-hit-point.is-selected{fill:rgba(255,166,50,.28)!important;stroke:var(--cocoa)!important;stroke-width:2.4!important}
 @media(max-width:767px){.province-map-stage{height:560px;min-height:520px}}
+
+/* Province map interaction: visible region coding + reliable pointer/touch targets */
+.province-map-stage{position:relative;touch-action:pan-y;}
+.province-map-raster{pointer-events:none!important;z-index:0!important;}
+.province-map-svg{z-index:2!important;pointer-events:auto!important;overflow:visible;touch-action:manipulation;}
+.province-shape{pointer-events:all!important;stroke:rgba(255,250,242,.95)!important;stroke-width:1.25!important;fill-opacity:.62!important;cursor:pointer;}
+.province-shape[data-zone="v1"]{fill:var(--map-v1)!important;}
+.province-shape[data-zone="v2"]{fill:var(--map-v2)!important;}
+.province-shape[data-zone="mixed"]{fill:var(--map-mixed)!important;}
+.province-shape[data-zone="unknown"]{fill:var(--map-unknown)!important;}
+.province-shape:hover,.province-shape:focus-visible{fill-opacity:.88!important;stroke:#fff!important;stroke-width:2.4!important;filter:drop-shadow(0 2px 5px rgba(30,18,10,.42));outline:none;}
+.province-shape.is-selected{fill:var(--e7)!important;fill-opacity:.94!important;stroke:#fff!important;stroke-width:3!important;filter:drop-shadow(0 2px 7px rgba(245,157,45,.7));}
+.province-hit-point{pointer-events:all!important;fill:rgba(255,255,255,.015)!important;fill-opacity:.015!important;stroke:rgba(255,255,255,.001)!important;stroke-width:1!important;cursor:pointer;}
+.province-hit-point:hover,.province-hit-point:focus-visible{fill:rgba(255,172,66,.44)!important;stroke:#fff!important;stroke-width:2!important;}
+.province-hit-point.is-selected{fill:rgba(255,190,80,.58)!important;stroke:#fff!important;stroke-width:2.5!important;}
+.province-map-selection{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(35,24,18,.91);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;}
+.province-map-selection[hidden]{display:none!important;}
+.province-map-selection strong{font-size:13px;font-weight:800;min-width:0;}
+.province-map-selection span{font-size:11px;color:#ffd49f;text-align:right;flex:none;}
+@media(max-width:767px){.province-map-selection{left:8px;right:8px;bottom:8px;padding:9px 11px}.province-map-selection strong{font-size:12px}.province-map-selection span{font-size:10px}}
+html[data-theme="light"] .province-map-selection{background:rgba(255,255,255,.94);color:#3e2a1c;border-color:rgba(110,76,48,.18);box-shadow:0 8px 22px rgba(75,50,25,.14);}
+html[data-theme="light"] .province-map-selection span{color:#9a5424;}
+
+
+/* Final province map: self-contained colored SVG polygons with usable touch targets */
+.province-map-stage{background:#fff!important;border:1px solid rgba(80,65,50,.14)!important;isolation:isolate;}
+.province-map-raster{display:none!important;}
+.province-map-svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;display:block!important;pointer-events:auto!important;overflow:visible;touch-action:manipulation;}
+.province-map-svg[hidden]{display:none!important;}
+.province-shape{pointer-events:all!important;cursor:pointer!important;stroke:#fff!important;stroke-width:1.45!important;stroke-linejoin:round!important;stroke-linecap:round!important;fill-opacity:.96!important;transition:filter .16s ease,opacity .16s ease,stroke-width .16s ease!important;}
+.province-shape[data-zone="v1"]{fill:#D7B58A!important;}
+.province-shape[data-zone="v2"]{fill:#E8874D!important;}
+.province-shape[data-zone="mixed"]{fill:#9D8BC8!important;}
+.province-shape[data-zone="unknown"]{fill:#BEB6AA!important;}
+.province-shape:hover,.province-shape:focus-visible{filter:brightness(1.12) drop-shadow(0 2px 4px rgba(50,30,12,.35));stroke:#fff!important;stroke-width:2.7!important;outline:none;}
+.province-shape.is-selected{fill:#FFB329!important;fill-opacity:1!important;stroke:#6C351B!important;stroke-width:3.5!important;filter:drop-shadow(0 2px 7px rgba(215,112,24,.55));}
+.province-map-label{font-family:Arial,sans-serif;font-size:7px;font-weight:800;letter-spacing:-.16px;fill:#30271f;stroke:rgba(255,255,255,.38);stroke-width:.45px;paint-order:stroke;pointer-events:none;user-select:none;}
+.province-hit-point{pointer-events:all!important;fill:rgba(255,255,255,.015)!important;fill-opacity:.015!important;stroke:transparent!important;cursor:pointer!important;}
+.province-hit-point:hover,.province-hit-point:focus-visible{fill:rgba(255,172,66,.42)!important;stroke:#fff!important;stroke-width:2.2!important;}
+.province-hit-point.is-selected{fill:rgba(255,190,80,.64)!important;stroke:#713b20!important;stroke-width:2.8!important;}
+.province-map-selection{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(35,24,18,.93);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;}
+.province-map-selection[hidden]{display:none!important;}
+.province-map-selection strong{font-size:13px;font-weight:800;min-width:0;}
+.province-map-selection span{font-size:11px;color:#ffd49f;text-align:right;flex:none;}
+@media(max-width:767px){.province-map-stage{height:560px;min-height:520px}.province-map-label{font-size:6.2px}.province-map-selection{left:8px;right:8px;bottom:8px;padding:9px 11px}.province-map-selection strong{font-size:12px}.province-map-selection span{font-size:10px}}
+html[data-theme="light"] .province-map-selection{background:rgba(255,255,255,.95);color:#3e2a1c;border-color:rgba(110,76,48,.18);box-shadow:0 8px 22px rgba(75,50,25,.14);}
+html[data-theme="light"] .province-map-selection span{color:#9a5424;}
+@media(prefers-reduced-motion:reduce){.province-shape{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -786,6 +835,9 @@ html[data-theme="dark"] .location-close:hover{background:#342A23}
      <div class="province-map-stage" id="provinceMapStage">
       <div class="province-map-loading" id="provinceMapLoading"><span class="map-loader"></span><span data-i18n="mapLoading">Đang dựng sơ đồ tỉnh/thành...</span></div>
       <svg id="provinceMapSvg" class="province-map-svg" viewBox="0 0 380 760" role="group" aria-label="Bản đồ tham chiếu 34 tỉnh thành, chạm để chọn" hidden></svg>
+      <div class="province-map-selection" id="provinceMapSelection" hidden aria-live="polite">
+       <strong id="provinceMapSelectionName"></strong><span id="provinceMapSelectionRegion"></span>
+      </div>
       <div class="province-map-error" id="provinceMapError" hidden data-i18n="mapLoadFailed">Sơ đồ không hiển thị. Bạn vẫn có thể chọn bằng danh sách bên dưới.</div>
      </div>
      <div class="province-map-note" id="provinceMapNote" data-i18n="mapDataNote">Bản đồ 34 tỉnh/thành theo hình tham chiếu. Chạm vào khu vực để chọn; với địa bàn có hai vùng, hãy xác nhận thêm hệ thống phân phối.</div>
@@ -1153,19 +1205,12 @@ function renderProvinceMap(){
    provinceMapSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
    provinceMapSvg.setAttribute('aria-label',lang==='en'?'Interactive map of Vietnam’s 34 provinces and cities':'Bản đồ tham chiếu 34 tỉnh/thành Việt Nam, có thể chạm để chọn');
 
-   // Use a normal HTML image for the reference map. Raster images inside SVG can
-   // fail to paint in some mobile browsers even though the SVG interaction layer works.
+   // Render the province polygons directly as the map. No remote GeoJSON,
+   // no image overlay, and no image-coordinate mismatch: every visible shape
+   // is also the real click/touch target.
    const stage=$('provinceMapStage');
-   let raster=stage.querySelector('.province-map-raster');
-   if(!raster){
-     raster=document.createElement('img');
-     raster.className='province-map-raster';
-     raster.alt='';
-     raster.setAttribute('aria-hidden','true');
-     raster.decoding='async';
-     stage.insertBefore(raster,provinceMapSvg);
-   }
-   if(raster.src!==provinceMapImage)raster.src=provinceMapImage;
+   const oldRaster=stage.querySelector('.province-map-raster');
+   if(oldRaster)oldRaster.remove();
 
    provinceMapKeyToFeature.clear();
    provinceSMapData.forEach(item=>{
@@ -1185,6 +1230,7 @@ function renderProvinceMap(){
        title.textContent=fullName+' · '+zoneLabel;
        node.appendChild(title);
        node.addEventListener('click',choose);
+       node.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){e.preventDefault();choose();}},{passive:false});
        node.addEventListener('keydown',e=>{
          if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}
        });
@@ -1204,6 +1250,17 @@ function renderProvinceMap(){
      path.setAttribute('fill-rule','evenodd');
      wire(path);
      provinceMapSvg.appendChild(path);
+
+     // Province abbreviation, drawn over the polygon (not baked into an image).
+     const label=document.createElementNS(NS,'text');
+     label.setAttribute('class','province-map-label');
+     label.setAttribute('x',item.x);
+     label.setAttribute('y',item.y);
+     label.setAttribute('text-anchor','middle');
+     label.setAttribute('dominant-baseline','central');
+     label.textContent=lang==='en'?(provinceMapShortEnglish[name]||provinceMapEnglish[name]||item.code):item.code;
+     label.setAttribute('aria-hidden','true');
+     provinceMapSvg.appendChild(label);
 
      // Add a larger invisible touch target for small, densely packed provinces.
      if(item.area<1000){
@@ -1239,7 +1296,11 @@ function loadProvinceMap(){
  }
  function syncProvinceMapSelection(){
    if(!provinceMapSvg)return;const selected=provinceSelect.value;
-   provinceMapSvg.querySelectorAll('.province-shape[data-province]').forEach(path=>{const on=!!selected&&path.dataset.province===selected;path.classList.toggle('is-selected',on);path.setAttribute('aria-pressed',String(on));});
+   provinceMapSvg.querySelectorAll('[data-province]').forEach(node=>{
+     const on=!!selected&&node.dataset.province===selected;
+     node.classList.toggle('is-selected',on);
+     node.setAttribute('aria-pressed',String(on));
+   });
  }
  function regionLabel(){return t(region==='v2'?'region2':'region1');}
  function syncLocationUI(){
@@ -1267,6 +1328,18 @@ function loadProvinceMap(){
      if(mixedAreaSelect.value==='v2'){badge.textContent=t('region2');copy.textContent=t('region2System',{branch:rule.branch});}
      else if(mixedAreaSelect.value==='v1'){badge.textContent=t('region1');copy.textContent=t('region1Other');}
      else{badge.textContent='?';copy.textContent=t('chooseMixedArea');}
+   }
+   const mapSelection=$('provinceMapSelection'),mapSelectionName=$('provinceMapSelectionName'),mapSelectionRegion=$('provinceMapSelectionRegion');
+   if(mapSelection&&mapSelectionName&&mapSelectionRegion){
+     if(val&&val!=='manual'){
+       mapSelection.hidden=false;
+       mapSelectionName.textContent=val;
+       if(rule&&rule.type==='mixed'){
+         mapSelectionRegion.textContent=mixedAreaSelect.value==='v2'?t('region2System',{branch:rule.branch}):mixedAreaSelect.value==='v1'?t('region1Other'):t('chooseMixedArea');
+       }else{
+         mapSelectionRegion.textContent=t(rule&&rule.type==='v2'?'region2':'region1');
+       }
+     }else{mapSelection.hidden=true;mapSelectionName.textContent='';mapSelectionRegion.textContent='';}
    }
    syncProvinceMapSelection();
  }
