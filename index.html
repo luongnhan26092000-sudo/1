@@ -1086,6 +1086,42 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   .location-side-panel #locationResult p { line-height: 1.55; }
 }
 </style>
+
+<style id="desktop-map-scroll-follow-fix">
+/* Desktop: keep the complete north-to-south map easier to scan and keep the
+   selection/results panel beside it while the dialog scrolls. Mobile stays stacked. */
+@media (min-width: 768px) {
+  #provinceMapStage {
+    height: 680px !important;
+    min-height: 680px !important;
+  }
+  .location-dialog-body {
+    align-items: start;
+  }
+  .location-side-panel {
+    position: sticky !important;
+    top: 10px !important;
+    align-self: start !important;
+    max-height: min(76vh, 690px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 767px) {
+  /* Preserve the portrait/mobile map-first layout and its original map size. */
+  #provinceMapStage {
+    height: 900px !important;
+    min-height: 900px !important;
+  }
+  .location-side-panel {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
