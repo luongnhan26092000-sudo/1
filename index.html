@@ -1122,6 +1122,50 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 }
 </style>
 
+
+<style id="location-dialog-actions-compact-fix">
+/* Keep the action buttons compact and separated from the map/results content.
+   They belong to the dialog footer, not a sticky overlay on the map. */
+#locationOverlay .location-dialog-actions{
+  position:static!important;
+  inset:auto!important;
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%;
+  margin:16px 0 0!important;
+  padding:12px 4px 2px!important;
+  border-top:1px solid var(--line)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  z-index:auto!important;
+}
+#locationOverlay .location-dialog-actions .btn{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:76px!important;
+  height:36px!important;
+  padding:0 13px!important;
+  border-radius:10px!important;
+  font-size:12px!important;
+  line-height:1!important;
+}
+#locationOverlay .location-dialog-actions #locationApply{
+  min-width:92px!important;
+  padding:0 15px!important;
+}
+@media(max-width:767px){
+  #locationOverlay .location-dialog-actions{
+    margin-top:12px!important;
+    padding-top:10px!important;
+    padding-bottom:max(2px,env(safe-area-inset-bottom))!important;
+  }
+  #locationOverlay .location-dialog-actions .btn{min-width:74px!important;height:35px!important;}
+  #locationOverlay .location-dialog-actions #locationApply{min-width:88px!important;}
+}
+</style>
+
 </head>
 <body>
 
