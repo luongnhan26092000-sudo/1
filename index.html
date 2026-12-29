@@ -945,6 +945,8 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 .ward-option.is-selected{background:var(--e50);border-color:var(--e6);color:var(--e8);font-weight:800}
 .ward-option-code{margin-left:auto;flex:0 0 auto;color:var(--ink3);font-size:9px}
 .ward-selected{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:10px;border:1px solid rgba(224,135,64,.45);border-radius:11px;background:var(--e50)}
+/* Keep the commune selection inside the list; hide the duplicate summary card below. */
+#wardSelected{display:none!important}
 .ward-selected[hidden]{display:none!important}
 .ward-selected>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ward-selected small{font-size:9px;color:var(--ink3)}
