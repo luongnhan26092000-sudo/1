@@ -2553,5 +2553,25 @@ rows=load();setUpd();renderRows();render();loadData(false);
 })();
 </script>
 
+
+<style id="mobile-map-white-space-trim">
+/* Mobile: match the map frame to the 380:760 map artwork so object-fit:contain
+   no longer creates large empty bands above and below the map. */
+@media (max-width: 767px) {
+  #provinceMapStage {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 2 !important;
+  }
+  #provinceMapRasterFinal,
+  #provinceMapSvg {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+</style>
+
 </body>
 </html>
