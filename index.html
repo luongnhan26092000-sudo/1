@@ -997,8 +997,8 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 </style>
 
 <style id="responsive-map-and-ward-layout">
-/* Landscape desktop: map on the left, commune/ward picker on the right.
-   Portrait mobile: keep the natural vertical flow, map first and ward list below. */
+/* Desktop: map on the left; all related selections and the region result
+   occupy the previously empty right-hand column. Mobile stays stacked. */
 @media (min-width: 768px) {
   .location-dialog {
     width: min(1120px, calc(100vw - 48px));
@@ -1006,60 +1006,84 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   }
   .location-dialog-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
     align-items: start;
     column-gap: 16px;
     row-gap: 12px;
   }
-  .location-dialog-body:not(.has-ward-explorer) .province-map-card {
-    grid-column: 1 / -1;
-  }
-  .location-dialog-body.has-ward-explorer .province-map-card {
+  .location-dialog-body > .province-map-card {
     grid-column: 1;
     grid-row: 1;
     min-width: 0;
   }
-  .location-dialog-body.has-ward-explorer #wardExplorer {
+  .location-side-panel {
     grid-column: 2;
     grid-row: 1;
+    display: grid;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 10px;
     min-width: 0;
-    max-height: 650px;
-    overflow: auto;
+    max-height: min(76vh, 760px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 0 4px 4px 0;
+  }
+  .location-side-panel #wardExplorer {
     margin: 0;
-    align-self: stretch;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
   }
-  .location-dialog-body.has-ward-explorer #wardExplorer .ward-list {
-    max-height: min(48vh, 430px);
+  .location-side-panel #locationResult {
+    margin: 0;
+    min-width: 0;
+    align-self: start;
   }
-  .location-dialog-body > .mixed-area-wrap,
-  .location-dialog-body > .manual-region-wrap,
-  .location-dialog-body > #locationResult,
-  .location-dialog-body > .location-island-note,
-  .location-dialog-body > .location-source {
-    grid-column: 1 / -1;
+  .location-side-panel > .location-island-note,
+  .location-side-panel > .location-source {
+    margin-top: 0;
   }
 }
 @media (max-width: 767px) {
   .location-dialog { width: min(470px, calc(100vw - 32px)); }
-  .location-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); }
-  /* Do not reorder: portrait phones keep map first, then commune/ward list. */
-  .location-dialog-body > .province-map-card,
-  .location-dialog-body > #wardExplorer {
+  .location-dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  /* Portrait phones: preserve the original map-first, ward-list-below flow. */
+  .location-dialog-body > .province-map-card {
     grid-column: 1;
     grid-row: auto;
-    order: 0;
   }
-  .location-dialog-body > #wardExplorer {
+  .location-side-panel {
+    grid-column: 1;
+    display: grid;
+    grid-auto-rows: max-content;
+    gap: 8px;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .location-side-panel #wardExplorer {
     margin: 12px 0 14px;
     scroll-margin-top: 12px;
   }
-  .location-dialog-body > .mixed-area-wrap,
-  .location-dialog-body > .manual-region-wrap,
-  .location-dialog-body > #locationResult,
-  .location-dialog-body > .location-island-note,
-  .location-dialog-body > .location-source {
-    grid-column: 1;
+}
+</style>
+
+<style id="desktop-region-result-side-panel-polish">
+@media (min-width: 768px) {
+  .location-side-panel #locationResult {
+    padding: 15px;
+    border-radius: 14px;
+    min-height: 68px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
   }
+  .location-side-panel #locationResult p { line-height: 1.55; }
 }
 </style>
 </head>
@@ -1180,6 +1204,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
       </div>
      </details>
     </section>
+    <div class="location-side-panel" id="locationSidePanel">
     <label class="location-label" for="provinceSelect" data-i18n="provinceLabel">Tỉnh / thành phố</label>
     <select class="location-select" id="provinceSelect" aria-describedby="provinceSelectHelp">
  <option value="" data-i18n="provincePlaceholder">Chọn tỉnh/thành phố...</option>
@@ -1254,6 +1279,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
     </div>
     <p class="location-island-note" data-i18n="islandNote">Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.</p>
     <p class="location-source" data-i18n="locationSource">Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.</p>
+    </div><!-- /.location-side-panel -->
    </div>
    <div class="location-dialog-actions"><button type="button" class="btn" id="locationCancel" data-i18n="cancel">Hủy</button><button type="button" class="btn main" id="locationApply" data-i18n="applyLocation" disabled>Áp dụng</button></div>
   </section>
