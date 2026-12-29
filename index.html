@@ -459,7 +459,7 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
 .motion-streaks i:nth-child(1){top:24%;width:23%;animation-delay:.05s}.motion-streaks i:nth-child(2){top:48%;width:17%;animation-delay:.2s}.motion-streaks i:nth-child(3){top:70%;width:30%;animation-delay:.34s}
 @keyframes streakPass{from{transform:translateX(0)}to{transform:translateX(-170vw)}}
 @keyframes streakFade{0%,10%{opacity:0}24%,78%{opacity:.95}100%{opacity:0}}
-.truck-runner{position:absolute;z-index:5;left:50%;bottom:10%;width:min(107.47vw,1532.6px);transform:translate3d(-165%,0,0) scale(.88);transform-origin:50% 82%;animation:realTruckPass 3.7s cubic-bezier(.38,.04,.2,1) .08s both;will-change:transform;filter:drop-shadow(0 15px 12px rgba(39,26,20,.25))}
+.truck-runner{position:absolute;z-index:5;left:50%;bottom:10%;width:min(102.10vw,1455.97px);transform:translate3d(-165%,0,0) scale(.88);transform-origin:50% 82%;animation:realTruckPass 3.7s cubic-bezier(.38,.04,.2,1) .08s both;will-change:transform;filter:drop-shadow(0 15px 12px rgba(39,26,20,.25))}
 .truck-art{display:block;width:100%;height:auto;animation:truckSuspension .46s ease-in-out infinite alternate;transform-origin:60% 88%;will-change:transform}
 .truck-runner:before{content:"";position:absolute;z-index:-1;left:3%;right:2%;bottom:7%;height:7%;background:linear-gradient(90deg,transparent,rgba(24,21,19,.26),transparent);filter:blur(12px);border-radius:50%;animation:shadowTravel .46s ease-in-out infinite alternate}
 @keyframes realTruckPass{
@@ -493,15 +493,15 @@ html[data-theme="dark"] #cal .seg button.on{background:#FBC46E;color:#402013}
  .scene-station{right:-8%;bottom:40%;width:44%;height:18%}
  .scene-horizon{bottom:40%}
  .road{height:40%;min-height:170px}
- .truck-runner{left:50%;width:min(110.93vw,756px);bottom:calc(35% - 5px)}
+ .truck-runner{left:50%;width:min(105.38vw,718.2px);bottom:calc(35% - 5px)}
  .splash-foot{bottom:18px;width:75%}
 }
 @media(prefers-reduced-motion:reduce){
  .road:before,.road:after,.motion-streaks,.truck-art,.splash-head,.scene-sun,.scene-cloud,.scene-tanks,.scene-station,.scene-horizon,.truck-runner:before{animation:none!important}
- .truck-runner{left:50%;width:min(105.48vw,1442.9px);min-width:0;transform:translateX(-50%);animation:none!important}
+ .truck-runner{left:50%;width:min(100.21vw,1370.76px);min-width:0;transform:translateX(-50%);animation:none!important}
  .splash-progress span{animation:none!important;width:100%}
 }
-@media(max-width:767px) and (prefers-reduced-motion:reduce){.truck-runner{width:min(104.05vw,1423px)}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.truck-runner{width:min(98.85vw,1351.85px)}}
 @keyframes appArrival{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 body.app-ready .side,body.app-ready main{animation:appArrival .48s ease-out both}
 @media(prefers-reduced-motion:reduce){body.app-ready .side,body.app-ready main{animation:none}}
@@ -939,7 +939,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 .ward-search:focus{border-color:var(--e6);box-shadow:0 0 0 3px rgba(229,129,61,.15)}
 .ward-list-head{display:flex;justify-content:space-between;align-items:center;margin:10px 1px 6px;color:var(--ink2);font-size:11px;font-weight:800}
 .ward-list-head small{font-weight:600;color:var(--ink3)}
-.ward-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:240px;overflow:auto;padding:1px 3px 2px 1px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ward-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:160px;overflow:auto;padding:1px 3px 2px 1px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ward-option{display:flex;align-items:center;gap:7px;min-height:39px;text-align:left;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--sub);color:var(--ink2);font-size:11px;line-height:1.25;cursor:pointer;min-width:0}
 .ward-option:hover,.ward-option:focus-visible{border-color:var(--e6);background:var(--e50);color:var(--ink);outline:none}
 .ward-option.is-selected{background:var(--e50);border-color:var(--e6);color:var(--e8);font-weight:800}
@@ -956,7 +956,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 .ward-retry{display:inline-flex;margin-top:8px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .ward-data-source{margin:8px 1px 0;color:var(--ink3);font-size:9px;line-height:1.4}
 .ward-data-source a{color:var(--e7);text-decoration:underline;text-underline-offset:2px}
-@media(max-width:767px){.ward-list{grid-template-columns:1fr;max-height:220px}.ward-option{min-height:42px;font-size:12px}}
+@media(max-width:767px){.ward-list{grid-template-columns:1fr;max-height:140px}.ward-option{min-height:42px;font-size:12px}}
 </style>
 
 
@@ -987,6 +987,11 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 #provinceSelect {
   display: none !important;
 }
+</style>
+<style id="ward-list-compact-viewport">
+/* Keep the commune picker compact: about three visible rows, with the list scrolling internally. */
+.ward-list{max-height:160px}
+@media(max-width:767px){.ward-list{max-height:140px}}
 </style>
 </head>
 <body>
