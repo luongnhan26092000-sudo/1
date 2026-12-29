@@ -1171,6 +1171,48 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   }
 }
 </style>
+\n<style id="compact-location-dialog-header">
+/* Desktop: shorten the location-picker header so the map and selectors start higher.
+   Keep the full header treatment on mobile. */
+@media (min-width: 768px) {
+  .location-dialog {
+    padding: 10px 14px 12px !important;
+    max-height: min(94vh, 900px) !important;
+  }
+  .location-dialog-head {
+    gap: 9px !important;
+    padding-bottom: 7px !important;
+  }
+  .location-dialog-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  .location-dialog-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .location-dialog-head h2 {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+  .location-dialog-head p {
+    display: none !important;
+  }
+  .location-dialog-body {
+    padding-top: 8px !important;
+    padding-bottom: 7px !important;
+  }
+  .province-map-card {
+    padding: 9px 10px 8px !important;
+  }
+  .province-map-legend {
+    margin-top: 6px !important;
+    margin-bottom: 3px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
