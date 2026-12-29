@@ -606,6 +606,64 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
     color:var(--ink2);
   }
 }
+
+/* Province / Petrolimex price-region picker preview */
+.location-trigger{width:100%;min-height:48px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:var(--sub);color:var(--ink);display:flex;align-items:center;gap:9px;text-align:left;transition:background .18s ease,border-color .18s ease,transform .18s ease;}
+.location-trigger:hover{background:var(--e50);border-color:var(--bc)}
+.location-pin{width:31px;height:31px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--e50);color:var(--e7)}
+.location-pin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.location-trigger-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.location-trigger-copy strong{font-size:12px;line-height:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.location-trigger-copy small{font-size:10px;line-height:14px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.location-chevron{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.location-overlay{position:fixed;inset:0;z-index:12010;display:grid;place-items:center;padding:18px;background:rgba(18,13,10,.52);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.location-overlay[hidden]{display:none!important}
+.location-dialog{width:min(470px,calc(100vw - 32px));max-height:min(88vh,760px);overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--sub);color:var(--ink);box-shadow:0 24px 75px rgba(0,0,0,.32);padding:18px;animation:locationDialogIn .22s cubic-bezier(.2,.85,.25,1) both;scrollbar-width:thin}
+@keyframes locationDialogIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.location-dialog-head{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.location-dialog-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--e50);color:var(--e7)}
+.location-dialog-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.location-dialog-head>div{flex:1;min-width:0}
+.location-dialog-head h2{margin:0;font-size:17px;line-height:23px;font-weight:900;color:var(--ink)}
+.location-dialog-head p{margin:2px 0 0;font-size:11px;line-height:16px;color:var(--ink3)}
+.location-close{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:var(--ink2);font-size:24px;line-height:1;display:grid;place-items:center}
+.location-close:hover{background:var(--track)}
+.location-dialog-body{display:grid;gap:8px;padding:15px 0 12px}
+.location-label{margin-top:2px;font-size:12px;line-height:17px;font-weight:800;color:var(--ink2)}
+.location-select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--bi);border-radius:11px;background:var(--page);color:var(--ink);font-size:13px;outline-offset:2px}
+.location-select:focus{border-color:var(--e5);box-shadow:0 0 0 3px rgba(242,101,41,.12)}
+.location-help{margin:0;font-size:11px;line-height:16px;color:var(--ink3)}
+.manual-region-wrap{display:grid;gap:7px}
+.location-region-seg{width:100%;max-width:260px}
+.location-result{display:flex;align-items:flex-start;gap:10px;margin-top:4px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--page)}
+.location-result-badge{flex:none;min-width:62px;padding:5px 8px;border-radius:8px;background:var(--e50);color:var(--e7);font-size:11px;font-weight:900;text-align:center}
+.location-result p{margin:0;color:var(--ink2);font-size:12px;line-height:17px}
+.location-island-note,.location-source{margin:2px 0 0;color:var(--ink3);font-size:10px;line-height:15px}
+.location-source{padding-top:7px;border-top:1px solid var(--line)}
+.location-dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.location-dialog-actions .btn{min-width:96px;height:40px}
+.location-dialog-actions .btn.main{width:auto;padding:0 20px;background:var(--mg);color:var(--cocoa)}
+.location-dialog-actions .btn:disabled{opacity:.4;cursor:not-allowed}
+html[data-theme="dark"] .location-dialog{background:#211C18;border-color:var(--line)}
+html[data-theme="dark"] .location-trigger{background:#2B211B;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .location-trigger:hover{background:#38271F}
+html[data-theme="dark"] .location-pin,html[data-theme="dark"] .location-dialog-icon,html[data-theme="dark"] .location-result-badge{background:#493023;color:#FFC27B}
+html[data-theme="dark"] .location-select{background:#2B241F;border-color:var(--bi);color:var(--ink);color-scheme:dark}
+html[data-theme="dark"] .location-result{background:#1B1714;border-color:var(--line)}
+html[data-theme="dark"] .location-close:hover{background:#342A23}
+@media(max-width:767px){
+ .side .set{flex:1 1 auto;min-width:0;max-width:none;display:block}
+ .side .set>b,.side .set .source-note,.side .set .data-status,.side .set #rgSeg{display:none!important}
+ .side .location-trigger{min-height:42px;height:42px;padding:4px 7px;border-radius:12px;gap:6px}
+ .side .location-pin{width:28px;height:28px;border-radius:8px}
+ .side .location-trigger-copy strong{font-size:11px;line-height:15px}
+ .side .location-trigger-copy small{font-size:9px;line-height:12px}
+ .side .location-chevron{width:13px;height:13px}
+ .location-overlay{align-items:end;padding:0}
+ .location-dialog{width:100%;max-height:88vh;border-radius:22px 22px 0 0;padding:17px 17px max(17px,env(safe-area-inset-bottom));border-bottom:0;}
+}
+@media(prefers-reduced-motion:reduce){.location-dialog{animation:none!important}.location-trigger{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -631,7 +689,12 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
  </div>
  <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span data-i18n="navPriceByDay">Giá theo ngày</span></a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span data-i18n="navCalc">Tính tiền dầu</span></a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="navHistory">Lịch sử giá</span></a></nav>
  <div class="sb" id="sbPer"><small data-i18n="latestAdjustment">Kỳ điều chỉnh gần nhất</small><b id="sbL"></b><div id="sbC"></div><small id="sbNx"></small></div>
- <div class="set"><b data-i18n="yourRegion">Vùng giá của bạn</b><div class="seg" id="rgSeg"><button data-r="v1" data-i18n="region1">Vùng 1</button><button data-r="v2" data-i18n="region2">Vùng 2</button></div>
+ <div class="set"><b data-i18n="yourRegion">Vùng giá của bạn</b>
+  <button type="button" class="location-trigger" id="locationOpen" aria-haspopup="dialog" aria-controls="locationOverlay">
+   <span class="location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+   <span class="location-trigger-copy"><strong id="locationTriggerName" data-i18n="chooseProvince">Chọn tỉnh/thành phố</strong><small id="locationTriggerMeta">Chọn địa bàn để xác định vùng giá</small></span>
+   <svg class="location-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
   <p class="source-note" data-i18n="sourceNote">Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương.</p>
   <div class="data-status"><p id="upd" class="data-date"></p><button class="btn sm" id="reload" data-i18n="reload">Tải lại dữ liệu</button><p id="msg" role="status"></p></div></div>
    <div class="settings-launcher">
@@ -641,6 +704,51 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
    </button>
   </div>
  </aside>
+ <div class="location-overlay" id="locationOverlay" hidden>
+  <section class="location-dialog" role="dialog" aria-modal="true" aria-labelledby="locationDialogTitle">
+   <div class="location-dialog-head">
+    <span class="location-dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+    <div><h2 id="locationDialogTitle" data-i18n="locationTitle">Chọn địa bàn đổ dầu</h2><p data-i18n="locationSubtitle">Xác định Vùng 1 hoặc Vùng 2 theo danh mục Petrolimex</p></div>
+    <button type="button" class="location-close" id="locationClose" aria-label="Đóng" data-i18n-aria="closeLocation">×</button>
+   </div>
+   <div class="location-dialog-body">
+    <label class="location-label" for="provinceSelect" data-i18n="provinceLabel">Tỉnh / thành phố</label>
+    <select class="location-select" id="provinceSelect">
+     <option value="" data-i18n="provincePlaceholder">Chọn tỉnh/thành phố...</option>
+     <option value="manual" data-i18n="manualRegion">Tự chọn vùng (không chọn tỉnh/thành)</option>
+     <optgroup label="Vùng 1 toàn địa bàn" id="zone1Group">
+      <option value="Hà Nội">Hà Nội</option><option value="Hải Phòng">Hải Phòng</option><option value="Huế">Huế</option><option value="Quảng Ninh">Quảng Ninh</option><option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option><option value="Đồng Nai">Đồng Nai</option><option value="Tây Ninh">Tây Ninh</option>
+     </optgroup>
+     <optgroup label="Vùng 2 toàn địa bàn" id="zone2Group">
+      <option value="Cao Bằng">Cao Bằng</option><option value="Lai Châu">Lai Châu</option><option value="Điện Biên">Điện Biên</option><option value="Tuyên Quang">Tuyên Quang</option><option value="Lào Cai">Lào Cai</option><option value="Sơn La">Sơn La</option><option value="Lạng Sơn">Lạng Sơn</option><option value="Ninh Bình">Ninh Bình</option><option value="Thanh Hóa">Thanh Hóa</option><option value="Nghệ An">Nghệ An</option><option value="Hà Tĩnh">Hà Tĩnh</option><option value="Quảng Trị">Quảng Trị</option><option value="Gia Lai">Gia Lai</option><option value="Đắk Lắk">Đắk Lắk</option><option value="Lâm Đồng">Lâm Đồng</option><option value="An Giang">An Giang</option><option value="Cà Mau">Cà Mau</option>
+     </optgroup>
+     <optgroup label="Có cả Vùng 1 và Vùng 2" id="mixedGroup">
+      <option value="Thái Nguyên">Thái Nguyên</option><option value="Bắc Ninh">Bắc Ninh</option><option value="Phú Thọ">Phú Thọ</option><option value="Hưng Yên">Hưng Yên</option><option value="Đà Nẵng">Đà Nẵng</option><option value="Khánh Hòa">Khánh Hòa</option><option value="Đồng Tháp">Đồng Tháp</option><option value="Vĩnh Long">Vĩnh Long</option><option value="Cần Thơ">Cần Thơ</option><option value="Quảng Ngãi">Quảng Ngãi</option>
+     </optgroup>
+    </select>
+    <div class="mixed-area-wrap" id="mixedAreaWrap" hidden>
+     <label class="location-label" for="mixedAreaSelect" data-i18n="distributionLabel">Phạm vi / hệ thống phân phối</label>
+     <select class="location-select" id="mixedAreaSelect">
+      <option value="" data-i18n="distributionPlaceholder">Chọn phạm vi áp dụng...</option>
+      <option value="v1" data-i18n="otherAreaV1">Địa bàn còn lại — Vùng 1</option>
+      <option value="v2" id="mixedV2Option">Hệ thống phân phối Vùng 2</option>
+     </select>
+     <p class="location-help" id="mixedAreaHelp" data-i18n="mixedAreaHelp">Danh mục ghi nhận Vùng 2 theo hệ thống phân phối cụ thể; không mặc định toàn tỉnh là Vùng 2.</p>
+    </div>
+    <div class="manual-region-wrap" id="manualRegionWrap" hidden>
+     <label class="location-label" data-i18n="manualChooseLabel">Chọn vùng giá</label>
+     <div class="seg location-region-seg" id="rgSeg"><button type="button" data-r="v1" data-i18n="region1">Vùng 1</button><button type="button" data-r="v2" data-i18n="region2">Vùng 2</button></div>
+    </div>
+    <div class="location-result" id="locationResult" aria-live="polite">
+     <span class="location-result-badge" id="locationResultBadge">—</span>
+     <p id="locationResultText" data-i18n="locationInitialHelp">Chọn tỉnh/thành phố để xem vùng giá tương ứng.</p>
+    </div>
+    <p class="location-island-note" data-i18n="islandNote">Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.</p>
+    <p class="location-source" data-i18n="locationSource">Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.</p>
+   </div>
+   <div class="location-dialog-actions"><button type="button" class="btn" id="locationCancel" data-i18n="cancel">Hủy</button><button type="button" class="btn main" id="locationApply" data-i18n="applyLocation" disabled>Áp dụng</button></div>
+  </section>
+ </div>
  <div class="settings-scrim" id="settingsScrim" hidden></div>
  <section class="settings-popover" id="settingsPopover" role="dialog" aria-modal="false" aria-labelledby="settingsPopoverTitle" hidden>
   <div class="settings-popover-head">
@@ -719,8 +827,8 @@ let PERIODS=[   // dự phòng; dữ liệu chính nằm trong data.json
 const KEYS=['do','do001'],LABEL={do:'Diesel 0,05S-II',do001:'Diesel 0,001S-V'},FULL={do:'Dầu Điêzen 0,05S mức 2',do001:'Dầu Điêzen 0,001S mức 5'},INV={do:'Dầu Điêzen 0,05S Mức 2',do001:'Dầu Điêzen 0,001S Mức 5'};
 const WD_VI=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],KEY='diesel_calc_rows_v1';
 const I18N={
- vi:{appName:'Bảng giá dầu',splashTitle:'BẢNG GIÁ DẦU',splashSubtitle:'Tra cứu giá · Tính chi phí · Lịch sử',splashStatus:'Xe đang đưa bạn đến bảng giá dầu...',navPriceByDay:'Giá theo ngày',navCalc:'Tính tiền dầu',navHistory:'Lịch sử giá',petrolimexLink:'Bảng giá Petrolimex ↗',latestAdjustment:'Kỳ điều chỉnh gần nhất',yourRegion:'Vùng giá của bạn',region1:'Vùng 1',region2:'Vùng 2',sourceNote:'Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương.',reload:'Tải lại dữ liệu',settings:'CÀI ĐẶT',settingsLabel:'Cài đặt',settingsTitle:'Cài đặt',settingsSubtitle:'Tùy chỉnh giao diện và ngôn ngữ',preferences:'TÙY CHỈNH',displayPreferences:'Tùy chọn hiển thị',appearance:'Giao diện',lightMode:'Sáng',darkMode:'Tối',closeSettings:'Đóng cài đặt',language:'Ngôn ngữ',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Giao diện sáng',themeToDark:'Giao diện tối',themeTooltipLight:'Chuyển sang nền sáng',themeTooltipDark:'Chuyển sang nền tối',mobileNav:'Điều hướng điện thoại',mobilePrice:'Giá',mobileCalc:'Tính tiền',mobileHistory:'Lịch sử',previousDay:'Ngày trước',nextDay:'Ngày sau',selectPriceDate:'Chọn ngày xem giá',today:'Về hôm nay',calcTitle:'Tính tiền dầu theo số lít',calcSubtitle:'Đơn giá tự lấy theo ngày, loại dầu và giờ đổ',addRow:'+ Thêm dòng',date:'Ngày đổ',fuelType:'Loại dầu',liters:'Số lít',unitPrice:'Đơn giá',amount:'Thành tiền',delete:'Xóa',emptyPrompt:'Nhập từng phiếu đổ dầu để tính tổng tiền.',addFirst:'+ Thêm dòng đầu tiên',totalFuelCost:'Tổng tiền dầu',copyExcel:'Sao chép sang Excel',downloadCSV:'Tải file CSV',clearAll:'Xóa tất cả',historyTitle:'Lịch sử giá',appliedFrom:'Áp dụng từ',change:'Thay đổi',historyNote:'Bấm vào một ngày để xem lại bảng giá ngày đó. Số có dấu ≈ và nét đứt trên biểu đồ là giá ước tính.',chooseFuelDate:'Chọn ngày đổ',oilPriceDate:'Giá dầu ngày {date}',priceSubtitle:'{weekday}, giá bán lẻ Petrolimex Vùng {region}',firstDataPeriod:'Kỳ đầu của dữ liệu',decrease:'Giảm',increase:'Tăng',unchanged:'Không đổi',comparedTo:'so với giá từ {date} ({price} đ)',estimated:'Giá ước tính',perLiter:'đ/lít',priceAria:'{price} đồng một lít',capFrom:'Giá áp dụng từ {time} ngày {date}.',noPriceData:'Chưa có dữ liệu giá cho ngày này.',adjustmentDay:'Ngày điều chỉnh: giá cũ còn áp dụng đến {time}, giá mới từ {time} (bảng trên là giá mới).',twoGradesDiff:' Hai loại chênh nhau {amount} đ/lít.',dateLabel:'Ngày đổ: {date}',before:'Trước',from:'Từ',deleteRow:'Xóa dòng',priceDiff:'Lệch bảng giá ({price})',litersCount:'{liters} lít trên {count} phiếu',litersOnly:'{liters} lít',historyFrom:'Từ {date}, đơn vị đồng/lít',currencyShort:'đ',nextAdjustment:'Kỳ tới dự kiến: {weekday} {date}, 15:00 (theo chu kỳ hằng tuần, chưa phải công bố).',chartAria:'Biểu đồ bậc thang giá hai loại dầu',adjustmentAt:'Ngày điều chỉnh giá lúc {time}',previousMonth:'Tháng trước',nextMonth:'Tháng sau',adjustedDay:'Ngày {date} có điều chỉnh giá lúc {time}',chooseFuelTime:'Chọn thời điểm đổ dầu:',adjustmentLegend:'Ngày điều chỉnh giá (có chọn Trước/Từ giờ đổi giá)',beforeTime:'Trước {time}',fromTime:'Từ {time}',clearConfirm:'Xóa tất cả các dòng?',copied:'Đã sao chép, dán vào Excel',copyExcelAgain:'Sao chép sang Excel',copyBlocked:'Trình duyệt chặn sao chép. Bấm vào ô dưới, nhấn Ctrl+A rồi Ctrl+C để chép tay.',exportDate:'Ngày',exportFuel:'Loại dầu',exportLiters:'Số lít',exportUnitPrice:'Đơn giá',exportAmount:'Thành tiền',dataThrough:'Dữ liệu đến {date}.',reloadSuccess:'Đã tải lại dữ liệu mới nhất.',loading:'Đang tải…',loadError:'Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.',dataInvalid:'data.json không hợp lệ',fuelName1:'Dầu Điêzen 0,05S mức 2',fuelName2:'Dầu Điêzen 0,001S mức 5',fuelInvoice1:'Dầu Điêzen 0,05S Mức 2',fuelInvoice2:'Dầu Điêzen 0,001S Mức 5',weekdays:['T2','T3','T4','T5','T6','T7','CN'],months:['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12']},
- en:{appName:'Fuel Prices',splashTitle:'FUEL PRICES',splashSubtitle:'Check prices · Calculate costs · Price history',splashStatus:'Your tanker is taking you to fuel prices...',navPriceByDay:'Daily prices',navCalc:'Fuel cost calculator',navHistory:'Price history',petrolimexLink:'Petrolimex price list ↗',latestAdjustment:'Latest price adjustment',yourRegion:'Your price region',region1:'Region 1',region2:'Region 2',sourceNote:'Petrolimex retail prices, not the Ministry of Industry and Trade base prices.',reload:'Reload data',settings:'SETTINGS',settingsLabel:'Setting',settingsTitle:'Settings',settingsSubtitle:'Customize appearance and language',preferences:'PREFERENCES',displayPreferences:'Display preferences',appearance:'Appearance',lightMode:'Light',darkMode:'Dark',closeSettings:'Close settings',language:'Language',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Light appearance',themeToDark:'Dark appearance',themeTooltipLight:'Switch to light mode',themeTooltipDark:'Switch to dark mode',mobileNav:'Mobile navigation',mobilePrice:'Prices',mobileCalc:'Calculator',mobileHistory:'History',previousDay:'Previous day',nextDay:'Next day',selectPriceDate:'Select price date',today:'Today',calcTitle:'Calculate fuel cost by volume',calcSubtitle:'Unit price is filled from the date, fuel type and refuelling time',addRow:'+ Add row',date:'Date',fuelType:'Fuel type',liters:'Litres',unitPrice:'Unit price',amount:'Amount',delete:'Delete',emptyPrompt:'Add each refuelling receipt to calculate the total cost.',addFirst:'+ Add the first row',totalFuelCost:'Total fuel cost',copyExcel:'Copy to Excel',downloadCSV:'Download CSV',clearAll:'Clear all',historyTitle:'Price history',appliedFrom:'Effective from',change:'Change',historyNote:'Select a date to view its price list. Values marked with ≈ and dashed chart lines are estimates.',chooseFuelDate:'Select refuelling date',oilPriceDate:'Fuel prices on {date}',priceSubtitle:'{weekday}, Petrolimex retail prices — Region {region}',firstDataPeriod:'First period in the data',decrease:'Down',increase:'Up',unchanged:'Unchanged',comparedTo:'compared with {date} ({price} VND)',estimated:'Estimated price',perLiter:'VND/L',priceAria:'{price} Vietnamese dong per litre',capFrom:'Price effective from {time} on {date}.',noPriceData:'No price data is available for this date.',adjustmentDay:'Adjustment day: the previous price applies until {time}; the new price starts at {time} (the table above shows the new price).',twoGradesDiff:' The two diesel grades differ by {amount} VND/L.',dateLabel:'Refuelling date: {date}',before:'Before',from:'From',deleteRow:'Delete row',priceDiff:'Different from price list ({price})',litersCount:'{liters} L across {count} receipts',litersOnly:'{liters} L',historyFrom:'From {date}, unit: VND/litre',currencyShort:'VND',nextAdjustment:'Next expected adjustment: {weekday}, {date} at 15:00 (based on the weekly cycle; not an official announcement).',chartAria:'Step chart of prices for two diesel grades',adjustmentAt:'Price adjustment at {time}',previousMonth:'Previous month',nextMonth:'Next month',adjustedDay:'Price adjustment on {date} at {time}',chooseFuelTime:'Choose refuelling time:',adjustmentLegend:'Price adjustment date (choose before or after the price change)',beforeTime:'Before {time}',fromTime:'From {time}',clearConfirm:'Delete all rows?',copied:'Copied. Paste into Excel.',copyExcelAgain:'Copy to Excel',copyBlocked:'Your browser blocked copying. Select the box below, press Ctrl+A, then Ctrl+C to copy manually.',exportDate:'Date',exportFuel:'Fuel type',exportLiters:'Litres',exportUnitPrice:'Unit price',exportAmount:'Amount',dataThrough:'Data through {date}.',reloadSuccess:'Latest data reloaded.',loading:'Loading…',loadError:'Could not load data.json (opening the file locally may be blocked by the browser). Using fallback data.',dataInvalid:'Invalid data.json',fuelName1:'Diesel 0.05S Grade 2',fuelName2:'Diesel 0.001S Grade 5',fuelInvoice1:'Diesel 0.05S Grade 2',fuelInvoice2:'Diesel 0.001S Grade 5',weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December']}
+ vi:{appName:'Bảng giá dầu',splashTitle:'BẢNG GIÁ DẦU',splashSubtitle:'Tra cứu giá · Tính chi phí · Lịch sử',splashStatus:'Xe đang đưa bạn đến bảng giá dầu...',navPriceByDay:'Giá theo ngày',navCalc:'Tính tiền dầu',navHistory:'Lịch sử giá',petrolimexLink:'Bảng giá Petrolimex ↗',latestAdjustment:'Kỳ điều chỉnh gần nhất',yourRegion:'Vùng giá của bạn',region1:'Vùng 1',region2:'Vùng 2',chooseProvince:'Chọn tỉnh/thành phố',locationTitle:'Chọn địa bàn đổ dầu',locationSubtitle:'Xác định Vùng 1 hoặc Vùng 2 theo danh mục Petrolimex',provinceLabel:'Tỉnh / thành phố',provincePlaceholder:'Chọn tỉnh/thành phố...',manualRegion:'Tự chọn vùng (không chọn tỉnh/thành)',zone1Group:'Mặc định Vùng 1 (ngoài danh mục Vùng 2)',zone2Group:'Vùng 2 toàn địa bàn',mixedGroup:'Có cả Vùng 1 và Vùng 2',distributionLabel:'Phạm vi / hệ thống phân phối',distributionPlaceholder:'Chọn phạm vi áp dụng...',otherAreaV1:'Địa bàn còn lại — Vùng 1',mixedAreaHelp:'Danh mục ghi nhận Vùng 2 theo hệ thống phân phối cụ thể; không mặc định toàn tỉnh là Vùng 2.',manualChooseLabel:'Chọn vùng giá',locationInitialHelp:'Chọn tỉnh/thành phố để xem vùng giá tương ứng.',islandNote:'Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.',locationSource:'Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.',cancel:'Hủy',applyLocation:'Áp dụng',closeLocation:'Đóng',selectLocationHelp:'Chạm để chọn tỉnh/thành và vùng giá',currentRegion:'Đang áp dụng {region}',autoRegion:'Tự động áp dụng {region}',chooseMixedArea:'Tỉnh/thành này có cả Vùng 1 và Vùng 2. Hãy chọn đúng hệ thống phân phối.',manualRegionHelp:'Bạn đang tự chọn vùng giá, chưa gắn với tỉnh/thành cụ thể.',region2System:'Hệ thống Vùng 2: {branch}',region1Other:'Địa bàn còn lại áp dụng Vùng 1',locationApplied:'Đã cập nhật địa bàn và vùng giá.',sourceNote:'Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương.',reload:'Tải lại dữ liệu',settings:'CÀI ĐẶT',settingsLabel:'Cài đặt',settingsTitle:'Cài đặt',settingsSubtitle:'Tùy chỉnh giao diện và ngôn ngữ',preferences:'TÙY CHỈNH',displayPreferences:'Tùy chọn hiển thị',appearance:'Giao diện',lightMode:'Sáng',darkMode:'Tối',closeSettings:'Đóng cài đặt',language:'Ngôn ngữ',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Giao diện sáng',themeToDark:'Giao diện tối',themeTooltipLight:'Chuyển sang nền sáng',themeTooltipDark:'Chuyển sang nền tối',mobileNav:'Điều hướng điện thoại',mobilePrice:'Giá',mobileCalc:'Tính tiền',mobileHistory:'Lịch sử',previousDay:'Ngày trước',nextDay:'Ngày sau',selectPriceDate:'Chọn ngày xem giá',today:'Về hôm nay',calcTitle:'Tính tiền dầu theo số lít',calcSubtitle:'Đơn giá tự lấy theo ngày, loại dầu và giờ đổ',addRow:'+ Thêm dòng',date:'Ngày đổ',fuelType:'Loại dầu',liters:'Số lít',unitPrice:'Đơn giá',amount:'Thành tiền',delete:'Xóa',emptyPrompt:'Nhập từng phiếu đổ dầu để tính tổng tiền.',addFirst:'+ Thêm dòng đầu tiên',totalFuelCost:'Tổng tiền dầu',copyExcel:'Sao chép sang Excel',downloadCSV:'Tải file CSV',clearAll:'Xóa tất cả',historyTitle:'Lịch sử giá',appliedFrom:'Áp dụng từ',change:'Thay đổi',historyNote:'Bấm vào một ngày để xem lại bảng giá ngày đó. Số có dấu ≈ và nét đứt trên biểu đồ là giá ước tính.',chooseFuelDate:'Chọn ngày đổ',oilPriceDate:'Giá dầu ngày {date}',priceSubtitle:'{weekday}, giá bán lẻ Petrolimex Vùng {region}',firstDataPeriod:'Kỳ đầu của dữ liệu',decrease:'Giảm',increase:'Tăng',unchanged:'Không đổi',comparedTo:'so với giá từ {date} ({price} đ)',estimated:'Giá ước tính',perLiter:'đ/lít',priceAria:'{price} đồng một lít',capFrom:'Giá áp dụng từ {time} ngày {date}.',noPriceData:'Chưa có dữ liệu giá cho ngày này.',adjustmentDay:'Ngày điều chỉnh: giá cũ còn áp dụng đến {time}, giá mới từ {time} (bảng trên là giá mới).',twoGradesDiff:' Hai loại chênh nhau {amount} đ/lít.',dateLabel:'Ngày đổ: {date}',before:'Trước',from:'Từ',deleteRow:'Xóa dòng',priceDiff:'Lệch bảng giá ({price})',litersCount:'{liters} lít trên {count} phiếu',litersOnly:'{liters} lít',historyFrom:'Từ {date}, đơn vị đồng/lít',currencyShort:'đ',nextAdjustment:'Kỳ tới dự kiến: {weekday} {date}, 15:00 (theo chu kỳ hằng tuần, chưa phải công bố).',chartAria:'Biểu đồ bậc thang giá hai loại dầu',adjustmentAt:'Ngày điều chỉnh giá lúc {time}',previousMonth:'Tháng trước',nextMonth:'Tháng sau',adjustedDay:'Ngày {date} có điều chỉnh giá lúc {time}',chooseFuelTime:'Chọn thời điểm đổ dầu:',adjustmentLegend:'Ngày điều chỉnh giá (có chọn Trước/Từ giờ đổi giá)',beforeTime:'Trước {time}',fromTime:'Từ {time}',clearConfirm:'Xóa tất cả các dòng?',copied:'Đã sao chép, dán vào Excel',copyExcelAgain:'Sao chép sang Excel',copyBlocked:'Trình duyệt chặn sao chép. Bấm vào ô dưới, nhấn Ctrl+A rồi Ctrl+C để chép tay.',exportDate:'Ngày',exportFuel:'Loại dầu',exportLiters:'Số lít',exportUnitPrice:'Đơn giá',exportAmount:'Thành tiền',dataThrough:'Dữ liệu đến {date}.',reloadSuccess:'Đã tải lại dữ liệu mới nhất.',loading:'Đang tải…',loadError:'Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.',dataInvalid:'data.json không hợp lệ',fuelName1:'Dầu Điêzen 0,05S mức 2',fuelName2:'Dầu Điêzen 0,001S mức 5',fuelInvoice1:'Dầu Điêzen 0,05S Mức 2',fuelInvoice2:'Dầu Điêzen 0,001S Mức 5',weekdays:['T2','T3','T4','T5','T6','T7','CN'],months:['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12']},
+ en:{appName:'Fuel Prices',splashTitle:'FUEL PRICES',splashSubtitle:'Check prices · Calculate costs · Price history',splashStatus:'Your tanker is taking you to fuel prices...',navPriceByDay:'Daily prices',navCalc:'Fuel cost calculator',navHistory:'Price history',petrolimexLink:'Petrolimex price list ↗',latestAdjustment:'Latest price adjustment',yourRegion:'Your price region',region1:'Region 1',region2:'Region 2',chooseProvince:'Choose province/city',locationTitle:'Choose refuelling location',locationSubtitle:'Determine Region 1 or Region 2 using Petrolimex classification',provinceLabel:'Province / city',provincePlaceholder:'Choose a province/city...',manualRegion:'Choose a region manually (no province)',zone1Group:'Default Region 1 (not listed as Region 2)',zone2Group:'Region 2 throughout the province/city',mixedGroup:'Both Region 1 and Region 2 apply',distributionLabel:'Area / distribution network',distributionPlaceholder:'Choose applicable area...',otherAreaV1:'Other areas — Region 1',mixedAreaHelp:'The list identifies Region 2 by specific distribution networks; it does not classify the entire province as Region 2.',manualChooseLabel:'Choose price region',locationInitialHelp:'Choose a province/city to see the applicable price region.',islandNote:'Note: eligible islands in Vietnam are classified as Region 2.',locationSource:'Source: Petrolimex — Decision 573/PLX-QĐ-TGĐ dated 02 Jul 2026.',cancel:'Cancel',applyLocation:'Apply',closeLocation:'Close',selectLocationHelp:'Tap to choose a province/city and price region',currentRegion:'Currently using {region}',autoRegion:'Automatically set to {region}',chooseMixedArea:'Both regions apply in this province/city. Select the correct distribution network.',manualRegionHelp:'You are choosing a region manually, without linking it to a province/city.',region2System:'Region 2 network: {branch}',region1Other:'Other areas are classified as Region 1',locationApplied:'Location and price region updated.',sourceNote:'Petrolimex retail prices, not the Ministry of Industry and Trade base prices.',reload:'Reload data',settings:'SETTINGS',settingsLabel:'Setting',settingsTitle:'Settings',settingsSubtitle:'Customize appearance and language',preferences:'PREFERENCES',displayPreferences:'Display preferences',appearance:'Appearance',lightMode:'Light',darkMode:'Dark',closeSettings:'Close settings',language:'Language',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Light appearance',themeToDark:'Dark appearance',themeTooltipLight:'Switch to light mode',themeTooltipDark:'Switch to dark mode',mobileNav:'Mobile navigation',mobilePrice:'Prices',mobileCalc:'Calculator',mobileHistory:'History',previousDay:'Previous day',nextDay:'Next day',selectPriceDate:'Select price date',today:'Today',calcTitle:'Calculate fuel cost by volume',calcSubtitle:'Unit price is filled from the date, fuel type and refuelling time',addRow:'+ Add row',date:'Date',fuelType:'Fuel type',liters:'Litres',unitPrice:'Unit price',amount:'Amount',delete:'Delete',emptyPrompt:'Add each refuelling receipt to calculate the total cost.',addFirst:'+ Add the first row',totalFuelCost:'Total fuel cost',copyExcel:'Copy to Excel',downloadCSV:'Download CSV',clearAll:'Clear all',historyTitle:'Price history',appliedFrom:'Effective from',change:'Change',historyNote:'Select a date to view its price list. Values marked with ≈ and dashed chart lines are estimates.',chooseFuelDate:'Select refuelling date',oilPriceDate:'Fuel prices on {date}',priceSubtitle:'{weekday}, Petrolimex retail prices — Region {region}',firstDataPeriod:'First period in the data',decrease:'Down',increase:'Up',unchanged:'Unchanged',comparedTo:'compared with {date} ({price} VND)',estimated:'Estimated price',perLiter:'VND/L',priceAria:'{price} Vietnamese dong per litre',capFrom:'Price effective from {time} on {date}.',noPriceData:'No price data is available for this date.',adjustmentDay:'Adjustment day: the previous price applies until {time}; the new price starts at {time} (the table above shows the new price).',twoGradesDiff:' The two diesel grades differ by {amount} VND/L.',dateLabel:'Refuelling date: {date}',before:'Before',from:'From',deleteRow:'Delete row',priceDiff:'Different from price list ({price})',litersCount:'{liters} L across {count} receipts',litersOnly:'{liters} L',historyFrom:'From {date}, unit: VND/litre',currencyShort:'VND',nextAdjustment:'Next expected adjustment: {weekday}, {date} at 15:00 (based on the weekly cycle; not an official announcement).',chartAria:'Step chart of prices for two diesel grades',adjustmentAt:'Price adjustment at {time}',previousMonth:'Previous month',nextMonth:'Next month',adjustedDay:'Price adjustment on {date} at {time}',chooseFuelTime:'Choose refuelling time:',adjustmentLegend:'Price adjustment date (choose before or after the price change)',beforeTime:'Before {time}',fromTime:'From {time}',clearConfirm:'Delete all rows?',copied:'Copied. Paste into Excel.',copyExcelAgain:'Copy to Excel',copyBlocked:'Your browser blocked copying. Select the box below, press Ctrl+A, then Ctrl+C to copy manually.',exportDate:'Date',exportFuel:'Fuel type',exportLiters:'Litres',exportUnitPrice:'Unit price',exportAmount:'Amount',dataThrough:'Data through {date}.',reloadSuccess:'Latest data reloaded.',loading:'Loading…',loadError:'Could not load data.json (opening the file locally may be blocked by the browser). Using fallback data.',dataInvalid:'Invalid data.json',fuelName1:'Diesel 0.05S Grade 2',fuelName2:'Diesel 0.001S Grade 5',fuelInvoice1:'Diesel 0.05S Grade 2',fuelInvoice2:'Diesel 0.001S Grade 5',weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December']}
 };
 let lang='vi';try{lang=localStorage.getItem('oilLanguage')==='en'?'en':'vi'}catch(e){}
 const t=(key,vars={})=>{let value=(I18N[lang]&&I18N[lang][key])??I18N.vi[key]??key;for(const [k,v] of Object.entries(vars))value=value.replaceAll('{'+k+'}',String(v));return value;};
@@ -735,7 +843,15 @@ const fmtVN=s=>{const a=s.split('-');return a[2]+'/'+a[1]+'/'+a[0];},dm=s=>fmtVN
 const vn=n=>(n==null||!isFinite(n)||Math.round(n)===0)?'–':Math.round(n).toLocaleString(numberLocale());
 const $=id=>document.getElementById(id),today=fmtISO(new Date());
 const minD=(()=>{const d=parse(today);d.setDate(1);d.setMonth(d.getMonth()-1);return fmtISO(d);})();
-let lastData=today<DATA_THROUGH?today:DATA_THROUGH,sel=lastData,touched=false,region='v1',rows=[],show={do:true,do001:true};
+const PROVINCE_ZONES={
+ 'Cao Bằng':{type:'v2'},'Lai Châu':{type:'v2'},'Điện Biên':{type:'v2'},'Tuyên Quang':{type:'v2'},'Lào Cai':{type:'v2'},'Sơn La':{type:'v2'},'Lạng Sơn':{type:'v2'},'Ninh Bình':{type:'v2'},'Thanh Hóa':{type:'v2'},'Nghệ An':{type:'v2'},'Hà Tĩnh':{type:'v2'},'Quảng Trị':{type:'v2'},'Gia Lai':{type:'v2'},'Đắk Lắk':{type:'v2'},'Lâm Đồng':{type:'v2'},'An Giang':{type:'v2'},'Cà Mau':{type:'v2'},
+ 'Thái Nguyên':{type:'mixed',branch:'Chi nhánh Petrolimex Bắc Kạn'},'Bắc Ninh':{type:'mixed',branch:'Văn phòng Công ty TNHH MTV Petrolimex Bắc Ninh'},'Phú Thọ':{type:'mixed',branch:'Văn phòng Công ty TNHH MTV Petrolimex Phú Thọ và Chi nhánh Petrolimex Hòa Bình'},'Hưng Yên':{type:'mixed',branch:'Chi nhánh Petrolimex Thái Bình'},'Đà Nẵng':{type:'mixed',branch:'Chi nhánh Petrolimex Quảng Nam'},'Khánh Hòa':{type:'mixed',branch:'Chi nhánh Petrolimex Ninh Thuận'},'Đồng Tháp':{type:'mixed',branch:'Chi nhánh Petrolimex Cao Lãnh'},'Vĩnh Long':{type:'mixed',branch:'Văn phòng Công ty TNHH MTV Petrolimex Vĩnh Long và Chi nhánh Petrolimex Trà Vinh'},'Cần Thơ':{type:'mixed',branch:'Chi nhánh Petrolimex Hậu Giang và Chi nhánh Petrolimex Sóc Trăng'},'Quảng Ngãi':{type:'mixed',branch:'Chi nhánh Petrolimex Kon Tum'},
+ 'Hà Nội':{type:'v1'},'Hải Phòng':{type:'v1'},'Huế':{type:'v1'},'Quảng Ninh':{type:'v1'},'TP. Hồ Chí Minh':{type:'v1'},'Đồng Nai':{type:'v1'},'Tây Ninh':{type:'v1'}
+};
+let selectedProvince='',selectedMixedScope='';try{selectedProvince=localStorage.getItem('oilProvince')||'';selectedMixedScope=localStorage.getItem('oilMixedScope')||'';}catch(e){}
+let region='v1';
+if(selectedProvince&&PROVINCE_ZONES[selectedProvince]){const z=PROVINCE_ZONES[selectedProvince];region=z.type==='v1'?'v1':z.type==='v2'?'v2':selectedMixedScope==='v2'?'v2':'v1';}
+let lastData=today<DATA_THROUGH?today:DATA_THROUGH,sel=lastData,touched=false,rows=[],show={do:true,do001:true};
 let regionChangeAnimation=false,dateChangeAnimation=false;
 const nr=()=>region.slice(1);
 function pv(p,k){const x=p['v'+nr()][k];if(x!=null)return{v:x,est:false};const e=(p['e'+nr()]||{})[k];return e!=null?{v:e,est:true}:{v:null,est:false};}
@@ -902,6 +1018,8 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
    if(settingsClose)settingsClose.title=t('closeSettings');
    document.title=t('appName');
    syncSettingsChoices();
+   syncLocationUI();
+   if(locationOverlay&&!locationOverlay.hidden)updateLocationDialog();
  }
  function setLanguage(next){lang=next==='en'?'en':'vi';try{localStorage.setItem('oilLanguage',lang)}catch(e){}applyLanguage();renderRows();render();setUpd();if(!settingsPopover.hidden)requestAnimationFrame(positionSettingsPopover);}
  function closeNestedMenus(){
@@ -932,8 +1050,73 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
    settingsPopover.hidden=true;settingsScrim.hidden=true;settingsGear.setAttribute('aria-expanded','false');
    settingsGear.focus({preventScroll:true});
  }
+ /* ---- chọn tỉnh/thành và xác định vùng giá theo danh mục Petrolimex ---- */
+ const locationOverlay=$('locationOverlay'),locationOpen=$('locationOpen'),locationClose=$('locationClose'),locationCancel=$('locationCancel'),locationApply=$('locationApply');
+ const provinceSelect=$('provinceSelect'),mixedAreaWrap=$('mixedAreaWrap'),mixedAreaSelect=$('mixedAreaSelect'),mixedV2Option=$('mixedV2Option'),manualRegionWrap=$('manualRegionWrap');
+ function regionLabel(){return t(region==='v2'?'region2':'region1');}
+ function syncLocationUI(){
+   if(!locationOpen)return;
+   $('locationTriggerName').textContent=selectedProvince||t('chooseProvince');
+   $('locationTriggerMeta').textContent=selectedProvince?t('currentRegion',{region:regionLabel()}):t('selectLocationHelp')+' · '+regionLabel();
+   locationOpen.title=selectedProvince?selectedProvince+' · '+regionLabel():t('chooseProvince');
+   locationOpen.setAttribute('aria-label',locationOpen.title);
+   const groupLabels=lang==='en'?['Default Region 1 (not listed as Region 2)','Region 2 throughout the province/city','Both regions apply']:['Mặc định Vùng 1 (ngoài danh mục Vùng 2)','Vùng 2 toàn địa bàn','Có cả Vùng 1 và Vùng 2'];
+   $('zone1Group').label=groupLabels[0];$('zone2Group').label=groupLabels[1];$('mixedGroup').label=groupLabels[2];
+   document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));
+ }
+ function updateLocationDialog(){
+   const val=provinceSelect.value,rule=PROVINCE_ZONES[val];
+   mixedAreaWrap.hidden=!(rule&&rule.type==='mixed');
+   manualRegionWrap.hidden=val!=='manual';
+   locationApply.disabled=!val||(rule&&rule.type==='mixed'&&!mixedAreaSelect.value);
+   const badge=$('locationResultBadge'),copy=$('locationResultText');
+   if(!val){badge.textContent='—';copy.textContent=t('locationInitialHelp');}
+   else if(val==='manual'){
+     badge.textContent=regionLabel();copy.textContent=t('manualRegionHelp');
+     document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));
+   }else if(rule.type==='v1'||rule.type==='v2'){
+     const next=rule.type;badge.textContent=t(next==='v2'?'region2':'region1');copy.textContent=t('autoRegion',{region:badge.textContent});
+   }else if(rule.type==='mixed'){
+     mixedV2Option.textContent=t('region2System',{branch:rule.branch});
+     if(mixedAreaSelect.value==='v2'){badge.textContent=t('region2');copy.textContent=t('region2System',{branch:rule.branch});}
+     else if(mixedAreaSelect.value==='v1'){badge.textContent=t('region1');copy.textContent=t('region1Other');}
+     else{badge.textContent='?';copy.textContent=t('chooseMixedArea');}
+   }
+ }
+ function openLocationPicker(){
+   provinceSelect.value=selectedProvince||'';mixedAreaSelect.value=selectedMixedScope||'';
+   if(!selectedProvince&&!selectedMixedScope)provinceSelect.value='';
+   updateLocationDialog();locationOverlay.hidden=false;document.body.classList.add('location-dialog-open');
+   requestAnimationFrame(()=>provinceSelect.focus({preventScroll:true}));
+ }
+ function closeLocationPicker(){locationOverlay.hidden=true;document.body.classList.remove('location-dialog-open');locationOpen.focus({preventScroll:true});}
+ locationOpen.addEventListener('click',openLocationPicker);
+ locationClose.addEventListener('click',closeLocationPicker);locationCancel.addEventListener('click',closeLocationPicker);
+ locationOverlay.addEventListener('click',e=>{if(e.target===locationOverlay)closeLocationPicker();});
+ provinceSelect.addEventListener('change',()=>{mixedAreaSelect.value='';updateLocationDialog();});
+ mixedAreaSelect.addEventListener('change',updateLocationDialog);
+ locationApply.addEventListener('click',()=>{
+   const val=provinceSelect.value,rule=PROVINCE_ZONES[val];
+   if(!val|| (rule&&rule.type==='mixed'&&!mixedAreaSelect.value))return;
+   const old=region;
+   if(val==='manual'){
+     selectedProvince='';selectedMixedScope='';
+     try{localStorage.removeItem('oilProvince');localStorage.removeItem('oilMixedScope');localStorage.setItem('oilRegion',region);}catch(e){}
+   }else{
+     selectedProvince=val;selectedMixedScope=rule.type==='mixed'?mixedAreaSelect.value:'';
+     region=rule.type==='v1'?'v1':rule.type==='v2'?'v2':selectedMixedScope;
+     try{localStorage.setItem('oilProvince',selectedProvince);localStorage.setItem('oilMixedScope',selectedMixedScope);localStorage.setItem('oilRegion',region);}catch(e){}
+   }
+   if(old!==region){regionChangeAnimation=true;renderRows();render();}
+   syncLocationUI();closeLocationPicker();
+   $('msg').textContent=t('locationApplied');
+ });
+ document.querySelectorAll('#rgSeg button').forEach(b=>b.addEventListener('click',()=>{
+   if(b.dataset.r===region)return;region=b.dataset.r;regionChangeAnimation=true;renderRows();render();updateLocationDialog();
+ }));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!locationOverlay.hidden)closeLocationPicker();});
  let savedTheme='light';try{savedTheme=localStorage.getItem('oilTheme')||'light'}catch(e){}
- setTheme(savedTheme);applyLanguage();
+ setTheme(savedTheme);applyLanguage();syncLocationUI();
  settingsGear.addEventListener('click',()=>settingsPopover.hidden?openSettings():closeSettings());
  settingsClose.addEventListener('click',closeSettings);
  settingsScrim.addEventListener('click',closeSettings);
@@ -945,12 +1128,12 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
  document.querySelectorAll('#languageChoices [data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 /* ---- điều khiển chung ---- */
-function render(){document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
+function render(){document.querySelectorAll('#rgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===region));syncLocationUI();renderBoard();renderHist();renderSide();$('rows').querySelectorAll('tr').forEach(tr=>{const r=rows[+tr.dataset.i];if(r&&r.price==null)calcRow(tr,true);});totals();}
 const boardValuesAt=d=>{const p=periodAt(d);return KEYS.map(k=>p?pv(p,k).v:null);};
 const go=d=>{if(d<minD||d>lastData||d===sel)return;dateChangeAnimation=boardValuesAt(d).some((v,i)=>v!==boardValuesAt(sel)[i]);sel=d;touched=true;render();};
 $('prev').onclick=()=>go(addDays(sel,-1));$('next').onclick=()=>go(addDays(sel,1));$('today').onclick=()=>go(lastData);
 $('selDate').onchange=e=>e.target.value&&go(e.target.value);
-document.querySelectorAll('#rgSeg button').forEach(b=>b.onclick=()=>{if(b.dataset.r===region)return;region=b.dataset.r;regionChangeAnimation=true;renderRows();render();b.classList.remove('region-pulse');void b.offsetWidth;b.classList.add('region-pulse');setTimeout(()=>b.classList.remove('region-pulse'),750);});
+
 function syncSectionNavigation(hash=location.hash||'#gia'){
   const update=selector=>document.querySelectorAll(selector).forEach(a=>{
     const selected=a.getAttribute('href')===hash;
