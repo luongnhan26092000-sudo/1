@@ -838,6 +838,21 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
 @media(max-width:767px){#provinceMapStage{height:560px!important;min-height:520px!important;}#provinceMapRasterFinal{object-fit:contain!important;}}
 </style>
 
+
+<style id="province-picker-usability-fix">
+#provinceSelect{min-height:48px;width:100%;}
+#provinceSelect option{padding:8px 10px;}
+#provinceSelect optgroup{font-weight:700;}
+.mixed-area-wrap[hidden],.manual-region-wrap[hidden]{display:none!important;}
+.location-result{display:flex!important;visibility:visible;min-height:48px;}
+.location-dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+.location-dialog-body{min-height:0;}
+.location-dialog-actions{position:sticky;bottom:0;background:var(--sub);z-index:4;padding-bottom:2px;}
+@media(max-width:767px){
+  .location-dialog{max-height:88dvh;overflow-y:auto;}
+  .location-dialog-actions .btn{min-width:92px;}
+}
+</style>
 </head>
 <body>
 
@@ -982,19 +997,45 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
      <div class="province-map-note" id="provinceMapNote" data-i18n="mapDataNote">Bản đồ 34 tỉnh/thành theo hình tham chiếu. Chạm vào khu vực để chọn; với địa bàn có hai vùng, hãy xác nhận thêm hệ thống phân phối.</div>
     </section>
     <label class="location-label" for="provinceSelect" data-i18n="provinceLabel">Tỉnh / thành phố</label>
-    <select class="location-select" id="provinceSelect">
-     <option value="" data-i18n="provincePlaceholder">Chọn tỉnh/thành phố...</option>
-     <option value="manual" data-i18n="manualRegion">Tự chọn vùng (không chọn tỉnh/thành)</option>
-     <optgroup label="Vùng 1 toàn địa bàn" data-i18n="zone1Group">
-      <option value="Hà Nội">Hà Nội</option><option value="Hải Phòng">Hải Phòng</option><option value="Huế">Huế</option><option value="Quảng Ninh">Quảng Ninh</option><option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option><option value="Đồng Nai">Đồng Nai</option><option value="Tây Ninh">Tây Ninh</option>
-     </optgroup>
-     <optgroup label="Vùng 2 toàn địa bàn" data-i18n="zone2Group">
-      <option value="Cao Bằng">Cao Bằng</option><option value="Lai Châu">Lai Châu</option><option value="Điện Biên">Điện Biên</option><option value="Tuyên Quang">Tuyên Quang</option><option value="Lào Cai">Lào Cai</option><option value="Sơn La">Sơn La</option><option value="Lạng Sơn">Lạng Sơn</option><option value="Ninh Bình">Ninh Bình</option><option value="Thanh Hóa">Thanh Hóa</option><option value="Nghệ An">Nghệ An</option><option value="Hà Tĩnh">Hà Tĩnh</option><option value="Quảng Trị">Quảng Trị</option><option value="Gia Lai">Gia Lai</option><option value="Đắk Lắk">Đắk Lắk</option><option value="Lâm Đồng">Lâm Đồng</option><option value="An Giang">An Giang</option><option value="Cà Mau">Cà Mau</option>
-     </optgroup>
-     <optgroup label="Có cả Vùng 1 và Vùng 2" data-i18n="mixedGroup">
-      <option value="Thái Nguyên">Thái Nguyên</option><option value="Bắc Ninh">Bắc Ninh</option><option value="Phú Thọ">Phú Thọ</option><option value="Hưng Yên">Hưng Yên</option><option value="Đà Nẵng">Đà Nẵng</option><option value="Khánh Hòa">Khánh Hòa</option><option value="Đồng Tháp">Đồng Tháp</option><option value="Vĩnh Long">Vĩnh Long</option><option value="Cần Thơ">Cần Thơ</option><option value="Quảng Ngãi">Quảng Ngãi</option>
-     </optgroup>
-    </select>
+    <select class="location-select" id="provinceSelect" aria-describedby="provinceSelectHelp">
+ <option value="" data-i18n="provincePlaceholder">Chọn tỉnh/thành phố...</option>
+ <span id="provinceSelectHelp" class="sr-only">Chọn một tỉnh/thành phố trong danh sách để xem vùng giá áp dụng.</span>
+ <option value="manual" data-i18n="manualRegion">Tự chọn vùng (không chọn tỉnh/thành)</option>
+ <option value="Hà Nội" data-zone="v1" data-province-option="1">Hà Nội</option>
+ <option value="Hải Phòng" data-zone="v1" data-province-option="1">Hải Phòng</option>
+ <option value="Huế" data-zone="v1" data-province-option="1">Huế</option>
+ <option value="Quảng Ninh" data-zone="v1" data-province-option="1">Quảng Ninh</option>
+ <option value="TP. Hồ Chí Minh" data-zone="v1" data-province-option="1">TP. Hồ Chí Minh</option>
+ <option value="Đồng Nai" data-zone="v1" data-province-option="1">Đồng Nai</option>
+ <option value="Tây Ninh" data-zone="v1" data-province-option="1">Tây Ninh</option>
+ <option value="Cao Bằng" data-zone="v2" data-province-option="1">Cao Bằng</option>
+ <option value="Lai Châu" data-zone="v2" data-province-option="1">Lai Châu</option>
+ <option value="Điện Biên" data-zone="v2" data-province-option="1">Điện Biên</option>
+ <option value="Tuyên Quang" data-zone="v2" data-province-option="1">Tuyên Quang</option>
+ <option value="Lào Cai" data-zone="v2" data-province-option="1">Lào Cai</option>
+ <option value="Sơn La" data-zone="v2" data-province-option="1">Sơn La</option>
+ <option value="Lạng Sơn" data-zone="v2" data-province-option="1">Lạng Sơn</option>
+ <option value="Ninh Bình" data-zone="v2" data-province-option="1">Ninh Bình</option>
+ <option value="Thanh Hóa" data-zone="v2" data-province-option="1">Thanh Hóa</option>
+ <option value="Nghệ An" data-zone="v2" data-province-option="1">Nghệ An</option>
+ <option value="Hà Tĩnh" data-zone="v2" data-province-option="1">Hà Tĩnh</option>
+ <option value="Quảng Trị" data-zone="v2" data-province-option="1">Quảng Trị</option>
+ <option value="Gia Lai" data-zone="v2" data-province-option="1">Gia Lai</option>
+ <option value="Đắk Lắk" data-zone="v2" data-province-option="1">Đắk Lắk</option>
+ <option value="Lâm Đồng" data-zone="v2" data-province-option="1">Lâm Đồng</option>
+ <option value="An Giang" data-zone="v2" data-province-option="1">An Giang</option>
+ <option value="Cà Mau" data-zone="v2" data-province-option="1">Cà Mau</option>
+ <option value="Thái Nguyên" data-zone="mixed" data-province-option="1">Thái Nguyên</option>
+ <option value="Bắc Ninh" data-zone="mixed" data-province-option="1">Bắc Ninh</option>
+ <option value="Phú Thọ" data-zone="mixed" data-province-option="1">Phú Thọ</option>
+ <option value="Hưng Yên" data-zone="mixed" data-province-option="1">Hưng Yên</option>
+ <option value="Đà Nẵng" data-zone="mixed" data-province-option="1">Đà Nẵng</option>
+ <option value="Khánh Hòa" data-zone="mixed" data-province-option="1">Khánh Hòa</option>
+ <option value="Đồng Tháp" data-zone="mixed" data-province-option="1">Đồng Tháp</option>
+ <option value="Vĩnh Long" data-zone="mixed" data-province-option="1">Vĩnh Long</option>
+ <option value="Cần Thơ" data-zone="mixed" data-province-option="1">Cần Thơ</option>
+ <option value="Quảng Ngãi" data-zone="mixed" data-province-option="1">Quảng Ngãi</option>
+</select>
     <div class="mixed-area-wrap" id="mixedAreaWrap" hidden>
      <label class="location-label" for="mixedAreaSelect" data-i18n="distributionLabel">Phạm vi / hệ thống phân phối</label>
      <select class="location-select" id="mixedAreaSelect">
@@ -1276,6 +1317,17 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
    try{localStorage.setItem('oilTheme',dark?'dark':'light')}catch(e){}
    syncSettingsChoices();
  }
+ function refreshProvinceSelectLabels(){
+   if(!provinceSelect)return;
+   Array.from(provinceSelect.options).forEach(opt=>{
+     if(!opt.dataset.provinceOption)return;
+     const name=opt.value,rule=PROVINCE_ZONES[name];
+     if(!rule)return;
+     const displayName=(lang==='en'?(provinceMapEnglish[name]||name):name);
+     const zone=rule.type==='mixed'?t('mapMixed'):t(rule.type==='v2'?'region2':'region1');
+     opt.textContent=displayName+' · '+zone;
+   });
+ }
  function applyLanguage(){
    document.documentElement.lang=lang;
    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k]!=null)el.textContent=t(k);});
@@ -1287,6 +1339,7 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
    if(settingsClose)settingsClose.title=t('closeSettings');
    document.title=t('appName');
    syncSettingsChoices();
+   refreshProvinceSelectLabels();
    syncLocationUI();
    if(provinceMapSvg&&!provinceMapSvg.hidden)renderProvinceMap();
    if(locationOverlay&&!locationOverlay.hidden)updateLocationDialog();
@@ -1534,7 +1587,10 @@ function loadProvinceMap(){
  locationOpen.addEventListener('click',openLocationPicker);
  locationClose.addEventListener('click',closeLocationPicker);locationCancel.addEventListener('click',closeLocationPicker);
  locationOverlay.addEventListener('click',e=>{if(e.target===locationOverlay)closeLocationPicker();});
- provinceSelect.addEventListener('change',()=>{mixedAreaSelect.value='';updateLocationDialog();syncProvinceMapSelection();});
+ const onProvinceSelectChange=()=>{mixedAreaSelect.value='';updateLocationDialog();syncProvinceMapSelection();};
+ provinceSelect.addEventListener('input',onProvinceSelectChange);
+ provinceSelect.addEventListener('change',onProvinceSelectChange);
+ mixedAreaSelect.addEventListener('input',updateLocationDialog);
  mixedAreaSelect.addEventListener('change',updateLocationDialog);
  locationApply.addEventListener('click',()=>{
    const val=provinceSelect.value,rule=PROVINCE_ZONES[val];
@@ -1557,7 +1613,7 @@ function loadProvinceMap(){
  }));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!locationOverlay.hidden)closeLocationPicker();});
  let savedTheme='light';try{savedTheme=localStorage.getItem('oilTheme')||'light'}catch(e){}
- setTheme(savedTheme);applyLanguage();syncLocationUI();
+ setTheme(savedTheme);applyLanguage();refreshProvinceSelectLabels();syncLocationUI();
  settingsGear.addEventListener('click',()=>settingsPopover.hidden?openSettings():closeSettings());
  settingsClose.addEventListener('click',closeSettings);
  settingsScrim.addEventListener('click',closeSettings);
