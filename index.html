@@ -1171,7 +1171,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   }
 }
 </style>
-\n<style id="compact-location-dialog-header">
+<style id="compact-location-dialog-header">
 /* Desktop: shorten the location-picker header so the map and selectors start higher.
    Keep the full header treatment on mobile. */
 @media (min-width: 768px) {
@@ -1283,6 +1283,64 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   html[data-theme="light"] .location-side-panel .location-dialog-actions {
     background: transparent !important;
   }
+}
+</style>
+
+
+
+<style id="shared-scroll-for-map-and-selection-columns">
+/* Desktop: both columns belong to the same dialog scroll area.
+   Dragging the scrollbar at the far right moves the selection panel and map together. */
+@media (min-width: 768px) {
+  .location-dialog {
+    display: grid !important;
+    grid-template-columns: minmax(320px, .88fr) minmax(0, 1.12fr) !important;
+    /* Avoid a compressed 1fr row: use content-sized rows so both columns
+       participate in one continuous vertical scroll range. */
+    grid-template-rows: max-content max-content !important;
+    align-content: start !important;
+    align-items: start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .location-dialog-head {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+  }
+  .location-dialog-body {
+    display: contents !important;
+  }
+  .location-dialog-body > .location-side-panel {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    position: static !important;
+    top: auto !important;
+    align-self: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+    margin: 0 !important;
+    padding-right: 0 !important;
+  }
+  .location-dialog-body > .province-map-card {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .location-side-panel .location-dialog-actions {
+    position: static !important;
+  }
+}
+@media (max-width: 767px) {
+  .location-dialog { overflow-y: auto !important; }
 }
 </style>
 
