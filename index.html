@@ -1213,6 +1213,52 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 }
 </style>
 
+
+<style id="split-header-and-lift-map">
+/* Desktop: keep the picker header only above the left selection column.
+   Place the map at the top of the right column so it starts beside the header. */
+@media (min-width: 768px) {
+  .location-dialog {
+    display: grid !important;
+    grid-template-columns: minmax(320px, .88fr) minmax(0, 1.12fr) !important;
+    grid-template-rows: max-content minmax(0, 1fr) !important;
+    column-gap: 16px !important;
+    row-gap: 10px !important;
+    align-items: start !important;
+  }
+  .location-dialog-head {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-self: start !important;
+  }
+  .location-dialog-body {
+    display: contents !important;
+    padding: 0 !important;
+  }
+  .location-dialog-body > .province-map-card {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .location-dialog-body > .location-side-panel {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
+/* Keep the established stacked layout on phones. */
+@media (max-width: 767px) {
+  .location-dialog { display: block !important; }
+  .location-dialog-body { display: grid !important; }
+}
+</style>
+
 </head>
 <body>
 
