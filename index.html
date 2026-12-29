@@ -959,6 +959,21 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 @media(max-width:767px){.ward-list{grid-template-columns:1fr;max-height:220px}.ward-option{min-height:42px;font-size:12px}}
 </style>
 
+
+<style id="hide-redundant-location-fields">
+/* After a commune/ward is selected, its province is already known.
+   Keep the underlying select in the DOM for the existing pricing logic,
+   but remove the duplicate manual address/province controls from view. */
+.location-overlay.has-selected-ward #provinceNameIndex,
+.location-overlay.has-selected-ward .location-label[for="provinceSelect"],
+.location-overlay.has-selected-ward #provinceSelect {
+  display: none !important;
+}
+.location-overlay.has-selected-ward #wardExplorer {
+  margin-top: 8px;
+}
+</style>
+
 </head>
 <body>
 
@@ -1770,6 +1785,7 @@ function loadProvinceMap(){
      else{badge.textContent='?';copy.textContent=mapTileName(val)+' · '+t('chooseMixedArea');}
    }
    const wardSummary=activeWardDraft();
+   locationOverlay.classList.toggle('has-selected-ward',!!(val&&val!=='manual'&&wardSummary));
    if(val&&val!=='manual'&&wardSummary){
      const wardLabel=lang==='en'?'Commune/ward: ':'Xã/phường: ';
      copy.textContent+=' · '+wardLabel+wardDisplayName(wardSummary);
@@ -1789,7 +1805,8 @@ function loadProvinceMap(){
    syncProvinceMapSelection();
  }
  function openLocationPicker(){
-   provinceSelect.value=selectedProvince||'';mixedAreaSelect.value=selectedMixedScope||'';
+   provinceSelect.value=selectedProvince||'';mixedAreaSelect.value=selectedMixedScope||'';wardDraftCleared=false;
+   wardDraft=selectedWardId&&selectedWardProvince===selectedProvince?{id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province:selectedWardProvince}:null;
    if(!selectedProvince&&!selectedMixedScope)provinceSelect.value='';
    updateLocationDialog();locationOverlay.hidden=false;document.body.classList.add('location-dialog-open');
    openWardExplorer(provinceSelect.value);
@@ -1801,7 +1818,7 @@ function loadProvinceMap(){
  locationClose.addEventListener('click',closeLocationPicker);locationCancel.addEventListener('click',closeLocationPicker);
  locationOverlay.addEventListener('click',e=>{if(e.target===locationOverlay)closeLocationPicker();});
  const wardExplorer=$('wardExplorer'),wardExplorerTitle=$('wardExplorerTitle'),wardExplorerSub=$('wardExplorerSub'),wardExplorerCount=$('wardExplorerCount'),wardSearch=$('wardSearch'),wardList=$('wardList'),wardListTitle=$('wardListTitle'),wardListCount=$('wardListCount'),wardSelected=$('wardSelected'),wardSelectedName=$('wardSelectedName'),wardSelectedCode=$('wardSelectedCode'),wardSelectedCaption=$('wardSelectedCaption'),wardClearSelection=$('wardClearSelection');
- let wardRowsByProvince=new Map(),allWardRowsPromise=null,wardExplorerProvince='',wardDraft=null;
+ let wardRowsByProvince=new Map(),allWardRowsPromise=null,wardExplorerProvince='',wardDraft=null,wardDraftCleared=false;
  let selectedWardId='',selectedWardName='',selectedWardNameEn='',selectedWardProvince='';
  try{selectedWardId=localStorage.getItem('oilWardId')||'';selectedWardName=localStorage.getItem('oilWardName')||'';selectedWardNameEn=localStorage.getItem('oilWardNameEn')||'';selectedWardProvince=localStorage.getItem('oilWardProvince')||'';}catch(e){}
  const provinceApiSlug={
@@ -1863,7 +1880,7 @@ function loadProvinceMap(){
  }
  function activeWardDraft(){
    if(wardDraft&&wardDraft.province===provinceSelect.value)return wardDraft;
-   if(selectedWardId&&selectedWardProvince===provinceSelect.value)return {id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province:selectedWardProvince};
+   if(!wardDraftCleared&&selectedWardId&&selectedWardProvince===provinceSelect.value)return {id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province:selectedWardProvince};
    return null;
  }
  function wardDisplayName(row){return lang==='en'?(row.nameEn||row.name):row.name;}
@@ -1934,7 +1951,7 @@ function loadProvinceMap(){
  }
  function chooseWardById(id){
    const rows=wardRowsByProvince.get(wardExplorerProvince)||[];const row=rows.find(r=>r.id===String(id));if(!row)return;
-   wardDraft={...row,province:wardExplorerProvince};
+   wardDraft={...row,province:wardExplorerProvince};wardDraftCleared=false;
    renderWardExplorer();updateLocationDialog();
  }
  wardList.addEventListener('click',e=>{
@@ -1942,9 +1959,9 @@ function loadProvinceMap(){
    const node=e.target.closest('[data-ward-id]');if(node)chooseWardById(node.dataset.wardId);
  });
  wardSearch.addEventListener('input',()=>renderWardExplorer());
- wardClearSelection.addEventListener('click',()=>{wardDraft=null;renderWardExplorer();updateLocationDialog();});
+ wardClearSelection.addEventListener('click',()=>{wardDraft=null;wardDraftCleared=true;renderWardExplorer();updateLocationDialog();});
 
- const onProvinceSelectChange=()=>{mixedAreaSelect.value='';updateLocationDialog();syncProvinceMapSelection();const v=provinceSelect.value;if(v!==wardExplorerProvince){wardDraft=null;}openWardExplorer(v);};
+ const onProvinceSelectChange=()=>{mixedAreaSelect.value='';const v=provinceSelect.value;if(v!==wardExplorerProvince){wardDraft=null;wardDraftCleared=false;}updateLocationDialog();syncProvinceMapSelection();openWardExplorer(v);};
  provinceSelect.addEventListener('input',onProvinceSelectChange);
  provinceSelect.addEventListener('change',onProvinceSelectChange);
  mixedAreaSelect.addEventListener('input',updateLocationDialog);
@@ -1959,9 +1976,9 @@ function loadProvinceMap(){
    }else{
      selectedProvince=val;selectedMixedScope=rule.type==='mixed'?mixedAreaSelect.value:'';
      region=rule.type==='v1'?'v1':rule.type==='v2'?'v2':selectedMixedScope;
-     const chosenWard=wardDraft&&wardDraft.province===val?wardDraft:(previousProvince===val&&selectedWardProvince===val&&selectedWardId?{id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province:val}:null);
+     const chosenWard=wardDraft&&wardDraft.province===val?wardDraft:(!wardDraftCleared&&previousProvince===val&&selectedWardProvince===val&&selectedWardId?{id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province:val}:null);
      if(chosenWard){selectedWardId=chosenWard.id;selectedWardName=chosenWard.name;selectedWardNameEn=chosenWard.nameEn||chosenWard.name;selectedWardProvince=val;}
-     else if(previousProvince!==val){selectedWardId='';selectedWardName='';selectedWardNameEn='';selectedWardProvince='';}
+     else if(previousProvince!==val||wardDraftCleared){selectedWardId='';selectedWardName='';selectedWardNameEn='';selectedWardProvince='';}
      try{
        localStorage.setItem('oilProvince',selectedProvince);localStorage.setItem('oilMixedScope',selectedMixedScope);localStorage.setItem('oilRegion',region);
        if(selectedWardId){localStorage.setItem('oilWardId',selectedWardId);localStorage.setItem('oilWardName',selectedWardName);localStorage.setItem('oilWardNameEn',selectedWardNameEn);localStorage.setItem('oilWardProvince',selectedWardProvince);}
@@ -1969,6 +1986,7 @@ function loadProvinceMap(){
      }catch(e){}
    }
    if(old!==region){regionChangeAnimation=true;renderRows();render();}
+   wardDraftCleared=false;
    syncLocationUI();closeLocationPicker();
    $('msg').textContent=t('locationApplied');
  });
