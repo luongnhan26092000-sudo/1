@@ -996,13 +996,70 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 @media(max-width:767px){.ward-list{max-height:140px}}
 </style>
 
-<style id="mobile-ward-panel-before-map">
-/* On portrait screens, surface the ward picker above the tall Vietnam map.
-   Desktop keeps the existing layout unchanged. */
+<style id="responsive-map-and-ward-layout">
+/* Landscape desktop: map on the left, commune/ward picker on the right.
+   Portrait mobile: keep the natural vertical flow, map first and ward list below. */
+@media (min-width: 768px) {
+  .location-dialog {
+    width: min(1120px, calc(100vw - 48px));
+    max-height: min(90vh, 900px);
+  }
+  .location-dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+  .location-dialog-body:not(.has-ward-explorer) .province-map-card {
+    grid-column: 1 / -1;
+  }
+  .location-dialog-body.has-ward-explorer .province-map-card {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .location-dialog-body.has-ward-explorer #wardExplorer {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    max-height: 650px;
+    overflow: auto;
+    margin: 0;
+    align-self: stretch;
+  }
+  .location-dialog-body.has-ward-explorer #wardExplorer .ward-list {
+    max-height: min(48vh, 430px);
+  }
+  .location-dialog-body > .mixed-area-wrap,
+  .location-dialog-body > .manual-region-wrap,
+  .location-dialog-body > #locationResult,
+  .location-dialog-body > .location-island-note,
+  .location-dialog-body > .location-source {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 767px) {
+  .location-dialog { width: min(470px, calc(100vw - 32px)); }
   .location-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); }
-  #wardExplorer { order: -1; margin-top: 0; margin-bottom: 10px; scroll-margin-top: 12px; }
-  .province-map-card { order: 0; }
+  /* Do not reorder: portrait phones keep map first, then commune/ward list. */
+  .location-dialog-body > .province-map-card,
+  .location-dialog-body > #wardExplorer {
+    grid-column: 1;
+    grid-row: auto;
+    order: 0;
+  }
+  .location-dialog-body > #wardExplorer {
+    margin: 12px 0 14px;
+    scroll-margin-top: 12px;
+  }
+  .location-dialog-body > .mixed-area-wrap,
+  .location-dialog-body > .manual-region-wrap,
+  .location-dialog-body > #locationResult,
+  .location-dialog-body > .location-island-note,
+  .location-dialog-body > .location-source {
+    grid-column: 1;
+  }
 }
 </style>
 </head>
@@ -1956,7 +2013,11 @@ function loadProvinceMap(){
  }
  async function openWardExplorer(province,force=false){
    if(!wardExplorer)return;
-   if(!province||province==='manual'||!PROVINCE_ZONES[province]){wardExplorer.hidden=true;wardExplorerProvince='';wardDraft=null;return;}
+   if(!province||province==='manual'||!PROVINCE_ZONES[province]){
+     wardExplorer.hidden=true;
+     wardExplorer.closest('.location-dialog-body')?.classList.remove('has-ward-explorer');
+     wardExplorerProvince='';wardDraft=null;return;
+   }
    const changed=wardExplorerProvince!==province;
    if(changed){
      wardExplorerProvince=province;wardSearch.value='';
@@ -1964,6 +2025,7 @@ function loadProvinceMap(){
      else wardDraft={id:selectedWardId,name:selectedWardName,nameEn:selectedWardNameEn,province};
    }
    wardExplorer.hidden=false;
+   wardExplorer.closest('.location-dialog-body')?.classList.add('has-ward-explorer');
    wardExplorerTitle.textContent=(lang==='en'?'Communes / wards in ':'Xã / phường thuộc ')+(lang==='en'?(provinceMapEnglish[province]||province):province);
    wardExplorerSub.textContent=lang==='en'?'Loading the commune/ward list…':'Đang tải danh sách xã/phường…';
    wardExplorerCount.textContent='…';
