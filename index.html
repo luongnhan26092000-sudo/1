@@ -1153,6 +1153,24 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 }
 </style>
 
+
+<style id="reverse-map-and-selection-columns">
+/* Desktop: move the selection panel to the left and the Vietnam map to the right.
+   Mobile keeps the existing stacked layout. */
+@media (min-width: 768px) {
+  .location-dialog-body {
+    grid-template-columns: minmax(320px, .88fr) minmax(0, 1.12fr) !important;
+  }
+  .location-dialog-body > .province-map-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  .location-dialog-body > .location-side-panel {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+}
+</style>
 </head>
 <body>
 
