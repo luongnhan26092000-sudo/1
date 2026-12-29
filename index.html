@@ -995,6 +995,16 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 .ward-list{max-height:160px}
 @media(max-width:767px){.ward-list{max-height:140px}}
 </style>
+
+<style id="mobile-ward-panel-before-map">
+/* On portrait screens, surface the ward picker above the tall Vietnam map.
+   Desktop keeps the existing layout unchanged. */
+@media (max-width: 767px) {
+  .location-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #wardExplorer { order: -1; margin-top: 0; margin-bottom: 10px; scroll-margin-top: 12px; }
+  .province-map-card { order: 0; }
+}
+</style>
 </head>
 <body>
 
@@ -1964,6 +1974,13 @@ function loadProvinceMap(){
      if(wardExplorerProvince!==province)return;
      if(!rows.length){wardExplorerCount.textContent='0';showWardListStatus(lang==='en'?'No commune/ward data found for this province.':'Không tìm thấy dữ liệu xã/phường của tỉnh này.',true,true);return;}
      renderWardExplorer();
+     // In the phone layout the ward picker is placed above the map; bring it
+     // into view after the province is picked so the next step is immediately visible.
+     if(window.matchMedia('(max-width: 767px)').matches){
+       requestAnimationFrame(()=>{
+         if(!wardExplorer.hidden)wardExplorer.scrollIntoView({behavior:'smooth',block:'start'});
+       });
+     }
    }catch(err){
      if(wardExplorerProvince!==province)return;
      console.error('Could not load commune/ward list:',err);
