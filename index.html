@@ -794,6 +794,21 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
 @media(prefers-reduced-motion:reduce){.province-map-selection{animation:none!important}}
 
 
+
+/* Stable self-contained province SVG: visible before JS and never replaced at runtime. */
+#provinceMapStage{position:relative!important;background:#fff!important;}
+#provinceMapSvg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:2!important;pointer-events:auto!important;overflow:visible!important;}
+#provinceMapSvg[hidden]{display:none!important;}
+#provinceMapSvg .province-shape{pointer-events:all!important;stroke:#fff!important;stroke-width:1.35!important;stroke-linejoin:round!important;fill-opacity:.96!important;cursor:pointer!important;}
+#provinceMapSvg .province-shape[data-zone="v1"]{fill:#D7B58A!important;}
+#provinceMapSvg .province-shape[data-zone="v2"]{fill:#E8874D!important;}
+#provinceMapSvg .province-shape[data-zone="mixed"]{fill:#9D8BC8!important;}
+#provinceMapSvg .province-shape[data-zone="unknown"]{fill:#BEB6AA!important;}
+#provinceMapSvg .province-map-label{pointer-events:none!important;fill:#30271f!important;stroke:rgba(255,255,255,.6)!important;stroke-width:.7px!important;paint-order:stroke!important;font:800 7px Arial,sans-serif!important;}
+#provinceMapSvg .province-hit-point{fill:rgba(255,255,255,.01)!important;stroke:transparent!important;pointer-events:all!important;cursor:pointer!important;}
+#provinceMapSvg .province-shape.is-selected{fill:#FFB329!important;stroke:#6C351B!important;stroke-width:3.5!important;}
+#provinceMapSvg .province-hit-point.is-selected{fill:rgba(255,179,41,.7)!important;stroke:#6C351B!important;stroke-width:2.5!important;}
+
 </style>
 </head>
 <body>
@@ -853,8 +868,83 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
       <span><i class="legend-dot mixed"></i><b data-i18n="mapMixed">Cả hai vùng</b></span>
      </div>
      <div class="province-map-stage" id="provinceMapStage">
-      <div class="province-map-loading" id="provinceMapLoading"><span class="map-loader"></span><span data-i18n="mapLoading">Đang dựng sơ đồ tỉnh/thành...</span></div>
-      <svg id="provinceMapSvg" class="province-map-svg" viewBox="0 0 380 760" role="group" aria-label="Bản đồ tham chiếu 34 tỉnh thành, chạm để chọn" hidden></svg>
+      <div class="province-map-loading" id="provinceMapLoading" hidden><span class="map-loader"></span><span data-i18n="mapLoading">Đang dựng sơ đồ tỉnh/thành...</span></div>
+      <svg id="provinceMapSvg" class="province-map-svg" viewBox="0 0 380 760" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Bản đồ 34 tỉnh thành, chạm để chọn">
+<path class="province-shape" data-province="Lai Châu" data-zone="v2" d="M1,50 L1,57 L6,59 L22,77 L26,90 L28,90 L29,88 L29,81 L31,79 L34,79 L36,77 L62,78 L62,72 L64,70 L69,70 L75,79 L76,78 L78,80 L78,84 L83,84 L82,77 L84,74 L84,70 L77,63 L77,54 L68,52 L66,50 L68,40 L66,42 L63,42 L60,39 L60,36 L58,35 L52,38 L43,49 L38,49 L32,41 L27,38 L19,36 L17,33 L12,37 L12,42 L4,50Z" role="button" tabindex="0" aria-pressed="false" aria-label="Lai Châu"><title>Lai Châu</title></path>
+<text class="province-map-label" data-label-for="Lai Châu" data-code="L.Châu" x="35" y="52" text-anchor="middle" dominant-baseline="central" aria-hidden="true">L.Châu</text>
+<path class="province-shape" data-province="Điện Biên" data-zone="v2" d="M64,72 L64,78 L62,80 L36,79 L34,81 L31,81 L33,81 L36,84 L40,91 L40,96 L34,102 L36,106 L34,115 L36,119 L45,126 L46,130 L51,126 L51,123 L57,119 L57,114 L59,112 L57,102 L62,98 L65,93Z" role="button" tabindex="0" aria-pressed="false" aria-label="Điện Biên"><title>Điện Biên</title></path>
+<text class="province-map-label" data-label-for="Điện Biên" data-code="Đ.Biên" x="45" y="90" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Đ.Biên</text>
+<path class="province-shape" data-province="Sơn La" data-zone="v2" d="M66,72 L67,93 L64,98 L59,102 L59,106 L61,108 L59,119 L53,123 L53,126 L47,131 L48,133 L58,133 L68,140 L73,141 L76,140 L76,133 L80,129 L87,127 L98,127 L101,128 L108,137 L120,144 L125,143 L125,139 L128,136 L135,136 L135,131 L128,126 L128,95 L128,106 L126,108 L122,105 L115,104 L105,106 L100,100 L100,89 L95,91 L89,91 L86,88 L78,88 L76,86 L76,80 L75,81 L69,72Z" role="button" tabindex="0" aria-pressed="false" aria-label="Sơn La"><title>Sơn La</title></path>
+<text class="province-map-label" data-label-for="Sơn La" data-code="S.La" x="92" y="112" text-anchor="middle" dominant-baseline="central" aria-hidden="true">S.La</text>
+<path class="province-shape" data-province="Lào Cai" data-zone="v2" d="M70,33 L68,37 L70,40 L68,50 L77,52 L79,54 L79,63 L86,70 L86,74 L84,77 L85,84 L83,86 L78,86 L86,86 L89,89 L95,89 L100,87 L103,90 L102,100 L105,104 L115,102 L122,103 L126,106 L126,95 L129,92 L133,91 L132,90 L137,86 L137,81 L132,72 L120,60 L115,60 L108,51 L108,42 L104,37 L103,38 L99,34 L97,30 L92,32 L89,38 L89,42 L86,46 L82,46 L73,37 L72,33Z" role="button" tabindex="0" aria-pressed="false" aria-label="Lào Cai"><title>Lào Cai</title></path>
+<text class="province-map-label" data-label-for="Lào Cai" data-code="Lào Cai" x="115" y="72" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Lào Cai</text>
+<path class="province-shape" data-province="Tuyên Quang" data-zone="v2" d="M150,5 L144,11 L141,11 L133,15 L128,15 L126,18 L126,29 L124,31 L111,32 L106,36 L106,38 L110,42 L110,51 L115,58 L120,58 L134,72 L139,81 L139,87 L145,93 L152,97 L155,97 L159,95 L158,57 L163,51 L163,46 L158,42 L156,36 L148,30 L149,27 L160,18 L156,10Z" role="button" tabindex="0" aria-pressed="false" aria-label="Tuyên Quang"><title>Tuyên Quang</title></path>
+<text class="province-map-label" data-label-for="Tuyên Quang" data-code="T.Quang" x="138" y="46" text-anchor="middle" dominant-baseline="central" aria-hidden="true">T.Quang</text>
+<path class="province-shape" data-province="Cao Bằng" data-zone="v2" d="M150,29 L158,36 L162,44 L167,37 L170,37 L173,40 L173,47 L180,47 L186,44 L189,47 L189,52 L192,53 L194,51 L204,53 L207,51 L206,46 L211,42 L218,41 L219,38 L218,32 L209,27 L199,30 L190,24 L184,24 L178,27 L174,26 L164,19 L161,19 L154,24Z" role="button" tabindex="0" aria-pressed="false" aria-label="Cao Bằng"><title>Cao Bằng</title></path>
+<text class="province-map-label" data-label-for="Cao Bằng" data-code="C.Bằng" x="188" y="33" text-anchor="middle" dominant-baseline="central" aria-hidden="true">C.Bằng</text>
+<path class="province-shape" data-province="Thái Nguyên" data-zone="mixed" d="M167,39 L164,44 L165,51 L160,57 L160,92 L170,106 L175,105 L177,107 L179,103 L183,103 L182,94 L185,91 L189,93 L192,92 L192,86 L188,82 L188,68 L192,65 L193,60 L191,54 L187,52 L186,46 L180,49 L173,49 L171,47 L171,40Z" role="button" tabindex="0" aria-pressed="false" aria-label="Thái Nguyên"><title>Thái Nguyên</title></path>
+<text class="province-map-label" data-label-for="Thái Nguyên" data-code="T.Nguyên" x="177" y="66" text-anchor="middle" dominant-baseline="central" aria-hidden="true">T.Nguyên</text>
+<path class="province-shape" data-province="Lạng Sơn" data-zone="v2" d="M194,53 L193,56 L195,63 L190,68 L190,82 L195,89 L194,92 L191,94 L191,97 L201,102 L204,96 L209,92 L223,93 L227,96 L227,100 L232,105 L238,103 L239,97 L245,90 L235,88 L229,81 L229,77 L223,77 L219,74 L214,75 L212,73 L212,59 L208,55 L208,52 L204,55Z" role="button" tabindex="0" aria-pressed="false" aria-label="Lạng Sơn"><title>Lạng Sơn</title></path>
+<text class="province-map-label" data-label-for="Lạng Sơn" data-code="Lạng Sơn" x="218" y="80" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Lạng Sơn</text>
+<path class="province-shape" data-province="Quảng Ninh" data-zone="v1" d="M242,96 L243,99 L254,99 L256,101 L256,106 L258,107 L268,99 L272,99 L275,101 L277,98 L268,92 L264,92 L261,94 L253,94 L246,92Z" role="button" tabindex="0" aria-pressed="false" aria-label="Quảng Ninh"><title>Quảng Ninh</title></path>
+<text class="province-map-label" data-label-for="Quảng Ninh" data-code="Q.Ninh" x="260" y="97" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Q.Ninh</text>
+<circle class="province-hit-point" data-province="Quảng Ninh" data-zone="v1" cx="260" cy="97" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="Quảng Ninh"/>
+<path class="province-shape" data-province="Phú Thọ" data-zone="mixed" d="M129,94 L130,112 L132,114 L147,114 L152,110 L158,115 L167,116 L170,118 L170,113 L168,110 L169,107 L164,99 L160,96 L158,98 L152,99 L145,95 L138,88 L134,90 L135,91 L133,93Z" role="button" tabindex="0" aria-pressed="false" aria-label="Phú Thọ"><title>Phú Thọ</title></path>
+<text class="province-map-label" data-label-for="Phú Thọ" data-code="P.Thọ" x="140" y="107" text-anchor="middle" dominant-baseline="central" aria-hidden="true">P.Thọ</text>
+<circle class="province-hit-point" data-province="Phú Thọ" data-zone="mixed" cx="140" cy="107" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="Phú Thọ"/>
+<path class="province-shape" data-province="Bắc Ninh" data-zone="mixed" d="M178,118 L182,122 L180,126 L186,127 L188,129 L187,125 L189,123 L196,123 L195,116 L201,112 L213,115 L225,114 L228,112 L230,105 L225,100 L225,96 L223,95 L209,94 L206,96 L205,100 L201,104 L199,104 L195,100 L192,100 L189,97 L189,95 L185,93 L185,103 L183,105 L179,105Z" role="button" tabindex="0" aria-pressed="false" aria-label="Bắc Ninh"><title>Bắc Ninh</title></path>
+<text class="province-map-label" data-label-for="Bắc Ninh" data-code="B.Ninh" x="215" y="106" text-anchor="middle" dominant-baseline="central" aria-hidden="true">B.Ninh</text>
+<path class="province-shape" data-province="Hà Nội" data-zone="v1" d="M175,107 L170,108 L172,113 L172,118 L170,120 L167,118 L158,117 L152,112 L148,115 L149,121 L154,121 L159,125 L159,133 L161,133 L165,137 L166,141 L174,141 L178,139 L176,135 L177,127 L180,124 L180,122 L176,118 L177,109Z" role="button" tabindex="0" aria-pressed="false" aria-label="Hà Nội"><title>Hà Nội</title></path>
+<text class="province-map-label" data-label-for="Hà Nội" data-code="Hà Nội" x="166" y="120" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Hà Nội</text>
+<circle class="province-hit-point" data-province="Hà Nội" data-zone="v1" cx="166" cy="120" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="Hà Nội"/>
+<path class="province-shape" data-province="Hải Phòng" data-zone="v1" d="M254,101 L243,101 L241,97 L240,103 L236,106 L231,106 L230,112 L225,116 L213,117 L204,114 L197,116 L198,123 L195,126 L189,125 L189,135 L192,137 L198,135 L204,141 L214,142 L219,140 L227,126 L239,127 L246,120 L246,111 L249,108 L257,108 L254,106Z" role="button" tabindex="0" aria-pressed="false" aria-label="Hải Phòng"><title>Hải Phòng</title></path>
+<text class="province-map-label" data-label-for="Hải Phòng" data-code="H.Phòng" x="225" y="124" text-anchor="middle" dominant-baseline="central" aria-hidden="true">H.Phòng</text>
+<path class="province-shape" data-province="Hưng Yên" data-zone="mixed" d="M179,127 L178,135 L180,139 L174,143 L167,143 L169,143 L174,148 L174,150 L182,150 L184,152 L182,154 L175,154 L175,160 L173,162 L171,160 L170,154 L166,161 L172,167 L171,168 L178,168 L183,173 L183,175 L193,175 L208,159 L209,149 L212,143 L204,143 L198,137 L192,139 L187,135 L186,129 L182,129Z" role="button" tabindex="0" aria-pressed="false" aria-label="Hưng Yên"><title>Hưng Yên</title></path>
+<text class="province-map-label" data-label-for="Hưng Yên" data-code="H.Yên" x="197" y="139" text-anchor="middle" dominant-baseline="central" aria-hidden="true">H.Yên</text>
+<path class="province-shape" data-province="Ninh Bình" data-zone="v2" d="M130,114 L130,126 L137,131 L137,136 L135,138 L128,138 L127,142 L129,144 L142,146 L148,151 L147,152 L150,152 L158,158 L164,160 L170,152 L173,154 L173,160 L173,154 L175,152 L182,152 L174,152 L172,148 L165,143 L163,137 L157,133 L157,125 L154,123 L149,123 L147,121 L146,115 L132,116Z" role="button" tabindex="0" aria-pressed="false" aria-label="Ninh Bình"><title>Ninh Bình</title></path>
+<text class="province-map-label" data-label-for="Ninh Bình" data-code="N.Bình" x="166" y="153" text-anchor="middle" dominant-baseline="central" aria-hidden="true">N.Bình</text>
+<path class="province-shape" data-province="Thanh Hóa" data-zone="v2" d="M113,142 L113,144 L106,149 L105,154 L117,155 L120,158 L118,163 L122,165 L129,165 L132,168 L132,174 L141,180 L141,189 L147,193 L147,198 L151,198 L158,201 L161,204 L161,206 L166,209 L171,209 L172,198 L177,192 L179,181 L182,176 L181,173 L178,170 L171,170 L165,162 L158,160 L150,154 L147,154 L145,152 L146,151 L142,148 L129,146 L127,144 L120,146Z" role="button" tabindex="0" aria-pressed="false" aria-label="Thanh Hóa"><title>Thanh Hóa</title></path>
+<text class="province-map-label" data-label-for="Thanh Hóa" data-code="T.Hóa" x="157" y="170" text-anchor="middle" dominant-baseline="central" aria-hidden="true">T.Hóa</text>
+<path class="province-shape" data-province="Nghệ An" data-zone="v2" d="M87,190 L91,199 L87,205 L81,208 L82,211 L96,216 L108,225 L118,235 L130,236 L137,239 L141,244 L143,243 L151,246 L164,245 L171,242 L164,230 L164,223 L171,211 L166,211 L161,208 L158,203 L151,200 L147,200 L145,198 L145,193 L139,189 L139,180 L131,175 L124,179 L125,186 L114,195 L107,191 L88,189Z" role="button" tabindex="0" aria-pressed="false" aria-label="Nghệ An"><title>Nghệ An</title></path>
+<text class="province-map-label" data-label-for="Nghệ An" data-code="N.An" x="128" y="213" text-anchor="middle" dominant-baseline="central" aria-hidden="true">N.An</text>
+<path class="province-shape" data-province="Hà Tĩnh" data-zone="v2" d="M139,250 L139,253 L144,261 L150,267 L157,266 L162,271 L163,277 L173,271 L179,272 L190,279 L204,276 L205,277 L202,272 L194,269 L188,262 L182,258 L178,252 L173,248 L172,243 L164,247 L151,248 L142,245Z" role="button" tabindex="0" aria-pressed="false" aria-label="Hà Tĩnh"><title>Hà Tĩnh</title></path>
+<text class="province-map-label" data-label-for="Hà Tĩnh" data-code="H.Tĩnh" x="159" y="253" text-anchor="middle" dominant-baseline="central" aria-hidden="true">H.Tĩnh</text>
+<path class="province-shape" data-province="Quảng Trị" data-zone="v2" d="M163,279 L167,289 L180,300 L182,305 L189,312 L193,312 L198,315 L201,323 L208,330 L209,342 L214,347 L216,354 L220,354 L224,350 L226,352 L227,359 L229,360 L236,355 L236,348 L239,345 L246,345 L247,340 L238,332 L235,322 L231,318 L228,318 L221,310 L215,308 L210,302 L204,290 L204,278 L190,281 L176,273 L173,273Z" role="button" tabindex="0" aria-pressed="false" aria-label="Quảng Trị"><title>Quảng Trị</title></path>
+<text class="province-map-label" data-label-for="Quảng Trị" data-code="Q.Trị" x="208" y="314" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Q.Trị</text>
+<path class="province-shape" data-province="Huế" data-zone="v1" d="M233,360 L233,363 L241,371 L251,374 L269,372 L276,365 L284,365 L280,361 L272,361 L267,354 L260,348 L258,348 L253,342 L249,341 L246,347 L238,348 L238,355Z" role="button" tabindex="0" aria-pressed="false" aria-label="Huế"><title>Huế</title></path>
+<text class="province-map-label" data-label-for="Huế" data-code="Huế" x="243" y="359" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Huế</text>
+<circle class="province-hit-point" data-province="Huế" data-zone="v1" cx="243" cy="359" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="Huế"/>
+<path class="province-shape" data-province="Đà Nẵng" data-zone="mixed" d="M285,366 L276,367 L269,374 L252,375 L252,379 L248,383 L241,385 L240,387 L246,397 L250,401 L254,402 L261,409 L267,409 L270,414 L277,414 L282,418 L282,426 L291,424 L292,415 L294,413 L295,414 L299,409 L304,410 L315,406 L300,391 L295,378Z" role="button" tabindex="0" aria-pressed="false" aria-label="Đà Nẵng"><title>Đà Nẵng</title></path>
+<text class="province-map-label" data-label-for="Đà Nẵng" data-code="Đ.Nẵng" x="271" y="386" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Đ.Nẵng</text>
+<path class="province-shape" data-province="Quảng Ngãi" data-zone="mixed" d="M318,405 L309,411 L299,411 L295,416 L294,415 L294,423 L291,426 L282,428 L280,426 L280,418 L277,416 L270,416 L267,413 L263,413 L262,421 L255,426 L255,429 L257,431 L257,450 L252,456 L248,465 L248,473 L252,481 L256,478 L264,467 L294,459 L297,454 L298,446 L300,444 L312,445 L319,442 L332,442 L331,438 L322,424 L321,408Z" role="button" tabindex="0" aria-pressed="false" aria-label="Quảng Ngãi"><title>Quảng Ngãi</title></path>
+<text class="province-map-label" data-label-for="Quảng Ngãi" data-code="Q.Ngãi" x="296" y="436" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Q.Ngãi</text>
+<path class="province-shape" data-province="Gia Lai" data-zone="v2" d="M332,444 L319,444 L312,447 L300,446 L299,454 L294,461 L264,469 L258,478 L252,483 L262,503 L261,510 L271,508 L296,509 L302,513 L302,522 L309,526 L321,517 L318,500 L320,498 L329,498 L335,491 L341,492 L343,485 L343,478 L332,454Z" role="button" tabindex="0" aria-pressed="false" aria-label="Gia Lai"><title>Gia Lai</title></path>
+<text class="province-map-label" data-label-for="Gia Lai" data-code="G.Lai" x="304" y="481" text-anchor="middle" dominant-baseline="central" aria-hidden="true">G.Lai</text>
+<path class="province-shape" data-province="Đắk Lắk" data-zone="v2" d="M340,494 L335,493 L327,501 L320,500 L323,517 L310,528 L304,526 L300,522 L300,513 L296,511 L271,510 L261,512 L255,526 L259,538 L260,548 L270,555 L273,555 L282,566 L282,568 L285,570 L292,568 L301,562 L311,562 L311,555 L313,553 L321,553 L322,546 L329,542 L332,537 L340,536 L342,534 L350,534 L348,526 L342,515Z" role="button" tabindex="0" aria-pressed="false" aria-label="Đắk Lắk"><title>Đắk Lắk</title></path>
+<text class="province-map-label" data-label-for="Đắk Lắk" data-code="Đ.Lắk" x="292" y="530" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Đ.Lắk</text>
+<path class="province-shape" data-province="Khánh Hòa" data-zone="mixed" d="M348,536 L342,536 L340,538 L332,539 L333,540 L329,544 L324,546 L324,552 L321,555 L315,555 L315,579 L312,582 L312,584 L316,591 L311,599 L314,599 L317,603 L321,604 L327,612 L331,611 L330,604 L340,592 L339,585 L342,583 L340,571 L342,567 L340,565 L340,559 L344,557 L344,554 L341,550 L341,544Z" role="button" tabindex="0" aria-pressed="false" aria-label="Khánh Hòa"><title>Khánh Hòa</title></path>
+<text class="province-map-label" data-label-for="Khánh Hòa" data-code="K.Hòa" x="340" y="567" text-anchor="middle" dominant-baseline="central" aria-hidden="true">K.Hòa</text>
+<path class="province-shape" data-province="Lâm Đồng" data-zone="v2" d="M313,555 L313,562 L311,564 L301,564 L298,567 L287,572 L283,571 L280,568 L280,566 L273,557 L270,557 L261,551 L259,553 L258,559 L253,564 L242,564 L243,578 L249,584 L249,589 L245,595 L245,598 L254,608 L258,608 L260,610 L260,613 L258,615 L257,614 L257,620 L253,625 L261,634 L259,640 L260,650 L271,644 L281,641 L286,633 L297,631 L302,628 L308,621 L314,620 L323,612 L325,612 L321,606 L317,605 L314,601 L311,601 L309,599 L314,591 L310,584 L310,582 L313,579Z" role="button" tabindex="0" aria-pressed="false" aria-label="Lâm Đồng"><title>Lâm Đồng</title></path>
+<text class="province-map-label" data-label-for="Lâm Đồng" data-code="L.Đồng" x="267" y="587" text-anchor="middle" dominant-baseline="central" aria-hidden="true">L.Đồng</text>
+<path class="province-shape" data-province="Đồng Nai" data-zone="v1" d="M240,565 L232,573 L228,575 L219,577 L215,580 L202,580 L204,593 L203,594 L205,596 L206,601 L199,609 L199,615 L203,624 L201,629 L206,632 L206,642 L217,647 L217,656 L222,656 L224,653 L228,653 L233,656 L233,661 L247,659 L259,652 L257,641 L259,634 L251,626 L255,620 L255,614 L257,612 L258,613 L258,610 L254,610 L243,598 L243,595 L247,589 L247,584 L241,578Z" role="button" tabindex="0" aria-pressed="false" aria-label="Đồng Nai"><title>Đồng Nai</title></path>
+<text class="province-map-label" data-label-for="Đồng Nai" data-code="Đ.Nai" x="229" y="610" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Đ.Nai</text>
+<path class="province-shape" data-province="Tây Ninh" data-zone="v1" d="M173,597 L172,601 L176,607 L174,613 L175,617 L177,617 L181,622 L186,624 L190,628 L189,639 L187,641 L183,641 L179,636 L174,636 L169,628 L161,630 L159,632 L160,635 L168,643 L168,648 L175,649 L178,652 L193,649 L204,658 L215,656 L215,647 L207,645 L204,642 L204,632 L199,629 L201,624 L197,615 L197,609 L204,601 L203,596 L193,594 L188,591 L184,591 L179,596Z" role="button" tabindex="0" aria-pressed="false" aria-label="Tây Ninh"><title>Tây Ninh</title></path>
+<text class="province-map-label" data-label-for="Tây Ninh" data-code="T.Ninh" x="185" y="610" text-anchor="middle" dominant-baseline="central" aria-hidden="true">T.Ninh</text>
+<path class="province-shape" data-province="TP. Hồ Chí Minh" data-zone="v1" d="M142,636 L144,642 L153,652 L155,649 L167,649 L166,643 L158,635 L157,632 L152,631 L147,636Z" role="button" tabindex="0" aria-pressed="false" aria-label="TP. Hồ Chí Minh"><title>TP. Hồ Chí Minh</title></path>
+<text class="province-map-label" data-label-for="TP. Hồ Chí Minh" data-code="TP.HCM" x="156" y="645" text-anchor="middle" dominant-baseline="central" aria-hidden="true">TP.HCM</text>
+<circle class="province-hit-point" data-province="TP. Hồ Chí Minh" data-zone="v1" cx="156" cy="645" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="TP. Hồ Chí Minh"/>
+<path class="province-shape" data-province="Đồng Tháp" data-zone="mixed" d="M154,653 L158,655 L158,665 L164,669 L171,671 L175,669 L175,666 L177,664 L206,664 L209,666 L216,667 L219,664 L218,657 L204,660 L193,651 L178,654 L175,651 L162,650 L155,651Z" role="button" tabindex="0" aria-pressed="false" aria-label="Đồng Tháp"><title>Đồng Tháp</title></path>
+<text class="province-map-label" data-label-for="Đồng Tháp" data-code="Đ.Tháp" x="185" y="658" text-anchor="middle" dominant-baseline="central" aria-hidden="true">Đ.Tháp</text>
+<circle class="province-hit-point" data-province="Đồng Tháp" data-zone="mixed" cx="185" cy="658" r="8" role="button" tabindex="0" aria-pressed="false" aria-label="Đồng Tháp"/>
+<path class="province-shape" data-province="An Giang" data-zone="v2" d="M135,632 L134,644 L123,653 L111,654 L106,657 L105,660 L111,671 L116,669 L123,670 L134,680 L125,691 L122,698 L122,704 L131,703 L143,707 L144,701 L147,698 L149,691 L156,686 L156,683 L142,668 L145,665 L150,666 L156,661 L156,655 L154,655 L148,650 L142,642 L140,635Z" role="button" tabindex="0" aria-pressed="false" aria-label="An Giang"><title>An Giang</title></path>
+<text class="province-map-label" data-label-for="An Giang" data-code="A.Giang" x="125" y="662" text-anchor="middle" dominant-baseline="central" aria-hidden="true">A.Giang</text>
+<path class="province-shape" data-province="Cần Thơ" data-zone="mixed" d="M145,667 L144,669 L158,683 L158,686 L153,691 L151,691 L151,694 L148,699 L157,699 L159,701 L159,706 L162,709 L171,710 L173,712 L173,718 L186,715 L189,710 L189,704 L186,699 L187,697 L182,690 L180,690 L170,678 L167,679 L163,675 L163,670 L160,669 L156,665 L156,663 L150,668Z" role="button" tabindex="0" aria-pressed="false" aria-label="Cần Thơ"><title>Cần Thơ</title></path>
+<text class="province-map-label" data-label-for="Cần Thơ" data-code="C.Thơ" x="160" y="675" text-anchor="middle" dominant-baseline="central" aria-hidden="true">C.Thơ</text>
+<path class="province-shape" data-province="Vĩnh Long" data-zone="mixed" d="M164,671 L167,677 L170,676 L175,681 L175,683 L187,693 L189,697 L198,703 L204,703 L208,700 L207,692 L203,690 L199,685 L202,682 L209,688 L216,687 L212,680 L220,676 L220,672 L215,668 L209,668 L206,666 L177,666 L177,669 L172,673Z" role="button" tabindex="0" aria-pressed="false" aria-label="Vĩnh Long"><title>Vĩnh Long</title></path>
+<text class="province-map-label" data-label-for="Vĩnh Long" data-code="V.Long" x="198" y="680" text-anchor="middle" dominant-baseline="central" aria-hidden="true">V.Long</text>
+<path class="province-shape" data-province="Cà Mau" data-zone="v2" d="M171,712 L162,711 L157,706 L157,701 L149,702 L147,700 L145,707 L143,709 L131,705 L122,706 L119,741 L123,741 L125,744 L117,749 L117,752 L131,751 L139,747 L145,740 L150,728 L153,725 L160,721 L172,719Z" role="button" tabindex="0" aria-pressed="false" aria-label="Cà Mau"><title>Cà Mau</title></path>
+<text class="province-map-label" data-label-for="Cà Mau" data-code="C.Mau" x="137" y="723" text-anchor="middle" dominant-baseline="central" aria-hidden="true">C.Mau</text>
+</svg>
       <div class="province-map-selection" id="provinceMapSelection" hidden aria-live="polite">
        <strong id="provinceMapSelectionName"></strong><span id="provinceMapSelectionRegion"></span>
       </div>
@@ -1217,101 +1307,69 @@ const provinceMapEnglish={
  
 function renderProvinceMap(){
    if(!provinceMapSvg)return;
-   const NS='http://www.w3.org/2000/svg';
-   provinceMapSvg.innerHTML='';
+   // The full SVG map is embedded in the HTML itself. Never erase/rebuild it:
+   // this avoids blank maps caused by a failed deferred JavaScript render.
+   provinceMapSvg.hidden=false;
+   if(provinceMapLoading)provinceMapLoading.hidden=true;
+   if(provinceMapError)provinceMapError.hidden=true;
    provinceMapSvg.setAttribute('viewBox','0 0 380 760');
    provinceMapSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
-   provinceMapSvg.setAttribute('aria-label',lang==='en'?'Interactive map of Vietnam’s 34 provinces and cities':'Bản đồ tham chiếu 34 tỉnh/thành Việt Nam, có thể chạm để chọn');
-
-   // Render the province polygons directly as the map. No remote GeoJSON,
-   // no image overlay, and no image-coordinate mismatch: every visible shape
-   // is also the real click/touch target.
-   const stage=$('provinceMapStage');
-   const oldRaster=stage.querySelector('.province-map-raster');
-   if(oldRaster)oldRaster.remove();
-
-   provinceMapKeyToFeature.clear();
-   provinceSMapData.forEach(item=>{
-     const name=item.name,zone=PROVINCE_ZONES[name]||{type:'unknown'};
-     const fullName=mapTileName(name),zoneLabel=mapZoneText(zone);
-     const choose=()=>{
+   provinceMapSvg.setAttribute('aria-label',lang==='en'?'Interactive map of Vietnam’s 34 provinces and cities':'Bản đồ 34 tỉnh/thành Việt Nam, có thể chạm để chọn');
+   if(!provinceMapSvg.dataset.eventsBound){
+     const pick=(node)=>{
+       if(!node)return;
+       const name=node.dataset.province;
+       if(!name)return;
        provinceSelect.value=name;
        mixedAreaSelect.value='';
        provinceSelect.dispatchEvent(new Event('change',{bubbles:true}));
      };
-     const wire=(node)=>{
-       node.dataset.province=name;node.dataset.zone=zone.type;
-       node.setAttribute('role','button');node.setAttribute('tabindex','0');
-       node.setAttribute('aria-pressed','false');
-       node.setAttribute('aria-label',fullName+' — '+zoneLabel);
-       const title=document.createElementNS(NS,'title');
-       title.textContent=fullName+' · '+zoneLabel;
-       node.appendChild(title);
-       node.addEventListener('click',choose);
-       node.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){e.preventDefault();choose();}},{passive:false});
-       node.addEventListener('keydown',e=>{
-         if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}
-       });
-       node.addEventListener('pointerenter',()=>{
-         const note=$('provinceMapNote');
-         if(note)note.textContent=fullName+' · '+zoneLabel;
-       });
-       node.addEventListener('pointerleave',()=>{
-         const note=$('provinceMapNote');
-         if(note)note.textContent=t('mapDataNote');
-       });
-     };
-
-     const path=document.createElementNS(NS,'path');
-     path.setAttribute('d',item.d);
-     path.setAttribute('class','province-shape');
-     path.setAttribute('fill-rule','evenodd');
-     wire(path);
-     provinceMapSvg.appendChild(path);
-
-     // Province abbreviation, drawn over the polygon (not baked into an image).
-     const label=document.createElementNS(NS,'text');
-     label.setAttribute('class','province-map-label');
-     label.setAttribute('x',item.x);
-     label.setAttribute('y',item.y);
-     label.setAttribute('text-anchor','middle');
-     label.setAttribute('dominant-baseline','central');
-     label.textContent=lang==='en'?(provinceMapShortEnglish[name]||provinceMapEnglish[name]||item.code):item.code;
-     label.setAttribute('aria-hidden','true');
-     provinceMapSvg.appendChild(label);
-
-     // Add a larger invisible touch target for small, densely packed provinces.
-     if(item.area<1000){
-       const hit=document.createElementNS(NS,'circle');
-       hit.setAttribute('class','province-hit-point');
-       hit.setAttribute('cx',item.x);
-       hit.setAttribute('cy',item.y);
-       hit.setAttribute('r','7');
-       hit.setAttribute('fill','transparent');
-       wire(hit);
-       provinceMapSvg.appendChild(hit);
-     }
-     provinceMapKeyToFeature.set(name,{properties:{name,nameEn:provinceMapEnglish[name]||name}});
+     provinceMapSvg.addEventListener('click',e=>pick(e.target.closest('[data-province]')));
+     provinceMapSvg.addEventListener('keydown',e=>{
+       if(e.key!=='Enter'&&e.key!==' ')return;
+       const node=e.target.closest('[data-province]');
+       if(node){e.preventDefault();pick(node);}
+     });
+     provinceMapSvg.addEventListener('pointerover',e=>{
+       const node=e.target.closest('[data-province]');
+       if(!node)return;
+       const rule=PROVINCE_ZONES[node.dataset.province]||{type:'unknown'};
+       const note=$('provinceMapNote');
+       if(note)note.textContent=mapTileName(node.dataset.province)+' · '+mapZoneText(rule);
+     });
+     provinceMapSvg.addEventListener('pointerout',e=>{
+       const node=e.target.closest('[data-province]');
+       if(!node||node.contains(e.relatedTarget))return;
+       const note=$('provinceMapNote');if(note)note.textContent=t('mapDataNote');
+     });
+     provinceMapSvg.dataset.eventsBound='1';
+   }
+   // Update labels and accessible names when language changes.
+   provinceMapSvg.querySelectorAll('.province-map-label').forEach(label=>{
+     const name=label.dataset.labelFor;
+     label.textContent=lang==='en'?(provinceMapShortEnglish[name]||provinceMapEnglish[name]||label.dataset.code):label.dataset.code;
    });
-   provinceMapSvg.hidden=false;
-   provinceMapLoading.hidden=true;
-   provinceMapError.hidden=true;
+   provinceMapSvg.querySelectorAll('[data-province]').forEach(node=>{
+     const name=node.dataset.province, rule=PROVINCE_ZONES[name]||{type:'unknown'};
+     const label=mapTileName(name)+' — '+mapZoneText(rule);
+     node.setAttribute('aria-label',label);
+     const title=node.querySelector('title');
+     if(title)title.textContent=label;
+   });
    provinceMapPromise=Promise.resolve(true);
    syncProvinceMapSelection();
 }
 function loadProvinceMap(){
-   try{
-     if(provinceMapPromise){if(provinceMapSvg.hidden)renderProvinceMap();return Promise.resolve(true);}
-     renderProvinceMap();
-     return Promise.resolve(true);
-   }catch(err){
-     console.error('Province map render failed:',err);
-     provinceMapSvg.hidden=true;
-     provinceMapLoading.hidden=true;
-     provinceMapError.hidden=false;
+   try{renderProvinceMap();return Promise.resolve(true);}
+   catch(err){
+     console.error('Province map initialization failed:',err);
+     if(provinceMapSvg)provinceMapSvg.hidden=false;
+     if(provinceMapLoading)provinceMapLoading.hidden=true;
+     if(provinceMapError){provinceMapError.hidden=false;provinceMapError.textContent=lang==='en'?'Map interaction could not be initialized. Please use the province list below.':'Không khởi tạo được thao tác bản đồ. Bạn có thể chọn tỉnh trong danh sách bên dưới.';}
      return Promise.resolve(false);
    }
- }
+}
+
  function syncProvinceMapSelection(){
    if(!provinceMapSvg)return;
    const selected=provinceSelect.value;
