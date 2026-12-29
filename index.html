@@ -778,7 +778,7 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
 .province-map-legend .legend-dot.v1{background:#D7B58A!important;border:1px solid rgba(74,48,27,.22)}
 .province-map-legend .legend-dot.v2{background:#E8874D!important}
 .province-map-legend .legend-dot.mixed{background:#9D8BC8!important}
-.province-map-svg{overflow:visible!important;pointer-events:auto!important}
+.province-map-svg{overflow:visible!important;pointer-events:auto!important;touch-action:pan-y}
 .province-shape{fill-opacity:1!important;stroke:#fff!important;stroke-width:1.6!important;pointer-events:all!important;cursor:pointer!important;}
 .province-map-stage #provinceMapSvg .province-shape[data-zone="v1"]{fill:#D7B58A!important}
 .province-map-stage #provinceMapSvg .province-shape[data-zone="v2"]{fill:#E8874D!important}
@@ -1344,8 +1344,9 @@ function renderProvinceMap(){
        if(!option)return;
        provinceSelect.value=name;
        mixedAreaSelect.value='';
-       // Update both the summary below the map and the selected map shape now;
-       // do not depend on a synthetic change event being handled by the browser.
+       // Keep the native select, result summary, mixed-area controls and map
+       // highlight synchronized through the same change handler as manual choice.
+       provinceSelect.dispatchEvent(new Event('change',{bubbles:true}));
        updateLocationDialog();
        syncProvinceMapSelection();
        const result=$('locationResult');
@@ -1365,24 +1366,28 @@ function renderProvinceMap(){
          });
        }
      };
-     let touchStart=null,lastTouchPickAt=0;
+     // Select on pointer-up for mouse, pen and touch. Some mobile browsers do not
+     // reliably synthesize a click for SVG paths after a touch gesture, so the
+     // pointer sequence is the primary activation path; click remains a fallback.
+     let mapPointerStart=null,lastMapPickAt=0;
      provinceMapSvg.addEventListener('pointerdown',e=>{
-       if(e.pointerType==='touch'){
-         const node=provinceNodeFromEvent(e);
-         touchStart=node?{name:node.dataset.province,x:e.clientX,y:e.clientY}:null;
-       }
+       const node=provinceNodeFromEvent(e);
+       mapPointerStart=node?{id:e.pointerId,name:node.dataset.province,x:e.clientX,y:e.clientY}:null;
      },{passive:true});
      provinceMapSvg.addEventListener('pointerup',e=>{
-       if(e.pointerType!=='touch'||!touchStart)return;
-       const moved=Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y);
-       const name=touchStart.name;touchStart=null;
-       if(moved<=12){pickProvince(name);lastTouchPickAt=Date.now();}
+       if(!mapPointerStart||mapPointerStart.id!==e.pointerId)return;
+       const start=mapPointerStart;mapPointerStart=null;
+       const moved=Math.hypot(e.clientX-start.x,e.clientY-start.y);
+       const endNode=provinceNodeFromEvent(e);
+       const name=(endNode&&endNode.dataset.province)||start.name;
+       // Ignore drags used to scroll the map/dialog, but accept a normal tap/click.
+       if(moved<=14){pickProvince(name);lastMapPickAt=Date.now();}
      },{passive:true});
-     provinceMapSvg.addEventListener('pointercancel',()=>{touchStart=null;},{passive:true});
+     provinceMapSvg.addEventListener('pointercancel',()=>{mapPointerStart=null;},{passive:true});
      provinceMapSvg.addEventListener('click',e=>{
-       if(Date.now()-lastTouchPickAt<650)return; // avoid double handling touch-generated clicks
+       if(Date.now()-lastMapPickAt<700)return; // prevent duplicate pointerup + click activation
        const node=provinceNodeFromEvent(e);
-       if(node)pickProvince(node.dataset.province);
+       if(node){pickProvince(node.dataset.province);lastMapPickAt=Date.now();}
      },true);
      provinceMapSvg.addEventListener('keydown',e=>{
        if(e.key!=='Enter'&&e.key!==' ')return;
@@ -1399,7 +1404,11 @@ function renderProvinceMap(){
      provinceMapSvg.addEventListener('pointerout',e=>{
        const node=provinceNodeFromEvent(e);
        if(!node)return;
-       const note=$('provinceMapNote');if(note)note.textContent=t('mapDataNote');
+       const note=$('provinceMapNote');
+       if(note){
+         const chosen=provinceSelect.value,chosenRule=PROVINCE_ZONES[chosen];
+         note.textContent=chosenRule?mapTileName(chosen)+' · '+mapZoneText(chosenRule):t('mapDataNote');
+       }
      });
      provinceMapSvg.dataset.eventsBound='1';
    }
