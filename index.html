@@ -3693,3 +3693,14 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
 
 </body>
 </html>
+
+
+/* Mobile splash refinement: lift the refinery artwork slightly and enlarge the tanker by 3%. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .launch-splash .drive-scene {
+    background-position: 52% calc(50% + 2.5vh) !important;
+  }
+  .launch-splash .truck-runner {
+    width: min(74.16vw, 401.7px) !important;
+  }
+}
