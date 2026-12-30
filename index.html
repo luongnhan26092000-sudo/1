@@ -1747,6 +1747,48 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   }
 }
 </style>
+
+<style id="desktop-splash-brand-compact-left">
+/* Desktop/tablet: move the splash brand into the open upper-left sky and keep it compact.
+   Mobile portrait keeps its existing centered header layout. */
+@media (min-width: 768px) {
+  .launch-splash .splash-head {
+    left: clamp(18px, 10.5vw, 200px) !important;
+    right: auto !important;
+    top: clamp(22px, 5vh, 54px) !important;
+    transform: none !important;
+    width: max-content !important;
+    max-width: min(470px, calc(100vw - 36px)) !important;
+    padding: 10px 16px !important;
+    gap: 13px !important;
+    justify-content: flex-start !important;
+    border-radius: 17px !important;
+    background: rgba(255, 246, 232, .88) !important;
+    box-shadow: 0 7px 22px rgba(68, 37, 19, .13) !important;
+    animation: brandArrivalCompactLeft .75s ease-out both !important;
+  }
+  .launch-splash .splash-mark {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 15px !important;
+  }
+  .launch-splash .splash-title {
+    font-size: clamp(27px, 2.15vw, 36px) !important;
+    line-height: 1.04 !important;
+    white-space: nowrap;
+  }
+  .launch-splash .splash-subtitle {
+    margin-top: 5px !important;
+    font-size: clamp(11px, .88vw, 14px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+  }
+}
+@keyframes brandArrivalCompactLeft {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+</style>
 </head>
 <body>
 
