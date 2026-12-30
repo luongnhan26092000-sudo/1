@@ -355,12 +355,14 @@ html[data-theme="dark"] .chip{background:#2B241F;color:#E8DCD3;border-color:#5B4
     height:62px;padding:5px;background:var(--cocoa);border-radius:999px;
     box-shadow:0 8px 26px rgba(102,39,19,.24);justify-content:space-around;align-items:center
   }
-  .mobile-nav a{
+  .mobile-nav button{
     flex:1;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:1px;border-radius:999px;color:#E9C3AC;text-decoration:none;font-size:11px;font-weight:700
+    gap:1px;border:0;padding:0;background:transparent;border-radius:999px;color:#E9C3AC;
+    font:inherit;font-size:11px;font-weight:700;cursor:pointer;
+    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
   }
-  .mobile-nav a .i{width:21px;height:21px}
-  .mobile-nav a.on{background:var(--mg);color:var(--cocoa)}
+  .mobile-nav button .i{width:21px;height:21px}
+  .mobile-nav button.on{background:var(--mg);color:var(--cocoa)}
 }
 
 
@@ -579,7 +581,7 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
 
 /* Apple-like reflective hover: a soft specular highlight follows the pointer. */
 @media (hover:hover) and (pointer:fine) {
-  button:not(:disabled), .side nav a, .mobile-nav a {
+  button:not(:disabled), .side nav a, .mobile-nav button {
     --glint-x:50%;
     --glint-y:50%;
     position:relative;
@@ -587,7 +589,7 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
       box-shadow .22s ease, background-color .20s ease,
       color .20s ease, border-color .20s ease;
   }
-  button:not(:disabled)::before, .side nav a::before, .mobile-nav a::before {
+  button:not(:disabled)::before, .side nav a::before, .mobile-nav button::before {
     content:"";
     position:absolute;
     inset:0;
@@ -601,21 +603,21 @@ html[data-theme="light"] .settings-menu-divider { background:var(--line); }
     mix-blend-mode:screen;
     transition:opacity .22s ease;
   }
-  button:not(:disabled):hover::before, .side nav a:hover::before, .mobile-nav a:hover::before {
+  button:not(:disabled):hover::before, .side nav a:hover::before, .mobile-nav button:hover::before {
     opacity:.95;
   }
-  button:not(:disabled):hover, .side nav a:hover, .mobile-nav a:hover {
+  button:not(:disabled):hover, .side nav a:hover, .mobile-nav button:hover {
     transform:translateY(-1px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 4px 13px rgba(43,30,23,.11);
   }
-  button:not(:disabled):active, .side nav a:active, .mobile-nav a:active {
+  button:not(:disabled):active, .side nav a:active, .mobile-nav button:active {
     transform:translateY(0) scale(.985);
     transition-duration:.08s;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  button:not(:disabled), .side nav a, .mobile-nav a,
-  button:not(:disabled)::before, .side nav a::before, .mobile-nav a::before {
+  button:not(:disabled), .side nav a, .mobile-nav button,
+  button:not(:disabled)::before, .side nav a::before, .mobile-nav button::before {
     transition:none !important;
   }
 }
@@ -2048,9 +2050,9 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   </div>
  </section>
  <nav class="mobile-nav" aria-label="Điều hướng điện thoại" data-i18n-aria="mobileNav">
-<a href="#gia" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span data-i18n="mobilePrice">Giá</span></a>
-<a href="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span data-i18n="mobileCalc">Tính tiền</span></a>
-<a href="#su"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="mobileHistory">Lịch sử</span></a>
+<button type="button" data-target="#gia" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span data-i18n="mobilePrice">Giá</span></button>
+<button type="button" data-target="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span data-i18n="mobileCalc">Tính tiền</span></button>
+<button type="button" data-target="#su"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="mobileHistory">Lịch sử</span></button>
 
 </nav>
 
@@ -3116,15 +3118,18 @@ $('selDate').onchange=e=>e.target.value&&go(e.target.value);
 
 function syncSectionNavigation(hash=location.hash||'#gia'){
   const update=selector=>document.querySelectorAll(selector).forEach(a=>{
-    const selected=a.getAttribute('href')===hash;
+    const selected=(a.dataset.target||a.getAttribute('href'))===hash;
     a.classList.toggle('on',selected);
     if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
   });
   update('.side nav a[href^="#"]');
-  update('.mobile-nav a[href^="#"]');
+  update('.mobile-nav button[data-target]');
 }
-document.querySelectorAll('.side nav a[href^="#"],.mobile-nav a[href^="#"]').forEach(a=>{
+document.querySelectorAll('.side nav a[href^="#"]').forEach(a=>{
   a.addEventListener('click',()=>syncSectionNavigation(a.getAttribute('href')));
+});
+document.querySelectorAll('.mobile-nav button[data-target]').forEach(b=>{
+  b.addEventListener('click',()=>{const hash=b.dataset.target;if(location.hash!==hash)location.hash=hash;else syncSectionNavigation(hash);});
 });
 window.addEventListener('hashchange',()=>syncSectionNavigation());
 window.addEventListener('popstate',()=>syncSectionNavigation());
@@ -3134,7 +3139,7 @@ syncSectionNavigation();
 (()=>{
   const nav=document.querySelector('.mobile-nav');
   if(!nav)return;
-  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const links=[...nav.querySelectorAll('button[data-target]')];
   if(links.length<2)return;
   let pointerId=null, startX=0, dragged=false, activeIndex=0;
 
@@ -3181,7 +3186,7 @@ syncSectionNavigation();
     if(didDrag && destination){
       e.preventDefault();
       e.stopPropagation();
-      const hash=destination.getAttribute('href');
+      const hash=destination.dataset.target;
       if(location.hash!==hash)location.hash=hash;
       else syncSectionNavigation(hash);
       destination.blur();
@@ -3305,7 +3310,7 @@ mergeE10Prices();mergeE5Prices();rows=load();setUpd();renderRows();render();load
 <script>
 /* Track the pointer so the reflective highlight moves like a glass surface. */
 (()=>{
-  const selector='button:not(:disabled), .side nav a, .mobile-nav a';
+  const selector='button:not(:disabled), .side nav a, .mobile-nav button';
   let active=null;
   document.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
@@ -3605,7 +3610,8 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
     position:fixed;
     isolation:isolate;
     overflow:hidden;
-    touch-action:pan-y;
+    touch-action:none;
+    -webkit-touch-callout:none;
     user-select:none;
     -webkit-user-select:none;
   }
@@ -3624,22 +3630,24 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
     transition:transform .42s cubic-bezier(.22,1.35,.42,1);
     pointer-events:none;
   }
-  .mobile-nav:has(> a:nth-child(2).on)::before{transform:translateX(100%)}
-  .mobile-nav:has(> a:nth-child(3).on)::before{transform:translateX(200%)}
-  .mobile-nav a{
+  .mobile-nav:has(> button:nth-child(2).on)::before{transform:translateX(100%)}
+  .mobile-nav:has(> button:nth-child(3).on)::before{transform:translateX(200%)}
+  .mobile-nav button{
     position:relative;
     z-index:1;
     background:transparent!important;
     transition:color .24s ease, transform .24s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .mobile-nav a.on{color:var(--cocoa)}
-  .mobile-nav a:not(.on){color:#E9C3AC}
-  .mobile-nav a:active{transform:scale(.94)}
-  .mobile-nav a .i{transition:transform .32s cubic-bezier(.2,.9,.3,1.3)}
-  .mobile-nav a.on .i{transform:translateY(-1px) scale(1.08)}
+  .mobile-nav button.on{color:var(--cocoa)}
+  .mobile-nav button:not(.on){color:#E9C3AC}
+  .mobile-nav button:active{transform:scale(.94)}
+  .mobile-nav button:focus{outline:none}
+  .mobile-nav button:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
+  .mobile-nav button .i{transition:transform .32s cubic-bezier(.2,.9,.3,1.3)}
+  .mobile-nav button.on .i{transform:translateY(-1px) scale(1.08)}
   @media (prefers-reduced-motion:reduce){
-    .mobile-nav::before,.mobile-nav a,.mobile-nav a .i{transition:none}
+    .mobile-nav::before,.mobile-nav button,.mobile-nav button .i{transition:none}
   }
 }
 </style>
