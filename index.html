@@ -2573,5 +2573,30 @@ rows=load();setUpd();renderRows();render();loadData(false);
 }
 </style>
 
+
+
+<style id="desktop-map-compact-fit-viewport">
+/* Desktop: reduce the tall Vietnam map so the selection dialog fits the screen
+   with much less vertical scrolling. Keep all 34 provinces and their labels visible. */
+@media (min-width: 768px) {
+  .location-dialog {
+    max-height: min(98vh, 960px) !important;
+  }
+  #provinceMapStage {
+    height: clamp(360px, 55vh, 500px) !important;
+    min-height: clamp(360px, 55vh, 500px) !important;
+    max-height: 500px !important;
+    aspect-ratio: auto !important;
+  }
+  /* Slightly enlarge the SVG label coordinates to offset the smaller map scale. */
+  #provinceMapSvg .province-map-label {
+    font-size: 8.3px !important;
+  }
+  .province-map-card {
+    align-self: start !important;
+  }
+}
+</style>
+
 </body>
 </html>
