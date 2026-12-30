@@ -1749,39 +1749,38 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 </style>
 
 <style id="desktop-splash-brand-compact-left">
-/* Desktop/tablet: place the brand inside the clear upper-left sky area marked by the user.
-   Keep the portrait/mobile header centered at the top. */
+/* Desktop/tablet: align the brand inside the upper-left sky area marked by the user. */
 @media (min-width: 768px) {
   .launch-splash .splash-head {
-    left: 15px !important;
+    left: clamp(26px, 2.4vw, 44px) !important;
     right: auto !important;
-    top: clamp(125px, 27vh, 190px) !important;
+    top: clamp(30px, 5vh, 46px) !important;
     transform: none !important;
     box-sizing: border-box !important;
-    width: min(458px, calc(100vw - 30px)) !important;
-    max-width: 458px !important;
-    min-height: 98px !important;
-    padding: 10px 16px !important;
-    gap: 13px !important;
+    width: min(510px, calc(100vw - 52px)) !important;
+    max-width: 510px !important;
+    min-height: 84px !important;
+    padding: 8px 14px !important;
+    gap: 11px !important;
     justify-content: flex-start !important;
-    border-radius: 17px !important;
+    border-radius: 16px !important;
     background: rgba(255, 246, 232, .88) !important;
     box-shadow: 0 7px 22px rgba(68, 37, 19, .13) !important;
     animation: brandArrivalCompactLeft .75s ease-out both !important;
   }
   .launch-splash .splash-mark {
-    width: 56px !important;
-    height: 56px !important;
-    border-radius: 15px !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 14px !important;
   }
   .launch-splash .splash-title {
-    font-size: clamp(27px, 2.15vw, 36px) !important;
+    font-size: clamp(25px, 1.9vw, 34px) !important;
     line-height: 1.04 !important;
     white-space: nowrap;
   }
   .launch-splash .splash-subtitle {
-    margin-top: 5px !important;
-    font-size: clamp(11px, .88vw, 14px) !important;
+    margin-top: 4px !important;
+    font-size: clamp(10px, .78vw, 13px) !important;
     line-height: 1.2 !important;
     white-space: nowrap;
   }
