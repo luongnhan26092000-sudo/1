@@ -3518,6 +3518,59 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
  .share-actions .share-native{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.share-result-btn{transition:none}.share-result-btn:hover:not(:disabled){transform:none}}
+
+
+/* Mobile splash refinement: lift the refinery artwork slightly and enlarge the tanker by 3%. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .launch-splash .drive-scene {
+    background-position: 52% calc(50% - 2.5vh) !important;
+  }
+  .launch-splash .truck-runner {
+    width: min(74.16vw, 401.7px) !important;
+  }
+}
+
+
+/* Mobile navigation: glass highlight slides smoothly between tabs */
+@media (max-width:767px){
+  .mobile-nav{
+    position:fixed;
+    isolation:isolate;
+    overflow:hidden;
+  }
+  .mobile-nav::before{
+    content:"";
+    position:absolute;
+    z-index:0;
+    top:5px;
+    bottom:5px;
+    left:5px;
+    width:calc((100% - 10px)/3);
+    border-radius:999px;
+    background:var(--mg);
+    box-shadow:0 3px 12px rgba(35,22,14,.13), inset 0 1px 0 rgba(255,255,255,.45);
+    transform:translateX(0);
+    transition:transform .42s cubic-bezier(.22,1.35,.42,1);
+    pointer-events:none;
+  }
+  .mobile-nav:has(> a:nth-child(2).on)::before{transform:translateX(100%)}
+  .mobile-nav:has(> a:nth-child(3).on)::before{transform:translateX(200%)}
+  .mobile-nav a{
+    position:relative;
+    z-index:1;
+    background:transparent!important;
+    transition:color .24s ease, transform .24s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-nav a.on{color:var(--cocoa)}
+  .mobile-nav a:not(.on){color:#E9C3AC}
+  .mobile-nav a:active{transform:scale(.94)}
+  .mobile-nav a .i{transition:transform .32s cubic-bezier(.2,.9,.3,1.3)}
+  .mobile-nav a.on .i{transform:translateY(-1px) scale(1.08)}
+  @media (prefers-reduced-motion:reduce){
+    .mobile-nav::before,.mobile-nav a,.mobile-nav a .i{transition:none}
+  }
+}
 </style>
 <div class="share-overlay" id="shareOverlay" hidden>
  <section class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareDialogTitle">
@@ -3693,56 +3746,3 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
 
 </body>
 </html>
-
-
-/* Mobile splash refinement: lift the refinery artwork slightly and enlarge the tanker by 3%. */
-@media (max-width: 767px) and (orientation: portrait) {
-  .launch-splash .drive-scene {
-    background-position: 52% calc(50% - 2.5vh) !important;
-  }
-  .launch-splash .truck-runner {
-    width: min(74.16vw, 401.7px) !important;
-  }
-}
-
-
-/* Mobile navigation: glass highlight slides smoothly between tabs */
-@media (max-width:767px){
-  .mobile-nav{
-    position:fixed;
-    isolation:isolate;
-    overflow:hidden;
-  }
-  .mobile-nav::before{
-    content:"";
-    position:absolute;
-    z-index:0;
-    top:5px;
-    bottom:5px;
-    left:5px;
-    width:calc((100% - 10px)/3);
-    border-radius:999px;
-    background:var(--mg);
-    box-shadow:0 3px 12px rgba(35,22,14,.13), inset 0 1px 0 rgba(255,255,255,.45);
-    transform:translateX(0);
-    transition:transform .42s cubic-bezier(.22,1.35,.42,1);
-    pointer-events:none;
-  }
-  .mobile-nav:has(> a:nth-child(2).on)::before{transform:translateX(100%)}
-  .mobile-nav:has(> a:nth-child(3).on)::before{transform:translateX(200%)}
-  .mobile-nav a{
-    position:relative;
-    z-index:1;
-    background:transparent!important;
-    transition:color .24s ease, transform .24s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .mobile-nav a.on{color:var(--cocoa)}
-  .mobile-nav a:not(.on){color:#E9C3AC}
-  .mobile-nav a:active{transform:scale(.94)}
-  .mobile-nav a .i{transition:transform .32s cubic-bezier(.2,.9,.3,1.3)}
-  .mobile-nav a.on .i{transform:translateY(-1px) scale(1.08)}
-  @media (prefers-reduced-motion:reduce){
-    .mobile-nav::before,.mobile-nav a,.mobile-nav a .i{transition:none}
-  }
-}
