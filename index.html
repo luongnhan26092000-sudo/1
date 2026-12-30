@@ -2755,5 +2755,27 @@ rows=load();setUpd();renderRows();render();loadData(false);
 }
 </style>
 
+
+<style id="location-result-compact-web">
+/* Thu gọn nhẹ ô thông báo vùng giá trên giao diện web. */
+@media (min-width: 768px) {
+  .location-side-panel .location-result {
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  .location-side-panel .location-result-badge {
+    min-width: 48px !important;
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+    line-height: 14px !important;
+  }
+  .location-side-panel #locationResult p {
+    font-size: 10.5px !important;
+    line-height: 14px !important;
+  }
+}
+</style>
 </body>
 </html>
