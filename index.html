@@ -1522,7 +1522,6 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 .launch-splash .drive-scene > .scene-station,
 .launch-splash .drive-scene > .scene-horizon,
 .launch-splash .drive-scene > .motion-streaks,
-.launch-splash .drive-scene > .truck-runner,
 .launch-splash .drive-scene > .road{
   display:none!important;
 }
@@ -1571,8 +1570,41 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   .launch-splash .splash-subtitle{font-size:10px}
   .launch-splash .splash-foot{width:min(78%,390px);bottom:18px}
 }
+/* Xe bồn là một lớp độc lập: chạy ngang màn hình, nhún nhẹ theo mặt đường. */
+.launch-splash .drive-scene::after{
+  content:"";position:absolute;z-index:4;left:0;bottom:7.1%;width:42.5%;height:18.2%;
+  background:linear-gradient(180deg,rgba(79,111,99,.98) 0%,rgba(79,111,99,.98) 10%,rgba(89,112,102,.98) 17%,#77766d 18%,#77766d 100%);
+  pointer-events:none;
+}
+.launch-splash .truck-runner{
+  display:block!important;z-index:5;left:50%;bottom:6.5%;
+  width:min(43vw,710px);min-width:0;
+  transform:translate3d(-165%,0,0) scale(.92);
+  animation:realTruckPass 3.7s cubic-bezier(.38,.04,.2,1) .08s both!important;
+  filter:drop-shadow(0 13px 10px rgba(30,24,19,.3));
+}
+.launch-splash .truck-art{
+  display:block;width:100%;height:auto;
+  animation:truckSuspension .24s ease-in-out infinite alternate!important;
+}
+@keyframes realTruckPass{
+  0%{transform:translate3d(-165%,7px,0) scale(.9)}
+  16%{transform:translate3d(-92%,0,0) scale(.96)}
+  32%{transform:translate3d(-48%,0,0) scale(1)}
+  48%{transform:translate3d(0,-1px,0) scale(1.015)}
+  64%{transform:translate3d(48%,0,0) scale(1.025)}
+  82%{transform:translate3d(112%,-2px,0) scale(1.04)}
+  100%{transform:translate3d(165%,-3px,0) scale(1.06)}
+}
+@keyframes truckSuspension{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@media(max-width:767px){
+  .launch-splash .drive-scene::after{width:48%;height:16.5%;bottom:7.8%}
+  .launch-splash .truck-runner{width:min(78vw,520px);bottom:7.5%}
+}
+/* Vẫn chạy hiệu ứng xe khi hệ điều hành bật Reduce Motion; splash chỉ xuất hiện ngắn lúc mở app. */
 @media(prefers-reduced-motion:reduce){
-  .launch-splash .drive-scene{animation:none!important;transform:none!important}
+  .launch-splash .truck-runner{animation:realTruckPass 3.7s cubic-bezier(.38,.04,.2,1) .08s both!important}
+  .launch-splash .truck-art{animation:truckSuspension .24s ease-in-out infinite alternate!important}
 }
 </style>
 
@@ -2673,12 +2705,12 @@ rows=load();setUpd();renderRows();render();loadData(false);
    clearTimeout(revealTimer);
    removalTimer=setTimeout(()=>splash.remove(),700);
  };
- if(reduce){setTimeout(close,450);}
+ if(reduce){revealTimer=setTimeout(close,3850);}
  else{
    truck.addEventListener('animationstart',e=>{
      if(e.animationName==='realTruckPass'){
        // Reveal the report just as the tanker's rear clears the view.
-       revealTimer=setTimeout(close,3050);
+       revealTimer=setTimeout(close,3850);
      }
    },{once:true});
    truck.addEventListener('animationend',e=>{
