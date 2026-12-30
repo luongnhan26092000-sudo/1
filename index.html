@@ -3200,10 +3200,8 @@ if(mobileNav){
     if(e.pointerType==='mouse'&&e.button!==0)return;
     pointerId=e.pointerId;startX=e.clientX;dragged=false;
     activeIndex=clampIndex(items.findIndex(b=>b.classList.contains('on')));
-    items.forEach((b,i)=>{
-      b.classList.remove('is-pressed','pop-release');
-      if(i===indexAt(e.clientX))b.classList.add('is-pressed');
-    });
+    mobileNav.classList.remove('pop-release');
+    mobileNav.classList.add('is-pressed');
     try{mobileNav.setPointerCapture(pointerId)}catch(_){}
   });
   mobileNav.addEventListener('pointermove',e=>{
@@ -3213,20 +3211,13 @@ if(mobileNav){
       e.preventDefault();
       const underFinger=indexAt(e.clientX);
       moveHighlight(underFinger,true);
-      items.forEach((b,i)=>b.classList.toggle('is-pressed',i===underFinger));
     }
   });
   const releasePress=()=>{
-    items.forEach(b=>{
-      const wasPressed=b.classList.contains('is-pressed');
-      b.classList.remove('is-pressed');
-      if(wasPressed){
-        b.classList.remove('pop-release');
-        void b.offsetWidth;
-        b.classList.add('pop-release');
-        setTimeout(()=>b.classList.remove('pop-release'),460);
-      }
-    });
+    mobileNav.classList.remove('is-pressed','pop-release');
+    void mobileNav.offsetWidth;
+    mobileNav.classList.add('pop-release');
+    setTimeout(()=>mobileNav.classList.remove('pop-release'),520);
   };
   const finish=e=>{
     if(pointerId!==e.pointerId)return;
@@ -3708,21 +3699,24 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
     will-change:transform;
     transition:color .22s ease,transform .18s cubic-bezier(.2,.8,.2,1);
   }
-  .mobile-nav button.is-pressed{
-    transform:scale(1.13);
-    z-index:3;
+  .mobile-nav{
+    transform:scale(1);
+    transform-origin:center bottom;
+    will-change:transform,box-shadow;
+    transition:transform .2s cubic-bezier(.2,.8,.25,1),box-shadow .2s ease;
   }
-  .mobile-nav button.is-pressed .i{
-    transform:translateY(-2px) scale(1.2);
-    filter:drop-shadow(0 2px 3px rgba(45,25,15,.18));
+  /* Enlarge the complete three-tab bar while the user presses it. */
+  .mobile-nav.is-pressed{
+    transform:scale(1.055,1.12);
+    box-shadow:0 13px 34px rgba(102,39,19,.32),0 0 0 1px rgba(255,255,255,.08);
   }
-  .mobile-nav button.pop-release{
-    animation:navPressPop .42s cubic-bezier(.2,1.5,.45,1) both;
+  .mobile-nav.pop-release{
+    animation:navBarPressPop .48s cubic-bezier(.2,1.35,.35,1) both;
   }
-  @keyframes navPressPop{
-    0%{transform:scale(1.13)}
-    48%{transform:scale(1.19)}
-    76%{transform:scale(.97)}
+  @keyframes navBarPressPop{
+    0%{transform:scale(1.055,1.12)}
+    42%{transform:scale(1.075,1.16)}
+    72%{transform:scale(.985,.98)}
     100%{transform:scale(1)}
   }
   .mobile-nav button:focus{outline:none}
