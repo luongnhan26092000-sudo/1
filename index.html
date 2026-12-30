@@ -2167,7 +2167,7 @@ function renderBoard(){
 const parseL=s=>{s=String(s).trim().replace(/\./g,'').replace(',','.');if(!s)return null;const n=parseFloat(s);return isNaN(n)?null:n;};
 function quote(r){const adj=adjOf(r.date),p=r.date>DATA_THROUGH?null:periodAt(r.date,adj&&r.slot==='before'?'00:00':'23:59');return Object.assign({adj},p?pv(p,r.key):{v:null,est:false});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
-function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(a))return a.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).map(x=>({date:x.date,key:x.key==='do001'?'do001':'do',slot:x.slot==='before'?'before':'after',liters:x.liters==null?'':String(x.liters),price:typeof x.price==='number'?x.price:null}));}catch(e){}return[];}
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(a))return a.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).map(x=>({date:x.date,key:KEYS.includes(x.key)?x.key:'do',slot:x.slot==='before'?'before':'after',liters:x.liters==null?'':String(x.liters),price:typeof x.price==='number'?x.price:null}));}catch(e){}return[];}
 function rowHTML(r,i){const q=quote(r);
   return '<tr data-i="'+i+'"><td><button type="button" class="in dbtn" aria-haspopup="dialog" aria-label="'+t('dateLabel',{date:fmtVN(r.date)})+'"><span>'+fmtVN(r.date)+(q.adj?' <em>'+(r.slot==='before'?t('before')+' ':t('from')+' ')+q.adj+'</em>':'')+'</span><svg class="i" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></button></td>'+
    '<td><select class="in c-key" aria-label="'+t('fuelType')+'">'+KEYS.map(k=>'<option value="'+k+'"'+(r.key===k?' selected':'')+'>'+LABEL[k]+'</option>').join('')+'</select></td>'+
@@ -2179,7 +2179,7 @@ function calcRow(tr,setP){const r=rows[+tr.dataset.i],q=quote(r),pin=tr.querySel
   pin.classList.toggle('est',r.price==null&&q.est);const diff=r.price!=null&&q.v!=null&&r.price!==q.v;pin.classList.toggle('diff',diff);
   tr.querySelector('.wn').textContent=diff?t('priceDiff',{price:q.v.toLocaleString(numberLocale())}):'';
   tr._lit=lit;tr._price=price;tr._amt=(lit!=null&&price!=null)?Math.round(lit*price):null;tr.querySelector('.amt').textContent=vn(tr._amt);}
-function totals(){let A=0,L=0,n=0;const by={do:[0,0],do001:[0,0],e10:[0,0]};
+function totals(){let A=0,L=0,n=0;const by=Object.fromEntries(KEYS.map(k=>[k,[0,0]]));
   $('rows').querySelectorAll('tr').forEach(tr=>{if(tr._amt!=null){A+=tr._amt;L+=tr._lit;n++;const k=rows[+tr.dataset.i].key;by[k][0]+=tr._lit;by[k][1]+=tr._amt;}});
   $('tA').textContent=vn(A);$('tN').textContent=t('litersCount',{liters:L.toLocaleString(numberLocale()),count:n});
   $('split').innerHTML=KEYS.filter(k=>by[k][0]).map(k=>'<div><div><span>'+LABEL[k]+'</span><span>'+vn(by[k][1])+' '+t('currencyShort')+'</span></div><small>'+t('litersOnly',{liters:by[k][0].toLocaleString(numberLocale())})+'</small></div>').join('');
@@ -3183,7 +3183,12 @@ function mergeE5Prices(){
  });
  PERIODS.sort((a,b)=>a.from.localeCompare(b.from));
 }
-function applyData(d){if(!d||!Array.isArray(d.periods)||!d.periods.length||!d.dataThrough)throw new Error(t('dataInvalid'));PERIODS=d.periods;mergeE10Prices();mergeE5Prices();DATA_THROUGH=d.dataThrough;lastData=today<DATA_THROUGH?today:DATA_THROUGH;if(!touched||sel>lastData)sel=lastData;setUpd();}
+function applyData(d){
+ if(!d||!Array.isArray(d.periods)||!d.periods.length||!d.dataThrough)throw new Error(t('dataInvalid'));
+ const hasCorePrices=d.periods.some(p=>p&&['v1','v2','e1','e2'].some(z=>p[z]&&['do','do001'].some(k=>Number(p[z][k])>0&&Number.isFinite(Number(p[z][k])))));
+ if(!hasCorePrices)throw new Error(t('dataInvalid'));
+ PERIODS=d.periods;mergeE10Prices();mergeE5Prices();DATA_THROUGH=d.dataThrough;lastData=today<DATA_THROUGH?today:DATA_THROUGH;if(!touched||sel>lastData)sel=lastData;setUpd();
+}
 function loadData(manual){return fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{applyData(d);renderRows();render();if(manual)$('msg').textContent=t('reloadSuccess');})
   .catch(()=>{if(manual)$('msg').textContent=t('loadError');});}
 $('reload').onclick=()=>{$('msg').textContent=t('loading');loadData(true);};
