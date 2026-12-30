@@ -2700,5 +2700,60 @@ rows=load();setUpd();renderRows();render();loadData(false);
 }
 </style>
 
+
+
+<style id="location-panel-readable-typography">
+/* Tinh gọn chữ trong bảng chọn địa bàn, giữ nguyên kích thước và bố cục bản đồ. */
+@media (min-width: 768px) {
+  .location-side-panel .location-label {
+    font-size: 11px !important;
+    line-height: 15px !important;
+    font-weight: 750 !important;
+  }
+  .location-side-panel .location-select {
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+  .location-side-panel .location-help {
+    font-size: 10px !important;
+    line-height: 14px !important;
+  }
+  .location-side-panel #locationResult p {
+    font-size: 11px !important;
+    line-height: 15px !important;
+  }
+  .location-side-panel .location-result-badge {
+    font-size: 10px !important;
+  }
+  .location-side-panel .location-island-note,
+  .location-side-panel .location-source {
+    font-size: 9px !important;
+    line-height: 13px !important;
+  }
+  .location-side-panel .location-result {
+    gap: 9px;
+  }
+}
+@media (max-width: 767px) {
+  .location-side-panel .location-label {
+    font-size: 11px !important;
+    line-height: 15px !important;
+  }
+  .location-side-panel .location-select {
+    font-size: 12px !important;
+  }
+  .location-side-panel .location-help,
+  .location-side-panel #locationResult p {
+    font-size: 11px !important;
+    line-height: 15px !important;
+  }
+  .location-side-panel .location-island-note,
+  .location-side-panel .location-source {
+    font-size: 10px !important;
+    line-height: 14px !important;
+  }
+}
+</style>
+
 </body>
 </html>
