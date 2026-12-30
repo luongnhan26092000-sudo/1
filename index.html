@@ -1749,16 +1749,18 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 </style>
 
 <style id="desktop-splash-brand-compact-left">
-/* Desktop/tablet: move the splash brand into the open upper-left sky and keep it compact.
-   Mobile portrait keeps its existing centered header layout. */
+/* Desktop/tablet: place the brand inside the clear upper-left sky area marked by the user.
+   Keep the portrait/mobile header centered at the top. */
 @media (min-width: 768px) {
   .launch-splash .splash-head {
-    left: clamp(18px, 10.5vw, 200px) !important;
+    left: 15px !important;
     right: auto !important;
-    top: clamp(22px, 5vh, 54px) !important;
+    top: clamp(125px, 27vh, 190px) !important;
     transform: none !important;
-    width: max-content !important;
-    max-width: min(470px, calc(100vw - 36px)) !important;
+    box-sizing: border-box !important;
+    width: min(458px, calc(100vw - 30px)) !important;
+    max-width: 458px !important;
+    min-height: 98px !important;
     padding: 10px 16px !important;
     gap: 13px !important;
     justify-content: flex-start !important;
