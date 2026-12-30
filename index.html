@@ -3200,6 +3200,10 @@ if(mobileNav){
     if(e.pointerType==='mouse'&&e.button!==0)return;
     pointerId=e.pointerId;startX=e.clientX;dragged=false;
     activeIndex=clampIndex(items.findIndex(b=>b.classList.contains('on')));
+    items.forEach((b,i)=>{
+      b.classList.remove('is-pressed','pop-release');
+      if(i===indexAt(e.clientX))b.classList.add('is-pressed');
+    });
     try{mobileNav.setPointerCapture(pointerId)}catch(_){}
   });
   mobileNav.addEventListener('pointermove',e=>{
@@ -3207,14 +3211,29 @@ if(mobileNav){
     if(Math.abs(e.clientX-startX)>5)dragged=true;
     if(dragged){
       e.preventDefault();
-      moveHighlight(indexAt(e.clientX),true);
+      const underFinger=indexAt(e.clientX);
+      moveHighlight(underFinger,true);
+      items.forEach((b,i)=>b.classList.toggle('is-pressed',i===underFinger));
     }
   });
+  const releasePress=()=>{
+    items.forEach(b=>{
+      const wasPressed=b.classList.contains('is-pressed');
+      b.classList.remove('is-pressed');
+      if(wasPressed){
+        b.classList.remove('pop-release');
+        void b.offsetWidth;
+        b.classList.add('pop-release');
+        setTimeout(()=>b.classList.remove('pop-release'),460);
+      }
+    });
+  };
   const finish=e=>{
     if(pointerId!==e.pointerId)return;
     const didDrag=dragged;
     const finalButton=items[activeIndex];
     pointerId=null;dragged=false;
+    releasePress();
     mobileNav.classList.remove('is-dragging');
     if(didDrag&&finalButton){
       e.preventDefault();
@@ -3233,7 +3252,7 @@ if(mobileNav){
   mobileNav.addEventListener('pointerup',finish);
   mobileNav.addEventListener('pointercancel',e=>{
     if(pointerId===e.pointerId){
-      pointerId=null;dragged=false;mobileNav.classList.remove('is-dragging');
+      pointerId=null;dragged=false;releasePress();mobileNav.classList.remove('is-dragging');
       syncSectionNavigation();
     }
   });
@@ -3682,7 +3701,30 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
   }
   .mobile-nav button.on{color:var(--cocoa)}
   .mobile-nav button:not(.on){color:#E9C3AC}
-  .mobile-nav button:active{transform:scale(.94)}
+  /* Instagram-like tactile press: grow while held, then spring back. */
+  .mobile-nav button{
+    transform:scale(1);
+    transform-origin:center;
+    will-change:transform;
+    transition:color .22s ease,transform .18s cubic-bezier(.2,.8,.2,1);
+  }
+  .mobile-nav button.is-pressed{
+    transform:scale(1.13);
+    z-index:3;
+  }
+  .mobile-nav button.is-pressed .i{
+    transform:translateY(-2px) scale(1.2);
+    filter:drop-shadow(0 2px 3px rgba(45,25,15,.18));
+  }
+  .mobile-nav button.pop-release{
+    animation:navPressPop .42s cubic-bezier(.2,1.5,.45,1) both;
+  }
+  @keyframes navPressPop{
+    0%{transform:scale(1.13)}
+    48%{transform:scale(1.19)}
+    76%{transform:scale(.97)}
+    100%{transform:scale(1)}
+  }
   .mobile-nav button:focus{outline:none}
   .mobile-nav button:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
   .mobile-nav button .i{transition:transform .32s cubic-bezier(.2,.9,.3,1.3)}
