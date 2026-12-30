@@ -2,9 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-i18n="appName">Bảng giá dầu</title>
-<meta name="theme-color" content="#662713">
+<meta name="theme-color" content="#4D7480">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -809,6 +810,27 @@ html[data-theme="light"] .province-map-selection span{color:#9a5424;}
 #provinceMapSvg .province-shape.is-selected{fill:#FFB329!important;stroke:#6C351B!important;stroke-width:3.5!important;}
 #provinceMapSvg .province-hit-point.is-selected{fill:rgba(255,179,41,.7)!important;stroke:#6C351B!important;stroke-width:2.5!important;}
 
+
+/* Primary action: keep Copy to Excel yellow in both light and dark themes. */
+#copy, html[data-theme="dark"] #copy {
+  background: #FAA61A !important;
+  color: #512313 !important;
+  border: 0 !important;
+  box-shadow: 0 3px 0 rgba(102, 39, 19, .18);
+}
+#copy:hover:not(:disabled), html[data-theme="dark"] #copy:hover:not(:disabled) {
+  background: #F5A00A !important;
+  color: #512313 !important;
+}
+#copy:active:not(:disabled) {
+  background: #E8950C !important;
+  transform: translateY(1px);
+}
+#copy:disabled {
+  background: #FAA61A !important;
+  color: #512313 !important;
+  opacity: .58;
+}
 </style>
 
 <style id="province-map-result-feedback">
@@ -1632,7 +1654,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   .launch-splash {
     min-height: 100svh;
     min-height: 100dvh;
-    background: #e98e50 !important;
+    background: #4D7480 !important;
   }
   .launch-splash .drive-scene {
     inset: 0 !important;
@@ -1640,7 +1662,7 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
     background-size: cover !important;
     background-position: 52% center !important;
     background-repeat: no-repeat !important;
-    background-color: #e98e50 !important;
+    background-color: #4D7480 !important;
   }
   /* The vertical illustration already contains the refinery, hills, hedge and road. */
   .launch-splash .scene-sun,
@@ -2163,7 +2185,7 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
  function setTheme(theme){
    const dark=theme==='dark';
    document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#171411':'#662713';
+   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#171411':'#4D7480';
    try{localStorage.setItem('oilTheme',dark?'dark':'light')}catch(e){}
    syncSettingsChoices();
  }
@@ -3038,6 +3060,20 @@ rows=load();setUpd();renderRows();render();loadData(false);
   .location-side-panel #locationResult p {
     font-size: 10.5px !important;
     line-height: 14px !important;
+  }
+}
+</style>
+
+<style id="desktop-splash-road-clearance">
+/* Desktop only: lift the illustrated road and tanker together so the wheels
+   remain on the asphalt while clearing the loading bar. Mobile framing is untouched. */
+@media (min-width: 768px) {
+  .launch-splash .drive-scene {
+    --desktop-road-lift: clamp(12px, 4vh, 24px);
+    background-position: center calc(0px - var(--desktop-road-lift)) !important;
+  }
+  .launch-splash .truck-runner {
+    bottom: calc(5% + var(--desktop-road-lift)) !important;
   }
 }
 </style>
