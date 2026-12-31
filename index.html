@@ -3377,7 +3377,8 @@ const E10_RETAIL={
  '2026-12-03':{v1:18580,v2:18950},
  '2026-12-10':{v1:18730,v2:19100},
  '2026-12-17':{v1:18040,v2:18400},
- '2026-12-24':{v1:18630,v2:19000}
+ '2026-12-24':{v1:18630,v2:19000},
+ '2026-12-31':{v1:18900,v2:19270}
 };
 function mergeE10Prices(){
  const byDate=new Map(PERIODS.map(p=>[p.from.slice(0,10),p]));
@@ -3389,8 +3390,8 @@ function mergeE10Prices(){
      p={from:date+'T00:00',v1:{...(previous.v1||{}),...(previous.e1||{})},v2:{...(previous.v2||{}),...(previous.e2||{})}};
      PERIODS.push(p);byDate.set(date,p);
    }
-   p.v1={...(p.v1||{}),e10:prices.v1};
-   p.v2={...(p.v2||{}),e10:prices.v2};
+   p.v1={...(p.v1||{}),e10:Number(p.v1&&p.v1.e10)>0?p.v1.e10:prices.v1};
+   p.v2={...(p.v2||{}),e10:Number(p.v2&&p.v2.e10)>0?p.v2.e10:prices.v2};
  });
  PERIODS.sort((a,b)=>a.from.localeCompare(b.from));
 }
@@ -3406,7 +3407,8 @@ const E5_RETAIL={
  '2026-12-03':{v1:17840,v2:18190},
  '2026-12-10':{v1:17920,v2:18270},
  '2026-12-17':{v1:17340,v2:17680},
- '2026-12-24':{v1:17900,v2:18250}
+ '2026-12-24':{v1:17900,v2:18250},
+ '2026-12-31':{v1:18140,v2:18500}
 };
 function mergeE5Prices(){
  const byDate=new Map(PERIODS.map(p=>[p.from.slice(0,10),p]));
@@ -3418,8 +3420,8 @@ function mergeE5Prices(){
      p={from:date+'T15:00',v1:{...(previous.v1||{}),...(previous.e1||{})},v2:{...(previous.v2||{}),...(previous.e2||{})}};
      PERIODS.push(p);byDate.set(date,p);
    }
-   p.v1={...(p.v1||{}),e5:prices.v1};
-   p.v2={...(p.v2||{}),e5:prices.v2};
+   p.v1={...(p.v1||{}),e5:Number(p.v1&&p.v1.e5)>0?p.v1.e5:prices.v1};
+   p.v2={...(p.v2||{}),e5:Number(p.v2&&p.v2.e5)>0?p.v2.e5:prices.v2};
  });
  PERIODS.sort((a,b)=>a.from.localeCompare(b.from));
 }
