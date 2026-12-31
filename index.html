@@ -4045,3 +4045,41 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
   .side .settings-gear{width:40px!important;height:40px!important;min-height:40px!important;border-radius:11px!important}
 }
 </style>
+
+<style id="sidebar-compact-hide-scrollbar">
+/* Compact the desktop sidebar while keeping wheel/touch scrolling available. */
+.side{
+  padding:14px 10px 8px !important;
+  gap:10px !important;
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+.side::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+.side .side-head{gap:7px}
+.side .side-head .logo{gap:8px;padding:0 2px}
+.side .side-head .logo span{width:34px;height:34px}
+.side .side-head .logo b{font-size:13px}
+.side nav{gap:2px}
+.side nav a{padding:7px 9px;gap:8px;font-size:12px;line-height:17px}
+.side nav a svg{width:17px;height:17px}
+.side .sb{padding:9px 10px;gap:4px;border-radius:11px}
+.side .sb small{font-size:10.5px;line-height:14px}
+.side .sb > b{font-size:12px;line-height:16px}
+.side #sbC div{gap:5px;align-items:flex-start;font-size:10.5px;line-height:14px}
+.side #sbC div > :first-child{min-width:0;flex:1}
+.side #sbC div > :last-child{flex:none;text-align:right;white-space:nowrap}
+.side #sbNx{line-height:14px}
+.side .set{padding:9px 10px;border-radius:11px}
+.side .set .location-trigger{min-height:38px;padding:4px 7px;gap:7px}
+.side .set .location-pin{width:30px;height:30px}
+.side .data-status{gap:4px;margin-top:7px;padding-top:7px}
+.side .data-status .data-date{font-size:11px;line-height:15px}
+.side .data-status #reload{min-height:32px;padding:5px 10px;font-size:11px}
+.side .contact-button,.side .settings-gear{min-height:38px}
+.side .settings-launcher{padding-top:7px}
+@media(max-width:767px){
+  /* Mobile header remains compact; it should never acquire its own scrollbar. */
+  .side{overflow:visible!important;scrollbar-width:none!important}
+  .side::-webkit-scrollbar{display:none!important}
+}
+</style>
