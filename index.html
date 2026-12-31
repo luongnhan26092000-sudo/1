@@ -55,6 +55,9 @@ body.sidebar-collapsed main{width:calc(100% - 64px)}
 .side nav{display:flex;flex-direction:column;gap:4px}
 .side nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-weight:600;position:relative}
 .side nav a.on{background:var(--e50);color:var(--e7)}.side nav hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
+.side nav .nav-group-label{padding:5px 10px 3px;color:var(--ink3);font-size:9px;line-height:13px;font-weight:800;letter-spacing:.075em;white-space:nowrap}
+.side.collapsed nav .nav-group-label{display:none!important}
+.side.collapsed nav hr{display:none!important}
 .set{margin-top:auto;background:var(--sub);border:1px solid var(--line);border-radius:12px;padding:12px}.set b{display:block;margin-bottom:8px}
 .set p{margin:8px 0;font-size:12px;line-height:16px;color:var(--ink3)}
 /* Căn giữa ngày cập nhật và nút tải lại; chừa một vùng cài đặt riêng ở cuối sidebar. */
@@ -154,6 +157,17 @@ html[data-theme="light"] .contact-close:hover,html[data-theme="light"] .contact-
 .seg button{flex:1;height:30px;border:0;border-radius:8px;background:transparent;font-weight:600;color:var(--ink2);padding:0 10px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--cocoa);box-shadow:0 1px 2px rgba(102,39,19,.15)}
 .seg.sm{margin-top:6px;width:max-content}.seg.sm button{height:24px;font-size:12px;padding:0 8px}
+
+/* User guide */
+.app-guide .hh{margin-bottom:14px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.guide-step{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--sub)}
+.guide-step-no{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--e50);color:var(--e7);font-size:12px;font-weight:900}
+.guide-step h3{margin:0 0 4px;color:var(--ink);font-size:13px;line-height:18px}
+.guide-step p{margin:0;color:var(--ink2);font-size:12px;line-height:1.55}
+.guide-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--mg);border-radius:7px;background:var(--sub);color:var(--ink2);font-size:12px;line-height:1.5}
+@media(max-width:767px){.guide-grid{grid-template-columns:1fr}.guide-step{padding:11px}.guide-step p{font-size:12px}}
+
 main{flex:1 1 auto;width:calc(100% - 232px);min-width:0;max-width:1180px;padding:24px;display:flex;flex-direction:column;gap:20px;margin:0 auto}
 section{scroll-margin-top:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(102,39,19,.08);padding:16px}
@@ -397,7 +411,7 @@ html[data-theme="dark"] .chip{background:#2B241F;color:#E8DCD3;border-color:#5B4
   }
   .mobile-nav::before{
     content:"";position:absolute;z-index:0;left:5px;top:5px;bottom:5px;
-    width:calc((100% - 10px)/4);border-radius:999px;background:var(--mg);
+    width:calc((100% - 10px)/5);border-radius:999px;background:var(--mg);
     box-shadow:0 5px 16px rgba(255,159,20,.28),inset 0 1px 0 rgba(255,255,255,.38);
     transform:translate3d(calc(var(--active-index)*100%),0,0);
     transition:transform .46s cubic-bezier(.2,.9,.25,1.35);
@@ -1835,8 +1849,8 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
     transform: none !important;
     box-sizing: border-box !important;
     /* Thu khung logo để dừng trước tháp nhà máy ở phía bên phải. */
-    width: min(430px, calc(100vw - 52px)) !important;
-    max-width: 430px !important;
+    width: min(350px, calc(100vw - 52px)) !important;
+    max-width: 350px !important;
     min-height: 84px !important;
     padding: 8px 14px !important;
     gap: 11px !important;
@@ -1890,8 +1904,17 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   <div class="logo"><span><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span><b data-i18n="appName">Bảng giá dầu</b></div>
   <button type="button" class="side-toggle" id="sideToggle" aria-label="Thu gọn thanh bên" aria-expanded="true" title="Thu gọn/mở rộng thanh bên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l3 3-3 3"/></svg></button>
  </div>
- <nav aria-label="Điều hướng"><a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span data-i18n="navPriceByDay">Giá theo ngày</span></a><a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span data-i18n="navCalc">Tính tiền dầu</span></a><a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="navHistory">Lịch sử giá</span></a></nav>
+ <nav aria-label="Điều hướng">
+  <div class="nav-group-label" data-i18n="navGroupMain">TRA CỨU &amp; TÍNH TOÁN</div>
+  <a href="#gia" class="on" data-tooltip="Giá theo ngày" title="Giá theo ngày"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="m12 14 4-4"/><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M20 12h2M17.66 6.34l1.41-1.41"/></svg><span data-i18n="navPriceByDay">Giá theo ngày</span></a>
+  <a href="#tinh" data-tooltip="Tính tiền dầu" title="Tính tiền dầu"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2m-8 5h2m4 0h2"/></svg><span data-i18n="navCalc">Tính tiền dầu</span></a>
+  <a href="#su" data-tooltip="Lịch sử giá" title="Lịch sử giá"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="navHistory">Lịch sử giá</span></a>
+ </nav>
  <div class="sb" id="sbPer"><small data-i18n="latestAdjustment">Kỳ điều chỉnh gần nhất</small><b id="sbL"></b><div id="sbC"></div><small id="sbNx"></small></div>
+ <nav class="utility-nav" aria-label="Tiện ích">
+  <div class="nav-group-label" data-i18n="navGroupTools">TIỆN ÍCH</div>
+  <a href="#huongdan" data-tooltip="Hướng dẫn sử dụng" title="Hướng dẫn sử dụng"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22M8 7h8M8 11h8M8 15h5"/></svg><span data-i18n="navGuide">Hướng dẫn sử dụng</span></a>
+ </nav>
  <div class="set"><b data-i18n="yourRegion">Vùng giá của bạn</b>
   <button type="button" class="location-trigger" id="locationOpen" aria-haspopup="dialog" aria-controls="locationOverlay" title="Chọn địa bàn đổ dầu" aria-label="Chọn địa bàn đổ dầu">
    <span class="location-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -2130,9 +2153,10 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   </div>
  </section>
  <nav class="mobile-nav" aria-label="Điều hướng điện thoại" data-i18n-aria="mobileNav">
-<button type="button" data-target="#gia" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/></svg><span data-i18n="mobilePrice">Giá</span></button>
-<button type="button" data-target="#tinh"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span data-i18n="mobileCalc">Tính tiền</span></button>
+<button type="button" data-target="#gia" class="on"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="m12 14 4-4"/><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M20 12h2M17.66 6.34l1.41-1.41"/></svg><span data-i18n="mobilePrice">Giá</span></button>
+<button type="button" data-target="#tinh"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2m-8 5h2m4 0h2"/></svg><span data-i18n="mobileCalc">Tính tiền</span></button>
 <button type="button" data-target="#su"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span data-i18n="mobileHistory">Lịch sử</span></button>
+<button type="button" data-target="#huongdan"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22M8 7h8M8 11h8M8 15h5"/></svg><span data-i18n="mobileGuide">Hướng dẫn</span></button>
 <button type="button" data-contact="1" aria-label="Contact" title="Contact"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span>Contact</span></button>
 
 </nav>
@@ -2174,6 +2198,18 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
   <div id="histMobile" class="history-mobile" aria-label="Lịch sử giá theo từng kỳ"></div>
   <p class="nt" data-i18n="historyNote">Bấm vào một ngày để xem lại bảng giá ngày đó. Số có dấu ≈ và nét đứt trên biểu đồ là giá ước tính.</p>
  </section>
+ <section id="huongdan" class="card app-guide">
+  <div class="hh"><div><h2 data-i18n="guideTitle">Hướng dẫn sử dụng ứng dụng</h2><p data-i18n="guideSubtitle">Các bước nhanh để tra cứu giá và tính chi phí nhiên liệu.</p></div></div>
+  <div class="guide-grid">
+   <article class="guide-step"><span class="guide-step-no">01</span><div><h3 data-i18n="guideStep1Title">Chọn vùng giá</h3><p data-i18n="guideStep1Text">Mở mục địa bàn, chọn tỉnh/thành và xã/phường nếu cần. Xác nhận đúng hệ thống phân phối để ứng dụng áp dụng Vùng 1 hoặc Vùng 2.</p></div></article>
+   <article class="guide-step"><span class="guide-step-no">02</span><div><h3 data-i18n="guideStep2Title">Tra cứu giá theo ngày</h3><p data-i18n="guideStep2Text">Vào Giá theo ngày, chọn ngày cần xem bằng lịch hoặc nút chuyển ngày. Giá hiển thị theo vùng đã chọn và dữ liệu Petrolimex.</p></div></article>
+   <article class="guide-step"><span class="guide-step-no">03</span><div><h3 data-i18n="guideStep3Title">Tính chi phí nhiên liệu</h3><p data-i18n="guideStep3Text">Mở Tính tiền dầu, thêm dòng cho từng phiếu đổ, nhập ngày, loại nhiên liệu và số lít. Đơn giá và thành tiền được tính tự động; có thể thêm nhiều phiếu.</p></div></article>
+   <article class="guide-step"><span class="guide-step-no">04</span><div><h3 data-i18n="guideStep4Title">Xuất và chia sẻ kết quả</h3><p data-i18n="guideStep4Text">Xem tổng tiền, sao chép dữ liệu sang Excel, tải CSV hoặc tạo ảnh tóm tắt để chia sẻ kết quả tính toán.</p></div></article>
+   <article class="guide-step"><span class="guide-step-no">05</span><div><h3 data-i18n="guideStep5Title">Xem lịch sử giá</h3><p data-i18n="guideStep5Text">Mở Lịch sử giá để xem biểu đồ và bảng theo từng kỳ. Chạm tên nhiên liệu để bật hoặc tắt đường giá; chọn ngày để xem lại bảng giá.</p></div></article>
+   <article class="guide-step"><span class="guide-step-no">06</span><div><h3 data-i18n="guideStep6Title">Cập nhật và tùy chỉnh</h3><p data-i18n="guideStep6Text">Dữ liệu được ứng dụng tự tải lại. Khi muốn kiểm tra ngay, bấm Tải lại dữ liệu. Trong Cài đặt, bạn có thể đổi giao diện sáng/tối và ngôn ngữ.</p></div></article>
+  </div>
+  <p class="guide-note" data-i18n="guideNote">Lưu ý: hãy kiểm tra đúng ngày đổ và vùng giá trước khi dùng đơn giá để đối chiếu chi phí.</p>
+ </section>
 </main>
 <div id="cal" role="dialog" aria-label="Chọn ngày đổ" data-i18n-aria="chooseFuelDate" hidden></div>
 <script>
@@ -2193,8 +2229,8 @@ let PERIODS=[   // dự phòng; dữ liệu chính nằm trong data.json
 const KEYS=['do','do001','e10','e5'],LABEL={do:'Diesel 0,05S-II',do001:'Diesel 0,001S-V',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'},FULL={do:'Dầu Điêzen 0,05S mức 2',do001:'Dầu Điêzen 0,001S mức 5',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'},INV={do:'Dầu Điêzen 0,05S Mức 2',do001:'Dầu Điêzen 0,001S Mức 5',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'};
 const WD_VI=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],KEY='diesel_calc_rows_v1';
 const I18N={
- vi:{mapTitle:'Bản đồ 34 tỉnh/thành',mapHint:'Chạm vào một tỉnh/thành trên bản đồ để chọn',mapMixed:'Cả hai vùng',mapLoading:'Đang dựng sơ đồ tỉnh/thành...',mapLoadFailed:'Sơ đồ không hiển thị. Bạn vẫn có thể chọn bằng danh sách bên dưới.',mapDataNote:'Tên tỉnh/thành được ghi trực tiếp trên bản đồ. Chạm vào tên hoặc khu vực để chọn; địa bàn có hai vùng cần xác nhận thêm hệ thống phân phối.',provinceIndexTitle:'Không tìm thấy tỉnh trên bản đồ? Nhập địa chỉ',provinceIndexHint:'Nhập địa chỉ có tên tỉnh/thành. Chọn kết quả bên dưới để xác nhận vùng giá.',provinceSearchPlaceholder:'VD: 12 Nguyễn Huệ, TP. Hồ Chí Minh',provinceAddressHelp:'Địa chỉ cần có tên tỉnh/thành để xác định vùng giá. Ứng dụng không tự định vị.',appName:'Bảng giá dầu',splashTitle:'BẢNG GIÁ DẦU',splashSubtitle:'Tra cứu giá · Tính chi phí · Lịch sử',splashStatus:'Xe đang đưa bạn đến bảng giá dầu...',navPriceByDay:'Giá theo ngày',navCalc:'Tính tiền dầu',navHistory:'Lịch sử giá',petrolimexLink:'Bảng giá Petrolimex ↗',latestAdjustment:'Kỳ điều chỉnh gần nhất',yourRegion:'Vùng giá của bạn',region1:'Vùng 1',region2:'Vùng 2',chooseProvince:'Chọn tỉnh/thành phố',locationTitle:'Chọn địa bàn đổ dầu',locationSubtitle:'Xác định Vùng 1 hoặc Vùng 2 theo danh mục Petrolimex',provinceLabel:'Tỉnh / thành phố',provincePlaceholder:'Chọn tỉnh/thành phố...',manualRegion:'Tự chọn vùng (không chọn tỉnh/thành)',zone1Group:'Vùng 1 toàn địa bàn',zone2Group:'Vùng 2 toàn địa bàn',mixedGroup:'Có cả Vùng 1 và Vùng 2',distributionLabel:'Phạm vi / hệ thống phân phối',distributionPlaceholder:'Chọn phạm vi áp dụng...',otherAreaV1:'Địa bàn còn lại — Vùng 1',mixedAreaHelp:'Danh mục ghi nhận Vùng 2 theo hệ thống phân phối cụ thể; không mặc định toàn tỉnh là Vùng 2.',manualChooseLabel:'Chọn vùng giá',locationInitialHelp:'Chọn tỉnh/thành phố để xem vùng giá tương ứng.',islandNote:'Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.',locationSource:'Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.',cancel:'Hủy',applyLocation:'Áp dụng',closeLocation:'Đóng',selectLocationHelp:'Chạm để chọn tỉnh/thành và vùng giá',currentRegion:'Đang áp dụng {region}',autoRegion:'Tự động áp dụng {region}',chooseMixedArea:'Tỉnh/thành này có cả Vùng 1 và Vùng 2. Hãy chọn đúng hệ thống phân phối.',manualRegionHelp:'Bạn đang tự chọn vùng giá, chưa gắn với tỉnh/thành cụ thể.',region2System:'Hệ thống Vùng 2: {branch}',region1Other:'Địa bàn còn lại áp dụng Vùng 1',locationApplied:'Đã cập nhật địa bàn và vùng giá.',sourceNote:'Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương.',reload:'Tải lại dữ liệu',settings:'CÀI ĐẶT',settingsLabel:'Cài đặt',settingsTitle:'Cài đặt',settingsSubtitle:'Tùy chỉnh giao diện và ngôn ngữ',preferences:'TÙY CHỈNH',displayPreferences:'Tùy chọn hiển thị',appearance:'Giao diện',lightMode:'Sáng',darkMode:'Tối',closeSettings:'Đóng cài đặt',language:'Ngôn ngữ',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Giao diện sáng',themeToDark:'Giao diện tối',themeTooltipLight:'Chuyển sang nền sáng',themeTooltipDark:'Chuyển sang nền tối',mobileNav:'Điều hướng điện thoại',mobilePrice:'Giá',mobileCalc:'Tính tiền',mobileHistory:'Lịch sử',previousDay:'Ngày trước',nextDay:'Ngày sau',selectPriceDate:'Chọn ngày xem giá',today:'Về hôm nay',calcTitle:'Tính tiền nhiên liệu theo số lít',calcSubtitle:'Đơn giá tự lấy theo ngày, loại dầu và giờ đổ',addRow:'+ Thêm dòng',date:'Ngày đổ',fuelType:'Loại nhiên liệu',liters:'Số lít',unitPrice:'Đơn giá',amount:'Thành tiền',delete:'Xóa',emptyPrompt:'Nhập từng phiếu đổ dầu để tính tổng tiền.',addFirst:'+ Thêm dòng đầu tiên',totalFuelCost:'Tổng tiền nhiên liệu',copyExcel:'Sao chép sang Excel',shareResult:'Chia sẻ kết quả',shareTitle:'Chia sẻ kết quả tính toán',shareDesc:'Tạo ảnh tóm tắt để gửi cho người khác.',shareImage:'Chia sẻ ảnh',shareDownload:'Tải ảnh PNG',shareCopyLink:'Sao chép liên kết',shareClose:'Đóng',shareHint:'Trên điện thoại, bấm Chia sẻ ảnh để mở bảng chia sẻ của thiết bị và chọn Zalo, Messenger hoặc ứng dụng khác. Nếu trình duyệt không hỗ trợ, hãy tải ảnh PNG rồi gửi thủ công.',shareNoRows:'Hãy nhập ít nhất một dòng có số lít để chia sẻ kết quả.',shareCopied:'Đã sao chép liên kết.',shareDownloaded:'Đã tạo ảnh PNG. Bạn có thể đính kèm ảnh khi gửi tin nhắn.',shareNativeDone:'Đã gửi kết quả đến ứng dụng chia sẻ.',shareCanvasAlt:'Ảnh tóm tắt chi phí nhiên liệu',downloadCSV:'Tải file CSV',clearAll:'Xóa tất cả',historyTitle:'Lịch sử giá',historyChartHint:'Chạm vào loại nhiên liệu để bật/tắt đường giá trên biểu đồ.',currentPeriod:'Đang áp dụng',changeVsPrevious:'So với kỳ trước',appliedFrom:'Áp dụng từ',change:'Thay đổi',historyNote:'Bấm vào một ngày để xem lại bảng giá ngày đó. Số có dấu ≈ và nét đứt trên biểu đồ là giá ước tính.',chooseFuelDate:'Chọn ngày đổ',oilPriceDate:'Giá dầu ngày {date}',priceSubtitle:'{weekday}, giá bán lẻ Petrolimex',firstDataPeriod:'Kỳ đầu của dữ liệu',decrease:'Giảm',increase:'Tăng',unchanged:'Không đổi',comparedTo:'so với giá từ {date} ({price} đ)',estimated:'Giá ước tính',perLiter:'đ/lít',priceAria:'{price} đồng một lít',capFrom:'Giá áp dụng từ {time} ngày {date}.',noPriceData:'Chưa có dữ liệu giá cho ngày này.',adjustmentDay:'Ngày điều chỉnh: giá cũ còn áp dụng đến {time}, giá mới từ {time} (bảng trên là giá mới).',twoGradesDiff:' Hai loại dầu diesel chênh nhau {amount} đ/lít.',dateLabel:'Ngày đổ: {date}',before:'Trước',from:'Từ',deleteRow:'Xóa dòng',priceDiff:'Lệch bảng giá ({price})',litersCount:'{liters} lít trên {count} phiếu',litersOnly:'{liters} lít',historyFrom:'Từ {date}, đơn vị đồng/lít',currencyShort:'đ',nextAdjustment:'Kỳ tới dự kiến: {weekday} {date}, 15:00 (theo chu kỳ hằng tuần, chưa phải công bố).',chartAria:'Biểu đồ lịch sử giá các loại nhiên liệu',adjustmentAt:'Ngày điều chỉnh giá lúc {time}',previousMonth:'Tháng trước',nextMonth:'Tháng sau',adjustedDay:'Ngày {date} có điều chỉnh giá lúc {time}',chooseFuelTime:'Chọn thời điểm đổ dầu:',adjustmentLegend:'Ngày điều chỉnh giá (có chọn Trước/Từ giờ đổi giá)',beforeTime:'Trước {time}',fromTime:'Từ {time}',clearConfirm:'Xóa tất cả các dòng?',copied:'Đã sao chép, dán vào Excel',copyExcelAgain:'Sao chép sang Excel',copyBlocked:'Trình duyệt chặn sao chép. Bấm vào ô dưới, nhấn Ctrl+A rồi Ctrl+C để chép tay.',exportDate:'Ngày',exportFuel:'Loại dầu',exportLiters:'Số lít',exportUnitPrice:'Đơn giá',exportAmount:'Thành tiền',dataThrough:'Dữ liệu đến {date}.',reloadSuccess:'Đã tải lại dữ liệu mới nhất.',loading:'Đang tải…',loadError:'Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.',dataInvalid:'data.json không hợp lệ',fuelName1:'Dầu Điêzen 0,05S mức 2',fuelName2:'Dầu Điêzen 0,001S mức 5',fuelName3:'Xăng E10 RON 95-III',fuelName4:'Xăng E5 RON 92-II',fuelInvoice1:'Dầu Điêzen 0,05S Mức 2',fuelInvoice2:'Dầu Điêzen 0,001S Mức 5',fuelInvoice3:'Xăng E10 RON 95-III',fuelInvoice4:'Xăng E5 RON 92-II',weekdays:['T2','T3','T4','T5','T6','T7','CN'],months:['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12']},
- en:{mapTitle:'Map of 34 provinces/cities',mapHint:'Tap a province or city on the map to select it',mapMixed:'Both regions',mapLoading:'Building province map...',mapLoadFailed:'Map is unavailable. You can still choose from the list below.',mapDataNote:'Province and city names are written directly on the map. Tap a name or area to select it; mixed-region locations require a distribution-network choice.',provinceIndexTitle:'Can’t find it on the map? Enter an address',provinceIndexHint:'Enter an address that includes the province/city. Select a result below to confirm its price region.',provinceSearchPlaceholder:'e.g. 12 Nguyen Hue, Ho Chi Minh City',provinceAddressHelp:'Include the province/city name in the address. The app does not use GPS location.',appName:'Fuel Prices',splashTitle:'FUEL PRICES',splashSubtitle:'Check prices · Calculate costs · Price history',splashStatus:'Your tanker is taking you to fuel prices...',navPriceByDay:'Daily prices',navCalc:'Fuel cost calculator',navHistory:'Price history',petrolimexLink:'Petrolimex price list ↗',latestAdjustment:'Latest price adjustment',yourRegion:'Your price region',region1:'Region 1',region2:'Region 2',chooseProvince:'Choose province/city',locationTitle:'Choose refuelling location',locationSubtitle:'Determine Region 1 or Region 2 using Petrolimex classification',provinceLabel:'Province / city',provincePlaceholder:'Choose a province/city...',manualRegion:'Choose a region manually (no province)',zone1Group:'Region 1 throughout the province/city',zone2Group:'Region 2 throughout the province/city',mixedGroup:'Both Region 1 and Region 2 apply',distributionLabel:'Area / distribution network',distributionPlaceholder:'Choose applicable area...',otherAreaV1:'Other areas — Region 1',mixedAreaHelp:'The list identifies Region 2 by specific distribution networks; it does not classify the entire province as Region 2.',manualChooseLabel:'Choose price region',locationInitialHelp:'Choose a province/city to see the applicable price region.',islandNote:'Note: eligible islands in Vietnam are classified as Region 2.',locationSource:'Source: Petrolimex — Decision 573/PLX-QĐ-TGĐ dated 02 Jul 2026.',cancel:'Cancel',applyLocation:'Apply',closeLocation:'Close',selectLocationHelp:'Tap to choose a province/city and price region',currentRegion:'Currently using {region}',autoRegion:'Automatically set to {region}',chooseMixedArea:'Both regions apply in this province/city. Select the correct distribution network.',manualRegionHelp:'You are choosing a region manually, without linking it to a province/city.',region2System:'Region 2 network: {branch}',region1Other:'Other areas are classified as Region 1',locationApplied:'Location and price region updated.',sourceNote:'Petrolimex retail prices, not the Ministry of Industry and Trade base prices.',reload:'Reload data',settings:'SETTINGS',settingsLabel:'Setting',settingsTitle:'Settings',settingsSubtitle:'Customize appearance and language',preferences:'PREFERENCES',displayPreferences:'Display preferences',appearance:'Appearance',lightMode:'Light',darkMode:'Dark',closeSettings:'Close settings',language:'Language',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Light appearance',themeToDark:'Dark appearance',themeTooltipLight:'Switch to light mode',themeTooltipDark:'Switch to dark mode',mobileNav:'Mobile navigation',mobilePrice:'Prices',mobileCalc:'Calculator',mobileHistory:'History',previousDay:'Previous day',nextDay:'Next day',selectPriceDate:'Select price date',today:'Today',calcTitle:'Calculate fuel cost by volume',calcSubtitle:'Unit price is filled from the date, fuel type and refuelling time',addRow:'+ Add row',date:'Date',fuelType:'Fuel type',liters:'Litres',unitPrice:'Unit price',amount:'Amount',delete:'Delete',emptyPrompt:'Add each refuelling receipt to calculate the total cost.',addFirst:'+ Add the first row',totalFuelCost:'Total fuel cost',copyExcel:'Copy to Excel',shareResult:'Share result',shareTitle:'Share calculation result',shareDesc:'Create a summary image to send to others.',shareImage:'Share image',shareDownload:'Download PNG',shareCopyLink:'Copy link',shareClose:'Close',shareHint:'On your phone, tap Share image to open the system share sheet and choose Zalo, Messenger or another app. If sharing is unavailable, download the PNG and attach it manually.',shareNoRows:'Add at least one row with litres before sharing.',shareCopied:'Link copied.',shareDownloaded:'PNG image created. You can attach it to a message.',shareNativeDone:'Result sent to the sharing app.',shareCanvasAlt:'Fuel cost summary image',downloadCSV:'Download CSV',clearAll:'Clear all',historyTitle:'Price history',historyChartHint:'Tap a fuel type to show or hide its line on the chart.',currentPeriod:'Current period',changeVsPrevious:'Compared with previous period',appliedFrom:'Effective from',change:'Change',historyNote:'Select a date to view its price list. Values marked with ≈ and dashed chart lines are estimates.',chooseFuelDate:'Select refuelling date',oilPriceDate:'Fuel prices on {date}',priceSubtitle:'{weekday}, Petrolimex retail prices',firstDataPeriod:'First period in the data',decrease:'Down',increase:'Up',unchanged:'Unchanged',comparedTo:'compared with {date} ({price} VND)',estimated:'Estimated price',perLiter:'VND/L',priceAria:'{price} Vietnamese dong per litre',capFrom:'Price effective from {time} on {date}.',noPriceData:'No price data is available for this date.',adjustmentDay:'Adjustment day: the previous price applies until {time}; the new price starts at {time} (the table above shows the new price).',twoGradesDiff:' The two diesel grades differ by {amount} VND/L.',dateLabel:'Refuelling date: {date}',before:'Before',from:'From',deleteRow:'Delete row',priceDiff:'Different from price list ({price})',litersCount:'{liters} L across {count} receipts',litersOnly:'{liters} L',historyFrom:'From {date}, unit: VND/litre',currencyShort:'VND',nextAdjustment:'Next expected adjustment: {weekday}, {date} at 15:00 (based on the weekly cycle; not an official announcement).',chartAria:'Fuel price history chart',adjustmentAt:'Price adjustment at {time}',previousMonth:'Previous month',nextMonth:'Next month',adjustedDay:'Price adjustment on {date} at {time}',chooseFuelTime:'Choose refuelling time:',adjustmentLegend:'Price adjustment date (choose before or after the price change)',beforeTime:'Before {time}',fromTime:'From {time}',clearConfirm:'Delete all rows?',copied:'Copied. Paste into Excel.',copyExcelAgain:'Copy to Excel',copyBlocked:'Your browser blocked copying. Select the box below, press Ctrl+A, then Ctrl+C to copy manually.',exportDate:'Date',exportFuel:'Fuel type',exportLiters:'Litres',exportUnitPrice:'Unit price',exportAmount:'Amount',dataThrough:'Data through {date}.',reloadSuccess:'Latest data reloaded.',loading:'Loading…',loadError:'Could not load data.json (opening the file locally may be blocked by the browser). Using fallback data.',dataInvalid:'Invalid data.json',fuelName1:'Diesel 0.05S Grade 2',fuelName2:'Diesel 0.001S Grade 5',fuelName3:'E10 RON 95-III gasoline',fuelName4:'E5 RON 92-II gasoline',fuelInvoice1:'Diesel 0.05S Grade 2',fuelInvoice2:'Diesel 0.001S Grade 5',fuelInvoice3:'E10 RON 95-III gasoline',fuelInvoice4:'E5 RON 92-II gasoline',weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December']}
+ vi:{mapTitle:'Bản đồ 34 tỉnh/thành',mapHint:'Chạm vào một tỉnh/thành trên bản đồ để chọn',mapMixed:'Cả hai vùng',mapLoading:'Đang dựng sơ đồ tỉnh/thành...',mapLoadFailed:'Sơ đồ không hiển thị. Bạn vẫn có thể chọn bằng danh sách bên dưới.',mapDataNote:'Tên tỉnh/thành được ghi trực tiếp trên bản đồ. Chạm vào tên hoặc khu vực để chọn; địa bàn có hai vùng cần xác nhận thêm hệ thống phân phối.',provinceIndexTitle:'Không tìm thấy tỉnh trên bản đồ? Nhập địa chỉ',provinceIndexHint:'Nhập địa chỉ có tên tỉnh/thành. Chọn kết quả bên dưới để xác nhận vùng giá.',provinceSearchPlaceholder:'VD: 12 Nguyễn Huệ, TP. Hồ Chí Minh',provinceAddressHelp:'Địa chỉ cần có tên tỉnh/thành để xác định vùng giá. Ứng dụng không tự định vị.',appName:'Bảng giá dầu',splashTitle:'BẢNG GIÁ DẦU',splashSubtitle:'Tra cứu giá · Tính chi phí · Lịch sử',splashStatus:'Xe đang đưa bạn đến bảng giá dầu...',navPriceByDay:'Giá theo ngày',navCalc:'Tính tiền dầu',navHistory:'Lịch sử giá',navGuide:'Hướng dẫn sử dụng',navGroupMain:'TRA CỨU & TÍNH TOÁN',navGroupTools:'TIỆN ÍCH',petrolimexLink:'Bảng giá Petrolimex ↗',latestAdjustment:'Kỳ điều chỉnh gần nhất',yourRegion:'Vùng giá của bạn',region1:'Vùng 1',region2:'Vùng 2',chooseProvince:'Chọn tỉnh/thành phố',locationTitle:'Chọn địa bàn đổ dầu',locationSubtitle:'Xác định Vùng 1 hoặc Vùng 2 theo danh mục Petrolimex',provinceLabel:'Tỉnh / thành phố',provincePlaceholder:'Chọn tỉnh/thành phố...',manualRegion:'Tự chọn vùng (không chọn tỉnh/thành)',zone1Group:'Vùng 1 toàn địa bàn',zone2Group:'Vùng 2 toàn địa bàn',mixedGroup:'Có cả Vùng 1 và Vùng 2',distributionLabel:'Phạm vi / hệ thống phân phối',distributionPlaceholder:'Chọn phạm vi áp dụng...',otherAreaV1:'Địa bàn còn lại — Vùng 1',mixedAreaHelp:'Danh mục ghi nhận Vùng 2 theo hệ thống phân phối cụ thể; không mặc định toàn tỉnh là Vùng 2.',manualChooseLabel:'Chọn vùng giá',locationInitialHelp:'Chọn tỉnh/thành phố để xem vùng giá tương ứng.',islandNote:'Lưu ý: các đảo thuộc Việt Nam đủ điều kiện áp dụng giá Vùng 2.',locationSource:'Nguồn: Petrolimex — Quyết định 573/PLX-QĐ-TGĐ ngày 02/07/2026.',cancel:'Hủy',applyLocation:'Áp dụng',closeLocation:'Đóng',selectLocationHelp:'Chạm để chọn tỉnh/thành và vùng giá',currentRegion:'Đang áp dụng {region}',autoRegion:'Tự động áp dụng {region}',chooseMixedArea:'Tỉnh/thành này có cả Vùng 1 và Vùng 2. Hãy chọn đúng hệ thống phân phối.',manualRegionHelp:'Bạn đang tự chọn vùng giá, chưa gắn với tỉnh/thành cụ thể.',region2System:'Hệ thống Vùng 2: {branch}',region1Other:'Địa bàn còn lại áp dụng Vùng 1',locationApplied:'Đã cập nhật địa bàn và vùng giá.',sourceNote:'Giá bán lẻ Petrolimex, không phải giá cơ sở của Bộ Công Thương.',reload:'Tải lại dữ liệu',settings:'CÀI ĐẶT',settingsLabel:'Cài đặt',settingsTitle:'Cài đặt',settingsSubtitle:'Tùy chỉnh giao diện và ngôn ngữ',preferences:'TÙY CHỈNH',displayPreferences:'Tùy chọn hiển thị',appearance:'Giao diện',lightMode:'Sáng',darkMode:'Tối',closeSettings:'Đóng cài đặt',language:'Ngôn ngữ',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Giao diện sáng',themeToDark:'Giao diện tối',themeTooltipLight:'Chuyển sang nền sáng',themeTooltipDark:'Chuyển sang nền tối',mobileNav:'Điều hướng điện thoại',mobilePrice:'Giá',mobileCalc:'Tính tiền',mobileHistory:'Lịch sử',mobileGuide:'Hướng dẫn',guideTitle:'Hướng dẫn sử dụng ứng dụng',guideSubtitle:'Các bước nhanh để tra cứu giá và tính chi phí nhiên liệu.',guideStep1Title:'Chọn vùng giá',guideStep1Text:'Mở mục địa bàn, chọn tỉnh/thành và xã/phường nếu cần. Xác nhận đúng hệ thống phân phối để ứng dụng áp dụng Vùng 1 hoặc Vùng 2.',guideStep2Title:'Tra cứu giá theo ngày',guideStep2Text:'Vào Giá theo ngày, chọn ngày cần xem bằng lịch hoặc nút chuyển ngày. Giá hiển thị theo vùng đã chọn và dữ liệu Petrolimex.',guideStep3Title:'Tính chi phí nhiên liệu',guideStep3Text:'Mở Tính tiền dầu, thêm dòng cho từng phiếu đổ, nhập ngày, loại nhiên liệu và số lít. Đơn giá và thành tiền được tính tự động; có thể thêm nhiều phiếu.',guideStep4Title:'Xuất và chia sẻ kết quả',guideStep4Text:'Xem tổng tiền, sao chép dữ liệu sang Excel, tải CSV hoặc tạo ảnh tóm tắt để chia sẻ kết quả tính toán.',guideStep5Title:'Xem lịch sử giá',guideStep5Text:'Mở Lịch sử giá để xem biểu đồ và bảng theo từng kỳ. Chạm tên nhiên liệu để bật hoặc tắt đường giá; chọn ngày để xem lại bảng giá.',guideStep6Title:'Cập nhật và tùy chỉnh',guideStep6Text:'Dữ liệu được ứng dụng tự tải lại. Khi muốn kiểm tra ngay, bấm Tải lại dữ liệu. Trong Cài đặt, bạn có thể đổi giao diện sáng/tối và ngôn ngữ.',guideNote:'Lưu ý: hãy kiểm tra đúng ngày đổ và vùng giá trước khi dùng đơn giá để đối chiếu chi phí.',previousDay:'Ngày trước',nextDay:'Ngày sau',selectPriceDate:'Chọn ngày xem giá',today:'Về hôm nay',calcTitle:'Tính tiền nhiên liệu theo số lít',calcSubtitle:'Đơn giá tự lấy theo ngày, loại dầu và giờ đổ',addRow:'+ Thêm dòng',date:'Ngày đổ',fuelType:'Loại nhiên liệu',liters:'Số lít',unitPrice:'Đơn giá',amount:'Thành tiền',delete:'Xóa',emptyPrompt:'Nhập từng phiếu đổ dầu để tính tổng tiền.',addFirst:'+ Thêm dòng đầu tiên',totalFuelCost:'Tổng tiền nhiên liệu',copyExcel:'Sao chép sang Excel',shareResult:'Chia sẻ kết quả',shareTitle:'Chia sẻ kết quả tính toán',shareDesc:'Tạo ảnh tóm tắt để gửi cho người khác.',shareImage:'Chia sẻ ảnh',shareDownload:'Tải ảnh PNG',shareCopyLink:'Sao chép liên kết',shareClose:'Đóng',shareHint:'Trên điện thoại, bấm Chia sẻ ảnh để mở bảng chia sẻ của thiết bị và chọn Zalo, Messenger hoặc ứng dụng khác. Nếu trình duyệt không hỗ trợ, hãy tải ảnh PNG rồi gửi thủ công.',shareNoRows:'Hãy nhập ít nhất một dòng có số lít để chia sẻ kết quả.',shareCopied:'Đã sao chép liên kết.',shareDownloaded:'Đã tạo ảnh PNG. Bạn có thể đính kèm ảnh khi gửi tin nhắn.',shareNativeDone:'Đã gửi kết quả đến ứng dụng chia sẻ.',shareCanvasAlt:'Ảnh tóm tắt chi phí nhiên liệu',downloadCSV:'Tải file CSV',clearAll:'Xóa tất cả',historyTitle:'Lịch sử giá',historyChartHint:'Chạm vào loại nhiên liệu để bật/tắt đường giá trên biểu đồ.',currentPeriod:'Đang áp dụng',changeVsPrevious:'So với kỳ trước',appliedFrom:'Áp dụng từ',change:'Thay đổi',historyNote:'Bấm vào một ngày để xem lại bảng giá ngày đó. Số có dấu ≈ và nét đứt trên biểu đồ là giá ước tính.',chooseFuelDate:'Chọn ngày đổ',oilPriceDate:'Giá dầu ngày {date}',priceSubtitle:'{weekday}, giá bán lẻ Petrolimex',firstDataPeriod:'Kỳ đầu của dữ liệu',decrease:'Giảm',increase:'Tăng',unchanged:'Không đổi',comparedTo:'so với giá từ {date} ({price} đ)',estimated:'Giá ước tính',perLiter:'đ/lít',priceAria:'{price} đồng một lít',capFrom:'Giá áp dụng từ {time} ngày {date}.',noPriceData:'Chưa có dữ liệu giá cho ngày này.',adjustmentDay:'Ngày điều chỉnh: giá cũ còn áp dụng đến {time}, giá mới từ {time} (bảng trên là giá mới).',twoGradesDiff:' Hai loại dầu diesel chênh nhau {amount} đ/lít.',dateLabel:'Ngày đổ: {date}',before:'Trước',from:'Từ',deleteRow:'Xóa dòng',priceDiff:'Lệch bảng giá ({price})',litersCount:'{liters} lít trên {count} phiếu',litersOnly:'{liters} lít',historyFrom:'Từ {date}, đơn vị đồng/lít',currencyShort:'đ',nextAdjustment:'Kỳ tới dự kiến: {weekday} {date}, 15:00 (theo chu kỳ hằng tuần, chưa phải công bố).',chartAria:'Biểu đồ lịch sử giá các loại nhiên liệu',adjustmentAt:'Ngày điều chỉnh giá lúc {time}',previousMonth:'Tháng trước',nextMonth:'Tháng sau',adjustedDay:'Ngày {date} có điều chỉnh giá lúc {time}',chooseFuelTime:'Chọn thời điểm đổ dầu:',adjustmentLegend:'Ngày điều chỉnh giá (có chọn Trước/Từ giờ đổi giá)',beforeTime:'Trước {time}',fromTime:'Từ {time}',clearConfirm:'Xóa tất cả các dòng?',copied:'Đã sao chép, dán vào Excel',copyExcelAgain:'Sao chép sang Excel',copyBlocked:'Trình duyệt chặn sao chép. Bấm vào ô dưới, nhấn Ctrl+A rồi Ctrl+C để chép tay.',exportDate:'Ngày',exportFuel:'Loại dầu',exportLiters:'Số lít',exportUnitPrice:'Đơn giá',exportAmount:'Thành tiền',dataThrough:'Dữ liệu đến {date}.',reloadSuccess:'Đã tải lại dữ liệu mới nhất.',loading:'Đang tải…',loadError:'Không tải được data.json (mở file trực tiếp từ máy thì trình duyệt chặn). Đang dùng dữ liệu dự phòng.',dataInvalid:'data.json không hợp lệ',fuelName1:'Dầu Điêzen 0,05S mức 2',fuelName2:'Dầu Điêzen 0,001S mức 5',fuelName3:'Xăng E10 RON 95-III',fuelName4:'Xăng E5 RON 92-II',fuelInvoice1:'Dầu Điêzen 0,05S Mức 2',fuelInvoice2:'Dầu Điêzen 0,001S Mức 5',fuelInvoice3:'Xăng E10 RON 95-III',fuelInvoice4:'Xăng E5 RON 92-II',weekdays:['T2','T3','T4','T5','T6','T7','CN'],months:['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12']},
+ en:{mapTitle:'Map of 34 provinces/cities',mapHint:'Tap a province or city on the map to select it',mapMixed:'Both regions',mapLoading:'Building province map...',mapLoadFailed:'Map is unavailable. You can still choose from the list below.',mapDataNote:'Province and city names are written directly on the map. Tap a name or area to select it; mixed-region locations require a distribution-network choice.',provinceIndexTitle:'Can’t find it on the map? Enter an address',provinceIndexHint:'Enter an address that includes the province/city. Select a result below to confirm its price region.',provinceSearchPlaceholder:'e.g. 12 Nguyen Hue, Ho Chi Minh City',provinceAddressHelp:'Include the province/city name in the address. The app does not use GPS location.',appName:'Fuel Prices',splashTitle:'FUEL PRICES',splashSubtitle:'Check prices · Calculate costs · Price history',splashStatus:'Your tanker is taking you to fuel prices...',navPriceByDay:'Daily prices',navCalc:'Fuel cost calculator',navHistory:'Price history',navGuide:'User guide',navGroupMain:'LOOK UP & CALCULATE',navGroupTools:'TOOLS',petrolimexLink:'Petrolimex price list ↗',latestAdjustment:'Latest price adjustment',yourRegion:'Your price region',region1:'Region 1',region2:'Region 2',chooseProvince:'Choose province/city',locationTitle:'Choose refuelling location',locationSubtitle:'Determine Region 1 or Region 2 using Petrolimex classification',provinceLabel:'Province / city',provincePlaceholder:'Choose a province/city...',manualRegion:'Choose a region manually (no province)',zone1Group:'Region 1 throughout the province/city',zone2Group:'Region 2 throughout the province/city',mixedGroup:'Both Region 1 and Region 2 apply',distributionLabel:'Area / distribution network',distributionPlaceholder:'Choose applicable area...',otherAreaV1:'Other areas — Region 1',mixedAreaHelp:'The list identifies Region 2 by specific distribution networks; it does not classify the entire province as Region 2.',manualChooseLabel:'Choose price region',locationInitialHelp:'Choose a province/city to see the applicable price region.',islandNote:'Note: eligible islands in Vietnam are classified as Region 2.',locationSource:'Source: Petrolimex — Decision 573/PLX-QĐ-TGĐ dated 02 Jul 2026.',cancel:'Cancel',applyLocation:'Apply',closeLocation:'Close',selectLocationHelp:'Tap to choose a province/city and price region',currentRegion:'Currently using {region}',autoRegion:'Automatically set to {region}',chooseMixedArea:'Both regions apply in this province/city. Select the correct distribution network.',manualRegionHelp:'You are choosing a region manually, without linking it to a province/city.',region2System:'Region 2 network: {branch}',region1Other:'Other areas are classified as Region 1',locationApplied:'Location and price region updated.',sourceNote:'Petrolimex retail prices, not the Ministry of Industry and Trade base prices.',reload:'Reload data',settings:'SETTINGS',settingsLabel:'Setting',settingsTitle:'Settings',settingsSubtitle:'Customize appearance and language',preferences:'PREFERENCES',displayPreferences:'Display preferences',appearance:'Appearance',lightMode:'Light',darkMode:'Dark',closeSettings:'Close settings',language:'Language',vietnamese:'Tiếng Việt',english:'English',themeToLight:'Light appearance',themeToDark:'Dark appearance',themeTooltipLight:'Switch to light mode',themeTooltipDark:'Switch to dark mode',mobileNav:'Mobile navigation',mobilePrice:'Prices',mobileCalc:'Calculator',mobileHistory:'History',mobileGuide:'Guide',guideTitle:'How to use the app',guideSubtitle:'Quick steps to look up fuel prices and calculate fuel costs.',guideStep1Title:'Choose your price region',guideStep1Text:'Open the location selector and choose a province/city and, if needed, a commune or ward. Confirm the applicable distribution network so the app uses Region 1 or Region 2.',guideStep2Title:'Look up prices by date',guideStep2Text:'Open Daily prices and choose a date with the date picker or previous/next buttons. Prices follow your selected region and the available Petrolimex data.',guideStep3Title:'Calculate fuel costs',guideStep3Text:'Open the fuel cost calculator and add a row for each refuelling receipt. Enter the date, fuel type and litres; unit price and amount are calculated automatically.',guideStep4Title:'Export and share results',guideStep4Text:'Review the total, copy the data to Excel, download a CSV file or create a summary image to share the calculation.',guideStep5Title:'Review price history',guideStep5Text:'Open Price history to view the chart and period table. Tap a fuel name to show or hide its line, or select a date to review that price list.',guideStep6Title:'Refresh and customize',guideStep6Text:'The app refreshes its data automatically. To check immediately, tap Reload data. In Settings, switch between light/dark appearance and languages.',guideNote:'Tip: confirm the refuelling date and price region before using a unit price to reconcile costs.',previousDay:'Previous day',nextDay:'Next day',selectPriceDate:'Select price date',today:'Today',calcTitle:'Calculate fuel cost by volume',calcSubtitle:'Unit price is filled from the date, fuel type and refuelling time',addRow:'+ Add row',date:'Date',fuelType:'Fuel type',liters:'Litres',unitPrice:'Unit price',amount:'Amount',delete:'Delete',emptyPrompt:'Add each refuelling receipt to calculate the total cost.',addFirst:'+ Add the first row',totalFuelCost:'Total fuel cost',copyExcel:'Copy to Excel',shareResult:'Share result',shareTitle:'Share calculation result',shareDesc:'Create a summary image to send to others.',shareImage:'Share image',shareDownload:'Download PNG',shareCopyLink:'Copy link',shareClose:'Close',shareHint:'On your phone, tap Share image to open the system share sheet and choose Zalo, Messenger or another app. If sharing is unavailable, download the PNG and attach it manually.',shareNoRows:'Add at least one row with litres before sharing.',shareCopied:'Link copied.',shareDownloaded:'PNG image created. You can attach it to a message.',shareNativeDone:'Result sent to the sharing app.',shareCanvasAlt:'Fuel cost summary image',downloadCSV:'Download CSV',clearAll:'Clear all',historyTitle:'Price history',historyChartHint:'Tap a fuel type to show or hide its line on the chart.',currentPeriod:'Current period',changeVsPrevious:'Compared with previous period',appliedFrom:'Effective from',change:'Change',historyNote:'Select a date to view its price list. Values marked with ≈ and dashed chart lines are estimates.',chooseFuelDate:'Select refuelling date',oilPriceDate:'Fuel prices on {date}',priceSubtitle:'{weekday}, Petrolimex retail prices',firstDataPeriod:'First period in the data',decrease:'Down',increase:'Up',unchanged:'Unchanged',comparedTo:'compared with {date} ({price} VND)',estimated:'Estimated price',perLiter:'VND/L',priceAria:'{price} Vietnamese dong per litre',capFrom:'Price effective from {time} on {date}.',noPriceData:'No price data is available for this date.',adjustmentDay:'Adjustment day: the previous price applies until {time}; the new price starts at {time} (the table above shows the new price).',twoGradesDiff:' The two diesel grades differ by {amount} VND/L.',dateLabel:'Refuelling date: {date}',before:'Before',from:'From',deleteRow:'Delete row',priceDiff:'Different from price list ({price})',litersCount:'{liters} L across {count} receipts',litersOnly:'{liters} L',historyFrom:'From {date}, unit: VND/litre',currencyShort:'VND',nextAdjustment:'Next expected adjustment: {weekday}, {date} at 15:00 (based on the weekly cycle; not an official announcement).',chartAria:'Fuel price history chart',adjustmentAt:'Price adjustment at {time}',previousMonth:'Previous month',nextMonth:'Next month',adjustedDay:'Price adjustment on {date} at {time}',chooseFuelTime:'Choose refuelling time:',adjustmentLegend:'Price adjustment date (choose before or after the price change)',beforeTime:'Before {time}',fromTime:'From {time}',clearConfirm:'Delete all rows?',copied:'Copied. Paste into Excel.',copyExcelAgain:'Copy to Excel',copyBlocked:'Your browser blocked copying. Select the box below, press Ctrl+A, then Ctrl+C to copy manually.',exportDate:'Date',exportFuel:'Fuel type',exportLiters:'Litres',exportUnitPrice:'Unit price',exportAmount:'Amount',dataThrough:'Data through {date}.',reloadSuccess:'Latest data reloaded.',loading:'Loading…',loadError:'Could not load data.json (opening the file locally may be blocked by the browser). Using fallback data.',dataInvalid:'Invalid data.json',fuelName1:'Diesel 0.05S Grade 2',fuelName2:'Diesel 0.001S Grade 5',fuelName3:'E10 RON 95-III gasoline',fuelName4:'E5 RON 92-II gasoline',fuelInvoice1:'Diesel 0.05S Grade 2',fuelInvoice2:'Diesel 0.001S Grade 5',fuelInvoice3:'E10 RON 95-III gasoline',fuelInvoice4:'E5 RON 92-II gasoline',weekdays:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December']}
 };
 let lang='vi';try{lang=localStorage.getItem('oilLanguage')==='en'?'en':'vi'}catch(e){}
 const t=(key,vars={})=>{let value=(I18N[lang]&&I18N[lang][key])??I18N.vi[key]??key;for(const [k,v] of Object.entries(vars))value=value.replaceAll('{'+k+'}',String(v));return value;};
@@ -3787,7 +3823,7 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
     top:5px;
     bottom:5px;
     left:5px;
-    width:calc((100% - 10px)/4);
+    width:calc((100% - 10px)/5);
     border-radius:999px;
     background:var(--mg);
     box-shadow:0 3px 12px rgba(35,22,14,.13), inset 0 1px 0 rgba(255,255,255,.45);
@@ -3798,6 +3834,7 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
   .mobile-nav:has(> button:nth-child(2).on)::before{transform:translateX(100%)}
   .mobile-nav:has(> button:nth-child(3).on)::before{transform:translateX(200%)}
   .mobile-nav:has(> button:nth-child(4).on)::before{transform:translateX(300%)}
+  .mobile-nav:has(> button:nth-child(5).on)::before{transform:translateX(400%)}
   .mobile-nav button{
     position:relative;
     z-index:1;
@@ -4168,4 +4205,151 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
     animation-duration: 4.35s !important;
   }
 }
+</style>
+
+<style id="desktop-refinery-road-and-tanker-clearance-v2">
+/* Desktop splash: compress the refinery scene vertically so the asphalt sits
+   higher in frame, then lift the tanker by the same amount to keep tyre contact.
+   The bottom colour continues the asphalt instead of exposing an empty strip. */
+@media (min-width: 768px) {
+  .launch-splash .drive-scene {
+    background-size: 100% 96% !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-color: #49362e !important;
+  }
+  .launch-splash .truck-runner {
+    bottom: calc(5% + clamp(12px, 4vh, 24px) + clamp(18px, 3vh, 26px)) !important;
+  }
+}
+</style>
+
+<style id="splash-brand-trim-white-padding">
+/* Trim excess white space around the splash brand card while keeping the text legible. */
+.launch-splash .splash-head {
+  min-height: 0 !important;
+  padding: 6px 12px !important;
+  gap: 9px !important;
+  box-sizing: border-box !important;
+}
+.launch-splash .splash-mark {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+}
+.launch-splash .splash-title {
+  line-height: 1.02 !important;
+}
+.launch-splash .splash-subtitle {
+  margin-top: 3px !important;
+  line-height: 1.12 !important;
+}
+@media (min-width: 768px) {
+  .launch-splash .splash-head {
+    min-height: 0 !important;
+    padding: 6px 12px !important;
+  }
+  .launch-splash .splash-mark {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+@media (max-width: 767px) {
+  .launch-splash .splash-head {
+    padding: 5px 10px !important;
+    gap: 8px !important;
+  }
+  .launch-splash .splash-mark {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+  }
+  .launch-splash .splash-title {
+    font-size: clamp(18px, 5.4vw, 24px) !important;
+  }
+  .launch-splash .splash-subtitle {
+    font-size: clamp(9px, 2.35vw, 10px) !important;
+    margin-top: 2px !important;
+  }
+}
+</style>
+
+<style id="sidebar-location-icon-unified">
+/* Đồng bộ icon định vị với các icon điều hướng: bỏ nền màu riêng quanh icon. */
+.side .location-pin,
+html[data-theme="dark"] .side .location-pin{
+  background:transparent !important;
+  color:var(--ink2) !important;
+  border-radius:0;
+  width:22px;
+  height:22px;
+}
+.side .location-pin svg{
+  width:20px;
+  height:20px;
+  stroke:currentColor;
+  stroke-width:1.9;
+}
+.side .location-trigger:hover .location-pin{
+  color:var(--e7) !important;
+}
+</style>
+
+<style id="sidebar-location-no-button-frame">
+/* Nút chọn vùng giá dùng cùng kiểu phẳng với các mục điều hướng; bỏ khung riêng. */
+.side .set .location-trigger,
+html[data-theme="dark"] .side .set .location-trigger{
+  border:0 !important;
+  outline:0;
+  box-shadow:none !important;
+  background:transparent !important;
+  border-radius:8px !important;
+  padding:7px 9px !important;
+  min-height:36px !important;
+  height:auto !important;
+  gap:8px !important;
+  color:var(--ink2) !important;
+}
+.side .set .location-trigger:hover,
+.side .set .location-trigger:focus-visible,
+html[data-theme="dark"] .side .set .location-trigger:hover,
+html[data-theme="dark"] .side .set .location-trigger:focus-visible{
+  background:var(--e50) !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.side .set .location-pin,
+html[data-theme="dark"] .side .set .location-pin{
+  width:20px !important;
+  height:20px !important;
+  min-width:20px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:var(--ink2) !important;
+}
+.side .set .location-pin svg{width:18px !important;height:18px !important}
+.side .set .location-trigger:hover .location-pin,
+.side .set .location-trigger:focus-visible .location-pin{color:var(--e7) !important}
+.side.collapsed .set .location-trigger,
+html[data-theme="dark"] .side.collapsed .set .location-trigger{
+  width:40px !important;
+  min-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.side.collapsed .set .location-trigger:hover,
+.side.collapsed .set .location-trigger:focus-visible{
+  background:var(--e50) !important;
+  border:0 !important;
+}
+.side.collapsed .set .location-pin{width:22px !important;height:22px !important}
+.side.collapsed .set .location-pin svg{width:20px !important;height:20px !important}
 </style>
