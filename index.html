@@ -75,6 +75,43 @@ html[data-theme="dark"] .settings-gear[aria-expanded="true"]{background:#493023;
 .side.collapsed .settings-launcher{justify-content:center;padding-top:10px}
 .side.collapsed .settings-gear{width:42px;justify-content:center;padding:0}
 .side.collapsed .settings-gear span{display:none}
+/* Contact launcher and popup */
+.contact-launcher{display:flex;align-items:center;margin-top:0}
+.contact-button{width:100%;min-height:42px;display:flex;align-items:center;gap:12px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:var(--ink2);font-weight:700;text-align:left;transition:background .18s ease,color .18s ease}
+.contact-button svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.contact-button span{font-size:14px;line-height:20px}
+.contact-button:hover,.contact-button[aria-expanded="true"]{background:var(--e50);color:var(--e7)}
+html[data-theme="dark"] .contact-button:hover,html[data-theme="dark"] .contact-button[aria-expanded="true"]{background:#493023;color:#FFC27B}
+.side.collapsed .contact-launcher{justify-content:center}
+.side.collapsed .contact-button{width:42px;justify-content:center;padding:0}
+.side.collapsed .contact-button span{display:none}
+.contact-scrim{position:fixed;inset:0;z-index:11992;background:transparent}
+.contact-scrim[hidden],.contact-popover[hidden]{display:none!important}
+.contact-popover{position:fixed;z-index:11993;width:min(300px,calc(100vw - 24px));padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:#242321;color:#F4F1ED;box-shadow:0 18px 54px rgba(0,0,0,.34);animation:settingsPopIn .18s cubic-bezier(.2,.85,.25,1) both}
+.contact-head{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 12px;border-bottom:1px solid #3B3936}
+.contact-heading{display:flex;align-items:center;gap:10px}
+.contact-heading-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#493023;color:#FFC27B}
+.contact-heading-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.contact-head h2{margin:0;color:#FFF9F2;font-size:16px;line-height:21px;font-weight:900}
+.contact-head p{margin:2px 0 0;color:#A9A49E;font-size:11px;line-height:15px}
+.contact-close{width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:#BDB8B1;display:grid;place-items:center}
+.contact-close:hover{background:#393734;color:#fff}
+.contact-items{display:grid;gap:5px;padding-top:10px}
+.contact-item{min-height:54px;display:flex;align-items:center;gap:11px;padding:7px 9px;border:0;border-radius:10px;background:transparent;color:#EEEAE5;text-decoration:none;text-align:left;transition:background .15s ease}
+.contact-item:hover{background:#34322F}
+.contact-item-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;color:#FFC27B}
+.contact-item-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
+.contact-item-copy b{font-size:13px;line-height:18px;color:#F1EEEA}
+.contact-item-copy small{font-size:11px;line-height:15px;color:#A9A49E}
+.contact-item-status{font-size:10px;color:#A9A49E;white-space:nowrap}
+html[data-theme="light"] .contact-popover{background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .contact-head{border-bottom-color:var(--line)}
+html[data-theme="light"] .contact-head h2,html[data-theme="light"] .contact-item-copy b{color:var(--ink)}
+html[data-theme="light"] .contact-head p,html[data-theme="light"] .contact-item-copy small,html[data-theme="light"] .contact-item-status{color:var(--ink3)}
+html[data-theme="light"] .contact-close{color:var(--ink2)}
+html[data-theme="light"] .contact-close:hover,html[data-theme="light"] .contact-item:hover{background:var(--sub)}
+@media(max-width:767px){.side .contact-launcher{margin:0;padding:0;flex:none}.side .contact-button{width:40px;height:40px;min-height:40px;justify-content:center;padding:0;border:1px solid var(--line);background:var(--sub)}.side .contact-button span{display:none}.contact-popover{max-height:calc(100vh - 90px);overflow:auto}}
 .settings-scrim{position:fixed;inset:0;z-index:11990;background:transparent}
 .settings-scrim[hidden],.settings-popover[hidden]{display:none!important}
 .settings-popover{position:fixed;z-index:11991;width:min(312px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 24px));overflow:auto;padding:12px;border:1px solid rgba(255,255,255,.075);border-radius:19px;background:#242321;color:#F4F1ED;box-shadow:0 18px 54px rgba(0,0,0,.34);transform-origin:bottom left;animation:settingsPopIn .18s cubic-bezier(.2,.85,.25,1) both;scrollbar-width:thin;scrollbar-color:#514d48 transparent}
@@ -1868,7 +1905,28 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
     <span data-i18n="settingsLabel">Cài đặt</span>
    </button>
   </div>
+  <div class="contact-launcher">
+   <button type="button" class="contact-button" id="contactButton" aria-label="Contact" aria-expanded="false" aria-controls="contactPopover" title="Contact" data-tooltip="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+    <span>Contact</span>
+   </button>
+  </div>
  </aside>
+ <div class="contact-scrim" id="contactScrim" hidden></div>
+ <section class="contact-popover" id="contactPopover" role="dialog" aria-modal="false" aria-labelledby="contactPopoverTitle" hidden>
+  <div class="contact-head">
+   <div class="contact-heading">
+    <span class="contact-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
+    <div><h2 id="contactPopoverTitle">Contact</h2><p>Thông tin liên hệ</p></div>
+   </div>
+   <button type="button" class="contact-close" id="contactClose" aria-label="Đóng"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="contact-items">
+   <a class="contact-item" id="contactPhone" href="#" aria-disabled="true"><span class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.6 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9z"/></svg></span><span class="contact-item-copy"><b>Phone</b><small id="contactPhoneText">Chưa cập nhật số điện thoại</small></span><span class="contact-item-status">Call</span></a>
+   <a class="contact-item" id="contactEmail" href="#" aria-disabled="true"><span class="contact-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span><span class="contact-item-copy"><b>Email</b><small id="contactEmailText">Chưa cập nhật địa chỉ email</small></span><span class="contact-item-status">Email</span></a>
+   <a class="contact-item" id="contactZalo" href="#" aria-disabled="true"><span class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.2-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 9h4l-4 5h4m2-5v5m0-5h3"/></svg></span><span class="contact-item-copy"><b>Zalo</b><small id="contactZaloText">Chưa cập nhật liên kết Zalo</small></span><span class="contact-item-status">Chat</span></a>
+  </div>
+ </section>
  <div class="location-overlay" id="locationOverlay" hidden>
   <section class="location-dialog" role="dialog" aria-modal="true" aria-labelledby="locationDialogTitle">
    <div class="location-dialog-body">
@@ -2443,6 +2501,53 @@ sideToggle.addEventListener('click',()=>setSidebarCollapsed(!sidePanel.classList
    settingsPopover.hidden=true;settingsScrim.hidden=true;settingsGear.setAttribute('aria-expanded','false');
    settingsGear.focus({preventScroll:true});
  }
+ /* ---- Contact popup: cập nhật 3 thông tin bên dưới khi có dữ liệu thật ---- */
+ const contactButton=$('contactButton'),contactPopover=$('contactPopover'),contactScrim=$('contactScrim'),contactClose=$('contactClose');
+ // Điền thông tin liên hệ tại đây; để trống thì mục tương ứng hiển thị trạng thái chưa cập nhật.
+ const CONTACT_DETAILS={phone:'',email:'',zalo:''};
+ function setupContactLinks(){
+   const items=[
+    ['phone','contactPhone','contactPhoneText',v=>'tel:'+v,'Chưa cập nhật số điện thoại'],
+    ['email','contactEmail','contactEmailText',v=>'mailto:'+v,'Chưa cập nhật địa chỉ email'],
+    ['zalo','contactZalo','contactZaloText',v=>/^https?:\/\//i.test(v)?v:'https://zalo.me/'+v,'Chưa cập nhật liên kết Zalo']
+   ];
+   items.forEach(([key,id,textId,makeUrl,empty])=>{
+    const el=$(id),value=String(CONTACT_DETAILS[key]||'').trim();
+    $(textId).textContent=value||empty;
+    if(value){el.href=makeUrl(value);el.removeAttribute('aria-disabled');if(key==='zalo')el.target='_blank',el.rel='noopener noreferrer';}
+    else{el.href='#';el.setAttribute('aria-disabled','true');el.addEventListener('click',e=>e.preventDefault());}
+   });
+ }
+ function positionContactPopover(){
+   if(contactPopover.hidden)return;
+   const r=contactButton.getBoundingClientRect(),w=contactPopover.offsetWidth,h=contactPopover.offsetHeight;
+   let left,top;
+   if(window.matchMedia('(max-width:767px)').matches){
+    left=Math.max(12,Math.min(window.innerWidth-w-12,r.left));
+    top=Math.max(12,Math.min(window.innerHeight-h-88,r.bottom+9));
+   }else{
+    left=Math.max(12,Math.min(window.innerWidth-w-12,sidePanel.getBoundingClientRect().right-12));
+    top=Math.max(12,Math.min(window.innerHeight-h-12,r.bottom-h+8));
+   }
+   contactPopover.style.left=Math.round(left)+'px';contactPopover.style.top=Math.round(top)+'px';
+ }
+ function openContact(){
+   if(!settingsPopover.hidden)closeSettings();
+   contactPopover.hidden=false;contactScrim.hidden=false;contactButton.setAttribute('aria-expanded','true');
+   positionContactPopover();requestAnimationFrame(()=>{positionContactPopover();contactClose.focus({preventScroll:true});});
+ }
+ function closeContact(returnFocus=true){
+   if(contactPopover.hidden)return;
+   contactPopover.hidden=true;contactScrim.hidden=true;contactButton.setAttribute('aria-expanded','false');
+   if(returnFocus)contactButton.focus({preventScroll:true});
+ }
+ setupContactLinks();
+ contactButton.addEventListener('click',()=>contactPopover.hidden?openContact():closeContact());
+ contactClose.addEventListener('click',()=>closeContact());
+ contactScrim.addEventListener('click',()=>closeContact());
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!contactPopover.hidden)closeContact();});
+ window.addEventListener('resize',positionContactPopover);
+ window.addEventListener('scroll',()=>{if(!contactPopover.hidden)positionContactPopover();},true);
  /* ---- chọn tỉnh/thành và xác định vùng giá theo danh mục Petrolimex ---- */
  const locationOverlay=$('locationOverlay'),locationOpen=$('locationOpen'),locationClose=$('locationClose'),locationCancel=$('locationCancel'),locationApply=$('locationApply');
  const locationUseGps=$('locationUseGps'),locationGpsButtonText=$('locationGpsButtonText'),locationGpsStatus=$('locationGpsStatus'),locationGpsPrivacy=$('locationGpsPrivacy');
