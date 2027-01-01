@@ -3218,6 +3218,48 @@ body:has(#launchSplash) {
 }
 </style>
 
+
+<style id="mobile-portrait-people-balance-v1">
+/* Phone portrait only: balance the two worker overlays without touching the
+   refinery artwork, tanker, smoke, splash timing, or desktop composition. */
+@media (max-width: 767px) and (orientation: portrait) and (hover: none) and (pointer: coarse) {
+  /* Rooftop inspector: retain the exact roof-foot baseline, reduce the
+     oversize figure and preserve the original full-body image ratio. */
+  #launchSplash .drive-scene > .tank-inspector {
+    left: 12% !important;
+    height: clamp(70px, 9.5vh, 82px) !important;
+    width: clamp(22px, 3.1vh, 27px) !important;
+    top: calc(58.5% - clamp(70px, 9.5vh, 82px)) !important;
+    z-index: 7 !important;
+  }
+  #launchSplash .drive-scene > .tank-inspector img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+
+  /* Stair worker: slightly enlarge the fixed pose box while keeping the
+     boot baseline on the same stair tread. Every gait frame uses one box. */
+  #launchSplash .drive-scene > .stair-climber {
+    left: 5.5% !important;
+    width: 36px !important;
+    height: 66px !important;
+    top: calc(67% - 66px - 16px) !important;
+    transform-origin: 50% 93% !important;
+    overflow: visible !important;
+  }
+  #launchSplash .stair-climber .climber-pose {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
