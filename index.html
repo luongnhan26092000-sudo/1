@@ -2925,6 +2925,32 @@ html[data-theme="dark"] .side.collapsed .set .location-trigger{
   transform: none !important;
 }
 </style>
+
+<style id="splash-no-scrollbars-full-road-v1">
+/* Lock document scrolling only while the launch screen is present.
+   Once the splash is removed, the main app regains its normal scrolling. */
+html:has(#launchSplash),
+body:has(#launchSplash) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* The splash itself always fills the visible browser window without its own bars. */
+.launch-splash {
+  position: fixed !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+}
+
+/* The source artwork already contains the asphalt to its lower edge.
+   Stretch it over the complete scene box so no blank strip/background band remains. */
+.launch-splash .drive-scene {
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+</style>
+
 </head>
 <body>
 
