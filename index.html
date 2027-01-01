@@ -4165,6 +4165,86 @@ html[data-theme="dark"] .share-status{color:#8DD9AC}
 }
 </style>
 
+<style id="climber-step-stagger-v10">
+/*
+  Stair gait v10:
+  Hold the poses with a visible difference in boot height for longer.
+  Pose 1: trailing foot remains on the lower tread while the leading foot is higher.
+  Pose 4: opposite-leg transition. Poses 2/3 are brief weight-transfer frames.
+  Keep the worker's body upright; only move it a short distance up the stair.
+*/
+.launch-splash .stair-climber .climber-pose {
+  animation-duration: 2.35s !important;
+  animation-delay: .12s !important;
+  animation-timing-function: steps(1, end) !important;
+  animation-fill-mode: both !important;
+}
+.launch-splash .stair-climber .climber-pose-1 {
+  animation-name: climberPoseLowTrailingV10 !important;
+}
+.launch-splash .stair-climber .climber-pose-2 {
+  animation-name: climberPoseWeightShiftV10 !important;
+}
+.launch-splash .stair-climber .climber-pose-3 {
+  animation-name: climberPoseLiftV10 !important;
+}
+.launch-splash .stair-climber .climber-pose-4 {
+  animation-name: climberPosePlantV10 !important;
+}
+@keyframes climberPoseLowTrailingV10 {
+  0%, 27.99%, 82%, 100% { opacity: 1; }
+  28%, 81.99% { opacity: 0; }
+}
+@keyframes climberPoseWeightShiftV10 {
+  0%, 27.99%, 40%, 100% { opacity: 0; }
+  28%, 39.99% { opacity: 1; }
+}
+@keyframes climberPoseLiftV10 {
+  0%, 39.99%, 58%, 100% { opacity: 0; }
+  40%, 57.99% { opacity: 1; }
+}
+@keyframes climberPosePlantV10 {
+  0%, 57.99%, 82%, 100% { opacity: 0; }
+  58%, 81.99% { opacity: 1; }
+}
+
+/* A compact forward/up shift follows the tread, without bobbing or rotating the whole person. */
+.launch-splash .drive-scene > .stair-climber {
+  animation: climberShortStairTravelV10 2.35s cubic-bezier(.38,.04,.28,1) .12s both !important;
+}
+@keyframes climberShortStairTravelV10 {
+  0%, 27.99% { transform: translate3d(0,0,0) rotate(7deg); }
+  40% { transform: translate3d(2px,-1px,0) rotate(7deg); }
+  58% { transform: translate3d(5px,-3px,0) rotate(7deg); }
+  82% { transform: translate3d(8px,-6px,0) rotate(7deg); }
+  100% { transform: translate3d(10px,-7px,0) rotate(7deg); }
+}
+
+@media (max-width:767px) and (orientation:landscape) {
+  @keyframes climberShortStairTravelV10 {
+    0%,27.99% { transform:translate3d(0,0,0) rotate(7deg); }
+    40% { transform:translate3d(1px,-1px,0) rotate(7deg); }
+    58% { transform:translate3d(2.5px,-1.8px,0) rotate(7deg); }
+    82% { transform:translate3d(4px,-3px,0) rotate(7deg); }
+    100% { transform:translate3d(5px,-3.5px,0) rotate(7deg); }
+  }
+}
+@media (max-width:767px) and (orientation:portrait) {
+  @keyframes climberShortStairTravelV10 {
+    0%,27.99% { transform:translate3d(0,0,0) rotate(6deg); }
+    40% { transform:translate3d(1px,-.5px,0) rotate(6deg); }
+    58% { transform:translate3d(1.5px,-1px,0) rotate(6deg); }
+    82% { transform:translate3d(2.5px,-1.5px,0) rotate(6deg); }
+    100% { transform:translate3d(3px,-2px,0) rotate(6deg); }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .launch-splash .drive-scene > .stair-climber { animation:none !important; }
+  .launch-splash .stair-climber .climber-pose { animation:none !important; opacity:0 !important; }
+  .launch-splash .stair-climber .climber-pose-1 { opacity:1 !important; }
+}
+</style>
+
 </body>
 </html>
 
@@ -4593,3 +4673,6 @@ html[data-theme="dark"] .side.collapsed .set .location-trigger{
   }
 }
 </style>
+
+
+
