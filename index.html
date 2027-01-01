@@ -2961,6 +2961,44 @@ body:has(#launchSplash) {
 }
 </style>
 
+
+<style id="tanker-smooth-constant-speed-v1">
+/* Smooth tanker pass: keep the existing size and road position fixed.
+   A constant-size, linear translate avoids the zooming/easing jumps from the
+   older layered keyframes. The short start/end remain outside the viewport. */
+.launch-splash .truck-runner {
+  animation: tankerDriveSmooth 4.35s linear .04s both !important;
+  transform-origin: 50% 82% !important;
+  will-change: transform;
+  filter: drop-shadow(0 13px 10px rgba(39,26,20,.23)) !important;
+}
+@keyframes tankerDriveSmooth {
+  from { transform: translate3d(-235%, 0, 0) scale(1); }
+  to   { transform: translate3d(235%, 0, 0) scale(1); }
+}
+/* Gentle chassis movement; synchronise the wheel overlays with the body so
+   they do not bounce at a different frequency and look detached. */
+.launch-splash .truck-art,
+.launch-splash .truck-wheel {
+  animation: tankerSuspensionSmooth 1.1s ease-in-out infinite alternate !important;
+  transform-origin: 60% 88%;
+  will-change: transform;
+}
+@keyframes tankerSuspensionSmooth {
+  from { transform: translate3d(0, 0, 0) rotateZ(0); }
+  to   { transform: translate3d(0, -.7px, 0) rotateZ(-.01deg); }
+}
+/* Rotate the hubs steadily while the vehicle rolls. */
+.launch-splash .truck-wheel img {
+  animation: tankerWheelRollSmooth .28s linear infinite !important;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@keyframes tankerWheelRollSmooth {
+  to { transform: rotate(360deg); }
+}
+</style>
+
 </head>
 <body>
 
