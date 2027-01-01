@@ -2848,7 +2848,9 @@ html[data-theme="dark"] .side.collapsed .set .location-trigger{
 
   .launch-splash .truck-runner {
     left:50% !important;
-    width:min(96.995vw,1383.172px) !important;
+    /* Keep the tanker at its intended desktop scale (not viewport-wide). */
+    width:min(43vw,710px) !important;
+    max-width:calc(100vw - 24px) !important;
     min-width:0 !important;
     bottom:calc(5% + clamp(12px,4vh,24px) + clamp(18px,3vh,26px)) !important;
     animation:tankerDriveNatural 4.35s cubic-bezier(.42,0,.24,1) .04s both !important;
