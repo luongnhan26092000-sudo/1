@@ -4693,17 +4693,12 @@ html[data-theme="dark"] .side.collapsed .set .location-trigger{
   }
 }
 @keyframes climberFollowActualTreadsV11 {
-  /* V13: lower the starting position by 19px max, preserving the short stair path. */
-  0%, 27.99% { transform: translate3d(0, 19px, 0) rotate(7deg); }
-  40% { transform: translate3d(2px, 18px, 0) rotate(7deg); }
-  58% { transform: translate3d(5px, 16px, 0) rotate(7deg); }
-  82% { transform: translate3d(8px, 14px, 0) rotate(7deg); }
-  100% { transform: translate3d(10px, 13px, 0) rotate(7deg); }
-}
-  40% { transform: translate3d(2px, 19px, 0) rotate(7deg); }
-  58% { transform: translate3d(5px, 17px, 0) rotate(7deg); }
-  82% { transform: translate3d(8px, 15px, 0) rotate(7deg); }
-  100% { transform: translate3d(10px, 14px, 0) rotate(7deg); }
+  /* V14: reduce the lower offset slightly from 19px to 18.5px. */
+  0%, 27.99% { transform: translate3d(0, 18.5px, 0) rotate(7deg); }
+  40% { transform: translate3d(2px, 17.5px, 0) rotate(7deg); }
+  58% { transform: translate3d(5px, 15.5px, 0) rotate(7deg); }
+  82% { transform: translate3d(8px, 13.5px, 0) rotate(7deg); }
+  100% { transform: translate3d(10px, 12.5px, 0) rotate(7deg); }
 }
 </style>
 
