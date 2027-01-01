@@ -4674,5 +4674,30 @@ html[data-theme="dark"] .side.collapsed .set .location-trigger{
 }
 </style>
 
-
+<style id="climber-actual-tread-alignment-v11">
+/*
+  V11 desktop alignment correction.
+  The bright diagonal orange line is the guardrail/stringer, not the walking surface.
+  The black stair treads run about 35-38px LOWER at the worker's x-position in the
+  deployed wide splash crop. Earlier V7-V9 rules repeatedly raised the worker,
+  leaving the boots on the guardrail. Put the soles back on the actual tread line.
+  Preserve the accepted pose artwork and its short +right/-up step progression.
+*/
+@media (min-width: 768px) {
+  .launch-splash .drive-scene > .stair-climber {
+    animation-name: climberFollowActualTreadsV11 !important;
+    animation-duration: 2.35s !important;
+    animation-delay: .12s !important;
+    animation-timing-function: cubic-bezier(.38,.04,.28,1) !important;
+    animation-fill-mode: both !important;
+  }
+}
+@keyframes climberFollowActualTreadsV11 {
+  0%, 27.99% { transform: translate3d(0, clamp(30px, 7.0vh, 38px), 0) rotate(7deg); }
+  40% { transform: translate3d(2px, clamp(29px, 6.8vh, 37px), 0) rotate(7deg); }
+  58% { transform: translate3d(5px, clamp(27px, 6.4vh, 35px), 0) rotate(7deg); }
+  82% { transform: translate3d(8px, clamp(24px, 5.8vh, 32px), 0) rotate(7deg); }
+  100% { transform: translate3d(10px, clamp(23px, 5.6vh, 30px), 0) rotate(7deg); }
+}
+</style>
 
