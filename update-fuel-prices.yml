@@ -1,0 +1,45 @@
+name: Auto update Petrolimex fuel prices
+
+on:
+  schedule:
+    # Check every 15 minutes; GitHub Actions cron uses UTC.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-petrolimex-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and update all app fuel prices
+        run: python scripts/update_fuel_prices.py
+
+      - name: Commit updated data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "No data.json changes."
+          else
+            git commit -m "chore: auto update Petrolimex fuel prices"
+            git push
+          fi

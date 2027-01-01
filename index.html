@@ -2219,8 +2219,8 @@ html[data-theme="light"] #provinceMapStage #provinceMapSelection span{color:#9a5
 </main>
 <div id="cal" role="dialog" aria-label="Chọn ngày đổ" data-i18n-aria="chooseFuelDate" hidden></div>
 <script>
-let DATA_THROUGH='2026-11-22';   // dự phòng khi không tải được data.json
-let PERIODS=[   // dự phòng; dữ liệu chính nằm trong data.json
+let DATA_THROUGH='2027-01-01';   // dự phòng; data.json được GitHub Actions tự đồng bộ
+let PERIODS=[   // dữ liệu dự phòng tối thiểu khi data.json tạm thời không truy cập được
  {from:'2026-09-24T15:00',v1:{do:null,do001:null},v2:{do:null,do001:null},e1:{do:30490},e2:{do:31090}},
  {from:'2026-10-01T15:00',v1:{do:29710,do001:31110},v2:{do:30300,do001:31730}},
  {from:'2026-10-08T15:00',v1:{do:29120,do001:30520},v2:{do:29700,do001:31130}},
@@ -2230,7 +2230,8 @@ let PERIODS=[   // dự phòng; dữ liệu chính nằm trong data.json
  {from:'2026-11-03T22:00',v1:{do:28870,do001:null},v2:{do:null,do001:null},e1:{do001:30270},e2:{do:29440,do001:30870}},
  {from:'2026-11-05T15:00',v1:{do:28690,do001:30090},v2:{do:29260,do001:30690}},
  {from:'2026-11-12T15:00',v1:{do:26820,do001:28620},v2:{do:27350,do001:29190}},
- {from:'2026-11-19T15:00',v1:{do:26340,do001:28140},v2:{do:26860,do001:28700}}
+ {from:'2026-11-19T15:00',v1:{do:26340,do001:28140},v2:{do:26860,do001:28700}},
+ {from:'2027-01-01T00:00',v1:{do:23660,do001:25760,e10:20790,e5:19950},v2:{do:24130,do001:26270,e10:21200,e5:20340}}
 ];
 const KEYS=['do','do001','e10','e5'],LABEL={do:'Diesel 0,05S-II',do001:'Diesel 0,001S-V',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'},FULL={do:'Dầu Điêzen 0,05S mức 2',do001:'Dầu Điêzen 0,001S mức 5',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'},INV={do:'Dầu Điêzen 0,05S Mức 2',do001:'Dầu Điêzen 0,001S Mức 5',e10:'Xăng E10 RON 95-III',e5:'Xăng E5 RON 92-II'};
 const WD_VI=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],KEY='diesel_calc_rows_v1';
@@ -3473,9 +3474,23 @@ function applyData(d){
  if(!hasCorePrices)throw new Error(t('dataInvalid'));
  PERIODS=d.periods;mergeE10Prices();mergeE5Prices();DATA_THROUGH=d.dataThrough;lastData=today<DATA_THROUGH?today:DATA_THROUGH;if(!touched||sel>lastData)sel=lastData;setUpd();
 }
-function loadData(manual){return fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{applyData(d);renderRows();render();if(manual)$('msg').textContent=t('reloadSuccess');})
-  .catch(()=>{if(manual)$('msg').textContent=t('loadError');});}
+let dataLoadInFlight=null;
+function loadData(manual){
+  if(dataLoadInFlight)return dataLoadInFlight;
+  dataLoadInFlight=fetch('data.json?t='+Date.now(),{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(d=>{applyData(d);renderRows();render();if(manual)$('msg').textContent=t('reloadSuccess');})
+    .catch(()=>{if(manual)$('msg').textContent=t('loadError');})
+    .finally(()=>{dataLoadInFlight=null;});
+  return dataLoadInFlight;
+}
 $('reload').onclick=()=>{$('msg').textContent=t('loading');loadData(true);};
+// Tự lấy data.json mới khi mở trang, khi quay lại tab và định kỳ mỗi 5 phút.
+// GitHub Actions cập nhật data.json ở máy chủ; trình duyệt chỉ tải bản mới nhất.
+const AUTO_PRICE_REFRESH_MS=5*60*1000;
+setInterval(()=>{if(!document.hidden)loadData(false);},AUTO_PRICE_REFRESH_MS);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadData(false);});
+window.addEventListener('online',()=>loadData(false));
 mergeE10Prices();mergeE5Prices();rows=load();setUpd();renderRows();render();loadData(false);
 </script>
 
